@@ -12,3 +12,6 @@
 - Mesin ini tanpa GPU; Remotion memakai chrome-headless-shell yang sudah terpasang di `/opt/pw-browsers`
   (symlink di `node_modules/.remotion`, karena remotion.media diblokir).
 - Potongan (cut) yang direncanakan: lihat `CUTS` di timing.ts (7,9 · 11,8 · 20,7 · 32,7 · 41,4 s).
+- Final: `hasil/ronda-terakhir_1080x1920_60fps.mp4` (206 MB, terlalu besar untuk GitHub, tidak di-commit). Render ulang:
+  `KREATORLAB_CONCURRENCY=4 npm run render:final -- --comp=RondaFinal --out=out/ronda-terakhir_1080x1920_60fps.mp4 --vo=public/audio/vo.mp3 --cuts=7.9,11.8,20.7,32.7,41.4 --sound --parts=12`
+  (di mesin cloud tanpa GPU ±3,4 jam; mesin cloud ditidurkan saat sesi diam, jadi render harus dipantau sampai selesai).
