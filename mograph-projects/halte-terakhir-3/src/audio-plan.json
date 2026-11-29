@@ -1,0 +1,320 @@
+{
+  "durationSeconds": 86.2,
+  "seed": 3311,
+  "sections": [
+    {
+      "start": 0,
+      "end": 11.38,
+      "mood": "suspense",
+      "energy": 0.35
+    },
+    {
+      "start": 11.38,
+      "end": 29.88,
+      "mood": "tense",
+      "energy": 0.5
+    },
+    {
+      "start": 29.88,
+      "end": 43.28,
+      "mood": "dramatic",
+      "energy": 0.55
+    },
+    {
+      "start": 43.28,
+      "end": 52.96,
+      "mood": "suspense",
+      "energy": 0.4
+    },
+    {
+      "start": 52.96,
+      "end": 53.46,
+      "mood": "silence",
+      "energy": 0
+    },
+    {
+      "start": 53.46,
+      "end": 71.68,
+      "mood": "reflective",
+      "energy": 0.4
+    },
+    {
+      "start": 71.68,
+      "end": 77.7,
+      "mood": "hopeful",
+      "energy": 0.35
+    },
+    {
+      "start": 77.7,
+      "end": 86.2,
+      "mood": "reflective",
+      "energy": 0.3
+    }
+  ],
+  "intentionalSilences": [
+    {
+      "start": 52.96,
+      "end": 53.46,
+      "reason": "held breath before Pak Darman appears"
+    }
+  ],
+  "accents": [
+    {
+      "time": 53.46,
+      "type": "sting"
+    },
+    {
+      "time": 17.66,
+      "type": "boom"
+    },
+    {
+      "time": 79.76,
+      "type": "swell"
+    },
+    {
+      "time": 41.88,
+      "type": "hush"
+    }
+  ],
+  "sfxCues": [
+    {
+      "time": 0.05,
+      "asset": "audio/sfx/senyap/wind.wav",
+      "purpose": "night air at the shelter",
+      "gain": 0.3,
+      "gainMax": 0.0987
+    },
+    {
+      "time": 0.2,
+      "asset": "audio/sfx/senyap/buzz.wav",
+      "purpose": "street lamp stutters",
+      "gain": 0.2,
+      "gainMax": 0.0514
+    },
+    {
+      "time": 8.56,
+      "asset": "audio/sfx/senyap/engine.wav",
+      "purpose": "bus driving through mist",
+      "gain": 0.4,
+      "gainMax": 0.0759
+    },
+    {
+      "time": 11.08,
+      "asset": "audio/sfx/senyap/engine.wav",
+      "purpose": "bus slowing at a stop",
+      "gain": 0.3,
+      "gainMax": 0.0759
+    },
+    {
+      "time": 13.04,
+      "asset": "audio/sfx/senyap/steps.wav",
+      "purpose": "a passenger steps off",
+      "gain": 0.25,
+      "gainMax": 0.1746
+    },
+    {
+      "time": 15.42,
+      "asset": "audio/sfx/senyap/creak.wav",
+      "purpose": "door shuts",
+      "gain": 0.35,
+      "gainMax": 0.1212
+    },
+    {
+      "time": 17.66,
+      "asset": "audio/sfx/senyap/off.wav",
+      "purpose": "the stop lamp dies",
+      "gain": 0.42,
+      "gainMax": 0.1251
+    },
+    {
+      "time": 18.96,
+      "asset": "audio/sfx/senyap/off.wav",
+      "purpose": "one gone",
+      "gain": 0.3,
+      "gainMax": 0.1251
+    },
+    {
+      "time": 20.06,
+      "asset": "audio/sfx/senyap/off.wav",
+      "purpose": "two gone",
+      "gain": 0.3,
+      "gainMax": 0.1251
+    },
+    {
+      "time": 21,
+      "asset": "audio/sfx/senyap/off.wav",
+      "purpose": "three gone",
+      "gain": 0.32,
+      "gainMax": 0.1251
+    },
+    {
+      "time": 22.72,
+      "asset": "audio/sfx/senyap/whoosh.wav",
+      "purpose": "the last one gone",
+      "gain": 0.25,
+      "gainMax": 0.0928
+    },
+    {
+      "time": 26.78,
+      "asset": "audio/sfx/senyap/heartbeat.wav",
+      "purpose": "only Raka and the conductor",
+      "gain": 0.3,
+      "gainMax": 0.0904
+    },
+    {
+      "time": 31.12,
+      "asset": "audio/sfx/senyap/tick.wav",
+      "purpose": "bell pressed",
+      "gain": 0.3,
+      "gainMax": 0.0636
+    },
+    {
+      "time": 31.72,
+      "asset": "audio/sfx/senyap/tick.wav",
+      "purpose": "bell again",
+      "gain": 0.3,
+      "gainMax": 0.0636
+    },
+    {
+      "time": 33.98,
+      "asset": "audio/sfx/senyap/boom.wav",
+      "purpose": "the door does not move",
+      "gain": 0.25,
+      "gainMax": 0.0897
+    },
+    {
+      "time": 34.14,
+      "asset": "audio/sfx/senyap/whoosh.wav",
+      "purpose": "cut to the conductor",
+      "gain": 0.15,
+      "gainMax": 0.0928
+    },
+    {
+      "time": 37.9,
+      "asset": "audio/sfx/senyap/wind.wav",
+      "purpose": "the mist thickens",
+      "gain": 0.4,
+      "gainMax": 0.098
+    },
+    {
+      "time": 40.9,
+      "asset": "audio/sfx/senyap/ring.wav",
+      "purpose": "city lights gone",
+      "gain": 0.18,
+      "gainMax": 0.0403
+    },
+    {
+      "time": 42.98,
+      "asset": "audio/sfx/senyap/engine.wav",
+      "purpose": "bus pulls in",
+      "gain": 0.35,
+      "gainMax": 0.0759
+    },
+    {
+      "time": 43.94,
+      "asset": "audio/sfx/senyap/boom.wav",
+      "purpose": "bus stops",
+      "gain": 0.28,
+      "gainMax": 0.0897
+    },
+    {
+      "time": 45.36,
+      "asset": "audio/sfx/senyap/creak.wav",
+      "purpose": "door opens slowly",
+      "gain": 0.38,
+      "gainMax": 0.1212
+    },
+    {
+      "time": 49,
+      "asset": "audio/sfx/senyap/whoosh.wav",
+      "purpose": "the bench",
+      "gain": 0.15,
+      "gainMax": 0.0928
+    },
+    {
+      "time": 50.04,
+      "asset": "audio/sfx/senyap/buzz.wav",
+      "purpose": "the tube flickers",
+      "gain": 0.3,
+      "gainMax": 0.0514
+    },
+    {
+      "time": 53.46,
+      "asset": "audio/sfx/senyap/stinger.wav",
+      "purpose": "Pak Darman is there",
+      "gain": 0.38,
+      "gainMax": 0.1051
+    },
+    {
+      "time": 61.24,
+      "asset": "audio/sfx/senyap/footstep.wav",
+      "purpose": "the broom passes hands",
+      "gain": 0.25,
+      "gainMax": 0.1356
+    },
+    {
+      "time": 67.98,
+      "asset": "audio/sfx/senyap/curtain.wav",
+      "purpose": "his hand closes on the handle",
+      "gain": 0.25,
+      "gainMax": 0.0907
+    },
+    {
+      "time": 70.64,
+      "asset": "audio/sfx/senyap/heartbeat.wav",
+      "purpose": "still warm",
+      "gain": 0.28,
+      "gainMax": 0.0904
+    },
+    {
+      "time": 71.48,
+      "asset": "audio/sfx/senyap/wind.wav",
+      "purpose": "dawn wind",
+      "gain": 0.3,
+      "gainMax": 0.098
+    },
+    {
+      "time": 74.16,
+      "asset": "audio/sfx/senyap/steps.wav",
+      "purpose": "Pak Darman walks away",
+      "gain": 0.25,
+      "gainMax": 0.1746
+    },
+    {
+      "time": 75.96,
+      "asset": "audio/sfx/senyap/whoosh.wav",
+      "purpose": "gone into the mist",
+      "gain": 0.25,
+      "gainMax": 0.0928
+    },
+    {
+      "time": 77.4,
+      "asset": "audio/sfx/senyap/footstep.wav",
+      "purpose": "sweeping",
+      "gain": 0.15,
+      "gainMax": 0.1356
+    },
+    {
+      "time": 78.9,
+      "asset": "audio/sfx/senyap/footstep.wav",
+      "purpose": "sweeping",
+      "gain": 0.15
+    },
+    {
+      "time": 81.46,
+      "asset": "audio/sfx/senyap/buzz.wav",
+      "purpose": "the lamp stutters",
+      "gain": 0.25,
+      "gainMax": 0.0523
+    },
+    {
+      "time": 83.04,
+      "asset": "audio/sfx/senyap/dong.wav",
+      "purpose": "Tamat",
+      "gain": 0.45,
+      "gainMax": 0.0601
+    }
+  ],
+  "musicSource": "generated-original (style-score senyap)",
+  "rightsNotes": "Generated locally without third-party samples; SFX from style-sfx senyap (original, offline)"
+}

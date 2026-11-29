@@ -1,0 +1,1262 @@
+{
+ "method": "ctc-forced-alignment",
+ "duration": 83.681,
+ "words": [
+  {
+   "word": "Kata",
+   "start": 0.96,
+   "end": 2.48,
+   "conf": 0.995,
+   "i": 0
+  },
+  {
+   "word": "Pak",
+   "start": 2.54,
+   "end": 2.66,
+   "conf": 0.884,
+   "i": 1
+  },
+  {
+   "word": "Darman,",
+   "start": 2.72,
+   "end": 3.22,
+   "conf": 0.997,
+   "i": 2
+  },
+  {
+   "word": "kalau",
+   "start": 3.7,
+   "end": 3.9,
+   "conf": 0.978,
+   "i": 3
+  },
+  {
+   "word": "sudah",
+   "start": 3.98,
+   "end": 4.18,
+   "conf": 0.992,
+   "i": 4
+  },
+  {
+   "word": "terlanjur",
+   "start": 4.24,
+   "end": 4.68,
+   "conf": 0.993,
+   "i": 5
+  },
+  {
+   "word": "naik…",
+   "start": 4.76,
+   "end": 5.22,
+   "conf": 0.995,
+   "i": 6
+  },
+  {
+   "word": "jangan",
+   "start": 5.72,
+   "end": 6.06,
+   "conf": 0.659,
+   "i": 7
+  },
+  {
+   "word": "pernah",
+   "start": 6.14,
+   "end": 6.42,
+   "conf": 0.993,
+   "i": 8
+  },
+  {
+   "word": "turun",
+   "start": 6.54,
+   "end": 6.84,
+   "conf": 0.992,
+   "i": 9
+  },
+  {
+   "word": "di",
+   "start": 6.92,
+   "end": 6.98,
+   "conf": 0.991,
+   "i": 10
+  },
+  {
+   "word": "halte",
+   "start": 7.04,
+   "end": 7.28,
+   "conf": 0.967,
+   "i": 11
+  },
+  {
+   "word": "terakhir.",
+   "start": 7.34,
+   "end": 7.8,
+   "conf": 0.966,
+   "i": 12
+  },
+  {
+   "word": "Bus",
+   "start": 8.86,
+   "end": 9.04,
+   "conf": 0.993,
+   "i": 13
+  },
+  {
+   "word": "itu",
+   "start": 9.14,
+   "end": 9.3,
+   "conf": 0.998,
+   "i": 14
+  },
+  {
+   "word": "melaju",
+   "start": 9.44,
+   "end": 9.86,
+   "conf": 0.999,
+   "i": 15
+  },
+  {
+   "word": "menembus",
+   "start": 9.96,
+   "end": 10.32,
+   "conf": 0.995,
+   "i": 16
+  },
+  {
+   "word": "kabut.",
+   "start": 10.4,
+   "end": 10.76,
+   "conf": 0.997,
+   "i": 17
+  },
+  {
+   "word": "Di",
+   "start": 11.38,
+   "end": 11.46,
+   "conf": 0.976,
+   "i": 18
+  },
+  {
+   "word": "setiap",
+   "start": 11.52,
+   "end": 11.8,
+   "conf": 0.994,
+   "i": 19
+  },
+  {
+   "word": "halte,",
+   "start": 11.86,
+   "end": 12.18,
+   "conf": 0.95,
+   "i": 20
+  },
+  {
+   "word": "satu",
+   "start": 12.68,
+   "end": 12.94,
+   "conf": 0.997,
+   "i": 21
+  },
+  {
+   "word": "penumpang",
+   "start": 13.04,
+   "end": 13.42,
+   "conf": 0.995,
+   "i": 22
+  },
+  {
+   "word": "turun.",
+   "start": 13.5,
+   "end": 13.78,
+   "conf": 0.999,
+   "i": 23
+  },
+  {
+   "word": "Dan",
+   "start": 14.46,
+   "end": 14.58,
+   "conf": 0.978,
+   "i": 24
+  },
+  {
+   "word": "setiap",
+   "start": 14.68,
+   "end": 15.1,
+   "conf": 0.999,
+   "i": 25
+  },
+  {
+   "word": "kali",
+   "start": 15.18,
+   "end": 15.34,
+   "conf": 0.999,
+   "i": 26
+  },
+  {
+   "word": "pintu",
+   "start": 15.42,
+   "end": 15.62,
+   "conf": 0.998,
+   "i": 27
+  },
+  {
+   "word": "tertutup…",
+   "start": 15.7,
+   "end": 16.18,
+   "conf": 0.999,
+   "i": 28
+  },
+  {
+   "word": "lampu",
+   "start": 16.7,
+   "end": 16.96,
+   "conf": 0.998,
+   "i": 29
+  },
+  {
+   "word": "halte",
+   "start": 17.06,
+   "end": 17.28,
+   "conf": 0.974,
+   "i": 30
+  },
+  {
+   "word": "itu",
+   "start": 17.36,
+   "end": 17.48,
+   "conf": 0.996,
+   "i": 31
+  },
+  {
+   "word": "padam.",
+   "start": 17.56,
+   "end": 17.94,
+   "conf": 0.999,
+   "i": 32
+  },
+  {
+   "word": "Satu.",
+   "start": 18.96,
+   "end": 19.3,
+   "conf": 0.987,
+   "i": 33
+  },
+  {
+   "word": "Dua.",
+   "start": 20.06,
+   "end": 20.32,
+   "conf": 0.929,
+   "i": 34
+  },
+  {
+   "word": "Tiga.",
+   "start": 21.0,
+   "end": 21.3,
+   "conf": 0.931,
+   "i": 35
+  },
+  {
+   "word": "Penumpang",
+   "start": 22.12,
+   "end": 22.54,
+   "conf": 0.991,
+   "i": 36
+  },
+  {
+   "word": "terakhir",
+   "start": 22.6,
+   "end": 22.98,
+   "conf": 0.897,
+   "i": 37
+  },
+  {
+   "word": "turun",
+   "start": 23.12,
+   "end": 23.44,
+   "conf": 0.996,
+   "i": 38
+  },
+  {
+   "word": "tanpa",
+   "start": 23.54,
+   "end": 23.82,
+   "conf": 0.997,
+   "i": 39
+  },
+  {
+   "word": "menoleh.",
+   "start": 23.9,
+   "end": 24.3,
+   "conf": 0.994,
+   "i": 40
+  },
+  {
+   "word": "Sampai",
+   "start": 24.9,
+   "end": 25.3,
+   "conf": 0.985,
+   "i": 41
+  },
+  {
+   "word": "bus",
+   "start": 25.36,
+   "end": 25.5,
+   "conf": 0.988,
+   "i": 42
+  },
+  {
+   "word": "itu",
+   "start": 25.58,
+   "end": 25.7,
+   "conf": 0.991,
+   "i": 43
+  },
+  {
+   "word": "kosong.",
+   "start": 25.76,
+   "end": 26.14,
+   "conf": 0.996,
+   "i": 44
+  },
+  {
+   "word": "Tinggal",
+   "start": 26.78,
+   "end": 27.06,
+   "conf": 0.991,
+   "i": 45
+  },
+  {
+   "word": "Raka…",
+   "start": 27.16,
+   "end": 27.48,
+   "conf": 0.987,
+   "i": 46
+  },
+  {
+   "word": "dan",
+   "start": 28.14,
+   "end": 28.28,
+   "conf": 0.99,
+   "i": 47
+  },
+  {
+   "word": "kenek.",
+   "start": 28.36,
+   "end": 28.7,
+   "conf": 0.983,
+   "i": 48
+  },
+  {
+   "word": "Raka",
+   "start": 29.88,
+   "end": 30.12,
+   "conf": 0.988,
+   "i": 49
+  },
+  {
+   "word": "berdiri",
+   "start": 30.2,
+   "end": 30.58,
+   "conf": 0.994,
+   "i": 50
+  },
+  {
+   "word": "dan",
+   "start": 30.68,
+   "end": 30.76,
+   "conf": 0.992,
+   "i": 51
+  },
+  {
+   "word": "menekan",
+   "start": 30.82,
+   "end": 31.16,
+   "conf": 0.954,
+   "i": 52
+  },
+  {
+   "word": "bel.",
+   "start": 31.24,
+   "end": 31.44,
+   "conf": 0.988,
+   "i": 53
+  },
+  {
+   "word": "Pintunya",
+   "start": 31.96,
+   "end": 32.34,
+   "conf": 0.989,
+   "i": 54
+  },
+  {
+   "word": "tidak",
+   "start": 32.42,
+   "end": 32.58,
+   "conf": 0.977,
+   "i": 55
+  },
+  {
+   "word": "bergerak.",
+   "start": 32.64,
+   "end": 34.18,
+   "conf": 0.975,
+   "i": 56
+  },
+  {
+   "word": "Belum,",
+   "start": 34.74,
+   "end": 35.0,
+   "conf": 0.793,
+   "i": 57
+  },
+  {
+   "word": "Mas.",
+   "start": 35.06,
+   "end": 35.3,
+   "conf": 0.985,
+   "i": 58
+  },
+  {
+   "word": "Tujuanmu",
+   "start": 35.72,
+   "end": 36.22,
+   "conf": 0.991,
+   "i": 59
+  },
+  {
+   "word": "masih",
+   "start": 36.34,
+   "end": 36.6,
+   "conf": 0.964,
+   "i": 60
+  },
+  {
+   "word": "satu",
+   "start": 36.68,
+   "end": 36.92,
+   "conf": 0.988,
+   "i": 61
+  },
+  {
+   "word": "lagi.",
+   "start": 37.0,
+   "end": 37.24,
+   "conf": 0.994,
+   "i": 62
+  },
+  {
+   "word": "Di",
+   "start": 38.2,
+   "end": 38.28,
+   "conf": 0.458,
+   "i": 63
+  },
+  {
+   "word": "luar,",
+   "start": 38.36,
+   "end": 38.72,
+   "conf": 0.983,
+   "i": 64
+  },
+  {
+   "word": "kabut",
+   "start": 39.04,
+   "end": 39.4,
+   "conf": 0.986,
+   "i": 65
+  },
+  {
+   "word": "makin",
+   "start": 39.54,
+   "end": 39.88,
+   "conf": 0.993,
+   "i": 66
+  },
+  {
+   "word": "tebal.",
+   "start": 39.98,
+   "end": 40.3,
+   "conf": 0.997,
+   "i": 67
+  },
+  {
+   "word": "Lampu",
+   "start": 40.9,
+   "end": 41.12,
+   "conf": 0.999,
+   "i": 68
+  },
+  {
+   "word": "kota",
+   "start": 41.2,
+   "end": 41.44,
+   "conf": 0.999,
+   "i": 69
+  },
+  {
+   "word": "tidak",
+   "start": 41.52,
+   "end": 41.7,
+   "conf": 0.999,
+   "i": 70
+  },
+  {
+   "word": "kelihatan",
+   "start": 41.76,
+   "end": 42.12,
+   "conf": 0.998,
+   "i": 71
+  },
+  {
+   "word": "lagi.",
+   "start": 42.18,
+   "end": 42.46,
+   "conf": 1.0,
+   "i": 72
+  },
+  {
+   "word": "Bus",
+   "start": 43.28,
+   "end": 43.5,
+   "conf": 0.962,
+   "i": 73
+  },
+  {
+   "word": "berhenti.",
+   "start": 43.62,
+   "end": 44.04,
+   "conf": 0.999,
+   "i": 74
+  },
+  {
+   "word": "Pintunya",
+   "start": 44.66,
+   "end": 45.18,
+   "conf": 0.998,
+   "i": 75
+  },
+  {
+   "word": "terbuka",
+   "start": 45.36,
+   "end": 45.86,
+   "conf": 0.999,
+   "i": 76
+  },
+  {
+   "word": "pelan.",
+   "start": 45.96,
+   "end": 46.28,
+   "conf": 0.996,
+   "i": 77
+  },
+  {
+   "word": "Raka",
+   "start": 47.04,
+   "end": 47.28,
+   "conf": 0.998,
+   "i": 78
+  },
+  {
+   "word": "mengenal",
+   "start": 47.38,
+   "end": 47.8,
+   "conf": 0.99,
+   "i": 79
+  },
+  {
+   "word": "halte",
+   "start": 47.86,
+   "end": 48.1,
+   "conf": 0.994,
+   "i": 80
+  },
+  {
+   "word": "itu.",
+   "start": 48.18,
+   "end": 48.34,
+   "conf": 0.999,
+   "i": 81
+  },
+  {
+   "word": "Bangkunya.",
+   "start": 49.0,
+   "end": 49.56,
+   "conf": 0.978,
+   "i": 82
+  },
+  {
+   "word": "Lampunya.",
+   "start": 50.04,
+   "end": 50.58,
+   "conf": 0.998,
+   "i": 83
+  },
+  {
+   "word": "Ini",
+   "start": 51.26,
+   "end": 51.44,
+   "conf": 0.999,
+   "i": 84
+  },
+  {
+   "word": "halte",
+   "start": 51.54,
+   "end": 51.8,
+   "conf": 0.993,
+   "i": 85
+  },
+  {
+   "word": "tempat",
+   "start": 51.88,
+   "end": 52.08,
+   "conf": 0.998,
+   "i": 86
+  },
+  {
+   "word": "ia",
+   "start": 52.16,
+   "end": 52.24,
+   "conf": 0.974,
+   "i": 87
+  },
+  {
+   "word": "naik",
+   "start": 52.32,
+   "end": 52.58,
+   "conf": 0.989,
+   "i": 88
+  },
+  {
+   "word": "tadi.",
+   "start": 52.66,
+   "end": 52.88,
+   "conf": 0.999,
+   "i": 89
+  },
+  {
+   "word": "Pak",
+   "start": 53.56,
+   "end": 53.68,
+   "conf": 0.98,
+   "i": 90
+  },
+  {
+   "word": "Darman",
+   "start": 53.74,
+   "end": 54.12,
+   "conf": 0.966,
+   "i": 91
+  },
+  {
+   "word": "berdiri",
+   "start": 54.18,
+   "end": 54.58,
+   "conf": 0.999,
+   "i": 92
+  },
+  {
+   "word": "di",
+   "start": 54.66,
+   "end": 54.74,
+   "conf": 0.999,
+   "i": 93
+  },
+  {
+   "word": "sana,",
+   "start": 54.8,
+   "end": 55.04,
+   "conf": 0.999,
+   "i": 94
+  },
+  {
+   "word": "memegang",
+   "start": 55.36,
+   "end": 55.8,
+   "conf": 0.997,
+   "i": 95
+  },
+  {
+   "word": "sapu.",
+   "start": 55.86,
+   "end": 56.14,
+   "conf": 0.999,
+   "i": 96
+  },
+  {
+   "word": "Sudah",
+   "start": 58.0,
+   "end": 58.24,
+   "conf": 1.0,
+   "i": 97
+  },
+  {
+   "word": "kubilang,",
+   "start": 58.32,
+   "end": 58.86,
+   "conf": 0.999,
+   "i": 98
+  },
+  {
+   "word": "Nak.",
+   "start": 58.94,
+   "end": 59.26,
+   "conf": 0.764,
+   "i": 99
+  },
+  {
+   "word": "Tunggu",
+   "start": 59.56,
+   "end": 59.9,
+   "conf": 0.989,
+   "i": 100
+  },
+  {
+   "word": "pagi.",
+   "start": 60.0,
+   "end": 60.34,
+   "conf": 0.987,
+   "i": 101
+  },
+  {
+   "word": "Ia",
+   "start": 61.24,
+   "end": 61.34,
+   "conf": 0.963,
+   "i": 102
+  },
+  {
+   "word": "menyerahkan",
+   "start": 61.44,
+   "end": 61.96,
+   "conf": 0.971,
+   "i": 103
+  },
+  {
+   "word": "sapunya",
+   "start": 62.04,
+   "end": 62.46,
+   "conf": 0.969,
+   "i": 104
+  },
+  {
+   "word": "pada",
+   "start": 62.58,
+   "end": 62.76,
+   "conf": 0.971,
+   "i": 105
+  },
+  {
+   "word": "Raka.",
+   "start": 62.84,
+   "end": 64.16,
+   "conf": 0.985,
+   "i": 106
+  },
+  {
+   "word": "Sekarang",
+   "start": 65.02,
+   "end": 65.52,
+   "conf": 0.972,
+   "i": 107
+  },
+  {
+   "word": "giliranmu",
+   "start": 65.6,
+   "end": 66.14,
+   "conf": 0.989,
+   "i": 108
+  },
+  {
+   "word": "yang",
+   "start": 66.24,
+   "end": 66.34,
+   "conf": 0.991,
+   "i": 109
+  },
+  {
+   "word": "menjaga.",
+   "start": 66.38,
+   "end": 66.8,
+   "conf": 0.985,
+   "i": 110
+  },
+  {
+   "word": "Raka",
+   "start": 67.68,
+   "end": 67.96,
+   "conf": 0.995,
+   "i": 111
+  },
+  {
+   "word": "menggenggam",
+   "start": 68.06,
+   "end": 68.64,
+   "conf": 0.965,
+   "i": 112
+  },
+  {
+   "word": "sapu",
+   "start": 68.74,
+   "end": 68.94,
+   "conf": 0.993,
+   "i": 113
+  },
+  {
+   "word": "itu.",
+   "start": 69.04,
+   "end": 69.22,
+   "conf": 0.993,
+   "i": 114
+  },
+  {
+   "word": "Gagangnya",
+   "start": 69.84,
+   "end": 70.28,
+   "conf": 0.989,
+   "i": 115
+  },
+  {
+   "word": "masih",
+   "start": 70.36,
+   "end": 70.58,
+   "conf": 0.988,
+   "i": 116
+  },
+  {
+   "word": "hangat.",
+   "start": 70.64,
+   "end": 71.02,
+   "conf": 0.964,
+   "i": 117
+  },
+  {
+   "word": "Langit",
+   "start": 71.68,
+   "end": 72.04,
+   "conf": 0.985,
+   "i": 118
+  },
+  {
+   "word": "mulai",
+   "start": 72.18,
+   "end": 72.48,
+   "conf": 0.997,
+   "i": 119
+  },
+  {
+   "word": "terang.",
+   "start": 72.56,
+   "end": 72.86,
+   "conf": 0.977,
+   "i": 120
+  },
+  {
+   "word": "Pak",
+   "start": 73.48,
+   "end": 73.6,
+   "conf": 0.976,
+   "i": 121
+  },
+  {
+   "word": "Darman",
+   "start": 73.66,
+   "end": 74.08,
+   "conf": 0.996,
+   "i": 122
+  },
+  {
+   "word": "berjalan",
+   "start": 74.16,
+   "end": 74.68,
+   "conf": 0.995,
+   "i": 123
+  },
+  {
+   "word": "pelan…",
+   "start": 74.76,
+   "end": 75.1,
+   "conf": 0.992,
+   "i": 124
+  },
+  {
+   "word": "lalu",
+   "start": 75.64,
+   "end": 75.84,
+   "conf": 0.994,
+   "i": 125
+  },
+  {
+   "word": "hilang",
+   "start": 75.96,
+   "end": 76.34,
+   "conf": 0.986,
+   "i": 126
+  },
+  {
+   "word": "di",
+   "start": 76.42,
+   "end": 76.48,
+   "conf": 0.987,
+   "i": 127
+  },
+  {
+   "word": "kabut.",
+   "start": 76.54,
+   "end": 76.9,
+   "conf": 0.99,
+   "i": 128
+  },
+  {
+   "word": "Sejak",
+   "start": 77.7,
+   "end": 78.0,
+   "conf": 0.915,
+   "i": 129
+  },
+  {
+   "word": "malam",
+   "start": 78.06,
+   "end": 78.32,
+   "conf": 0.958,
+   "i": 130
+  },
+  {
+   "word": "itu…",
+   "start": 78.44,
+   "end": 78.64,
+   "conf": 0.961,
+   "i": 131
+  },
+  {
+   "word": "penjaga",
+   "start": 79.3,
+   "end": 79.7,
+   "conf": 0.899,
+   "i": 132
+  },
+  {
+   "word": "halte",
+   "start": 79.78,
+   "end": 80.08,
+   "conf": 0.681,
+   "i": 133
+  },
+  {
+   "word": "di",
+   "start": 80.16,
+   "end": 80.22,
+   "conf": 0.996,
+   "i": 134
+  },
+  {
+   "word": "ujung",
+   "start": 80.28,
+   "end": 80.5,
+   "conf": 0.944,
+   "i": 135
+  },
+  {
+   "word": "kota",
+   "start": 80.54,
+   "end": 80.74,
+   "conf": 0.988,
+   "i": 136
+  },
+  {
+   "word": "itu,",
+   "start": 80.88,
+   "end": 81.08,
+   "conf": 0.998,
+   "i": 137
+  },
+  {
+   "word": "masih",
+   "start": 81.56,
+   "end": 81.86,
+   "conf": 0.995,
+   "i": 138
+  },
+  {
+   "word": "muda.",
+   "start": 81.94,
+   "end": 82.24,
+   "conf": 0.998,
+   "i": 139
+  },
+  {
+   "word": "Tamat.",
+   "start": 83.0,
+   "end": 83.4,
+   "conf": 0.966,
+   "i": 140
+  }
+ ],
+ "sentences": [
+  {
+   "start": 0.96,
+   "end": 5.22,
+   "text": "Kata Pak Darman, kalau sudah terlanjur naik…",
+   "w0": 0,
+   "w1": 6
+  },
+  {
+   "start": 5.72,
+   "end": 7.8,
+   "text": "jangan pernah turun di halte terakhir.",
+   "w0": 7,
+   "w1": 12
+  },
+  {
+   "start": 8.86,
+   "end": 10.76,
+   "text": "Bus itu melaju menembus kabut.",
+   "w0": 13,
+   "w1": 17
+  },
+  {
+   "start": 11.38,
+   "end": 13.78,
+   "text": "Di setiap halte, satu penumpang turun.",
+   "w0": 18,
+   "w1": 23
+  },
+  {
+   "start": 14.46,
+   "end": 16.18,
+   "text": "Dan setiap kali pintu tertutup…",
+   "w0": 24,
+   "w1": 28
+  },
+  {
+   "start": 16.7,
+   "end": 17.94,
+   "text": "lampu halte itu padam.",
+   "w0": 29,
+   "w1": 32
+  },
+  {
+   "start": 18.96,
+   "end": 19.3,
+   "text": "Satu.",
+   "w0": 33,
+   "w1": 33
+  },
+  {
+   "start": 20.06,
+   "end": 20.32,
+   "text": "Dua.",
+   "w0": 34,
+   "w1": 34
+  },
+  {
+   "start": 21.0,
+   "end": 21.3,
+   "text": "Tiga.",
+   "w0": 35,
+   "w1": 35
+  },
+  {
+   "start": 22.12,
+   "end": 24.3,
+   "text": "Penumpang terakhir turun tanpa menoleh.",
+   "w0": 36,
+   "w1": 40
+  },
+  {
+   "start": 24.9,
+   "end": 26.14,
+   "text": "Sampai bus itu kosong.",
+   "w0": 41,
+   "w1": 44
+  },
+  {
+   "start": 26.78,
+   "end": 27.48,
+   "text": "Tinggal Raka…",
+   "w0": 45,
+   "w1": 46
+  },
+  {
+   "start": 28.14,
+   "end": 28.7,
+   "text": "dan kenek.",
+   "w0": 47,
+   "w1": 48
+  },
+  {
+   "start": 29.88,
+   "end": 31.44,
+   "text": "Raka berdiri dan menekan bel.",
+   "w0": 49,
+   "w1": 53
+  },
+  {
+   "start": 31.96,
+   "end": 34.18,
+   "text": "Pintunya tidak bergerak.",
+   "w0": 54,
+   "w1": 56
+  },
+  {
+   "start": 34.74,
+   "end": 35.3,
+   "text": "Belum, Mas.",
+   "w0": 57,
+   "w1": 58
+  },
+  {
+   "start": 35.72,
+   "end": 37.24,
+   "text": "Tujuanmu masih satu lagi.",
+   "w0": 59,
+   "w1": 62
+  },
+  {
+   "start": 38.2,
+   "end": 40.3,
+   "text": "Di luar, kabut makin tebal.",
+   "w0": 63,
+   "w1": 67
+  },
+  {
+   "start": 40.9,
+   "end": 42.46,
+   "text": "Lampu kota tidak kelihatan lagi.",
+   "w0": 68,
+   "w1": 72
+  },
+  {
+   "start": 43.28,
+   "end": 44.04,
+   "text": "Bus berhenti.",
+   "w0": 73,
+   "w1": 74
+  },
+  {
+   "start": 44.66,
+   "end": 46.28,
+   "text": "Pintunya terbuka pelan.",
+   "w0": 75,
+   "w1": 77
+  },
+  {
+   "start": 47.04,
+   "end": 48.34,
+   "text": "Raka mengenal halte itu.",
+   "w0": 78,
+   "w1": 81
+  },
+  {
+   "start": 49.0,
+   "end": 49.56,
+   "text": "Bangkunya.",
+   "w0": 82,
+   "w1": 82
+  },
+  {
+   "start": 50.04,
+   "end": 50.58,
+   "text": "Lampunya.",
+   "w0": 83,
+   "w1": 83
+  },
+  {
+   "start": 51.26,
+   "end": 52.88,
+   "text": "Ini halte tempat ia naik tadi.",
+   "w0": 84,
+   "w1": 89
+  },
+  {
+   "start": 53.56,
+   "end": 56.14,
+   "text": "Pak Darman berdiri di sana, memegang sapu.",
+   "w0": 90,
+   "w1": 96
+  },
+  {
+   "start": 58.0,
+   "end": 59.26,
+   "text": "Sudah kubilang, Nak.",
+   "w0": 97,
+   "w1": 99
+  },
+  {
+   "start": 59.56,
+   "end": 60.34,
+   "text": "Tunggu pagi.",
+   "w0": 100,
+   "w1": 101
+  },
+  {
+   "start": 61.24,
+   "end": 64.16,
+   "text": "Ia menyerahkan sapunya pada Raka.",
+   "w0": 102,
+   "w1": 106
+  },
+  {
+   "start": 65.02,
+   "end": 66.8,
+   "text": "Sekarang giliranmu yang menjaga.",
+   "w0": 107,
+   "w1": 110
+  },
+  {
+   "start": 67.68,
+   "end": 69.22,
+   "text": "Raka menggenggam sapu itu.",
+   "w0": 111,
+   "w1": 114
+  },
+  {
+   "start": 69.84,
+   "end": 71.02,
+   "text": "Gagangnya masih hangat.",
+   "w0": 115,
+   "w1": 117
+  },
+  {
+   "start": 71.68,
+   "end": 72.86,
+   "text": "Langit mulai terang.",
+   "w0": 118,
+   "w1": 120
+  },
+  {
+   "start": 73.48,
+   "end": 75.1,
+   "text": "Pak Darman berjalan pelan…",
+   "w0": 121,
+   "w1": 124
+  },
+  {
+   "start": 75.64,
+   "end": 76.9,
+   "text": "lalu hilang di kabut.",
+   "w0": 125,
+   "w1": 128
+  },
+  {
+   "start": 77.7,
+   "end": 78.64,
+   "text": "Sejak malam itu…",
+   "w0": 129,
+   "w1": 131
+  },
+  {
+   "start": 79.3,
+   "end": 82.24,
+   "text": "penjaga halte di ujung kota itu, masih muda.",
+   "w0": 132,
+   "w1": 139
+  },
+  {
+   "start": 83.0,
+   "end": 83.4,
+   "text": "Tamat.",
+   "w0": 140,
+   "w1": 140
+  }
+ ],
+ "low_confidence": []
+}

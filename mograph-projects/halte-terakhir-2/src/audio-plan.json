@@ -1,0 +1,322 @@
+{
+  "durationSeconds": 80.5,
+  "seed": 2211,
+  "sections": [
+    {
+      "start": 0,
+      "end": 20.14,
+      "mood": "suspense",
+      "energy": 0.35
+    },
+    {
+      "start": 20.14,
+      "end": 38.06,
+      "mood": "tense",
+      "energy": 0.45
+    },
+    {
+      "start": 38.06,
+      "end": 46.06,
+      "mood": "neutral",
+      "energy": 0.3
+    },
+    {
+      "start": 46.06,
+      "end": 61.18,
+      "mood": "tense",
+      "energy": 0.5
+    },
+    {
+      "start": 61.18,
+      "end": 61.83,
+      "mood": "silence",
+      "energy": 0
+    },
+    {
+      "start": 61.83,
+      "end": 75.51,
+      "mood": "dramatic",
+      "energy": 0.6
+    },
+    {
+      "start": 75.51,
+      "end": 80.5,
+      "mood": "reflective",
+      "energy": 0.25
+    }
+  ],
+  "intentionalSilences": [
+    {
+      "start": 61.18,
+      "end": 61.83,
+      "reason": "held breath before the stare in the glass"
+    }
+  ],
+  "accents": [
+    {
+      "time": 61.83,
+      "type": "sting"
+    },
+    {
+      "time": 8.08,
+      "type": "boom"
+    },
+    {
+      "time": 71.88,
+      "type": "swell"
+    },
+    {
+      "time": 69.64,
+      "type": "hush"
+    }
+  ],
+  "sfxCues": [
+    {
+      "time": 0.05,
+      "asset": "audio/sfx/senyap/engine.wav",
+      "purpose": "bus idling, cabin",
+      "gain": 0.25,
+      "gainMax": 0.0715
+    },
+    {
+      "time": 0.2,
+      "asset": "audio/sfx/senyap/buzz.wav",
+      "purpose": "cabin light",
+      "gain": 0.15,
+      "gainMax": 0.0484
+    },
+    {
+      "time": 6.78,
+      "asset": "audio/sfx/senyap/whoosh.wav",
+      "purpose": "cut to the door",
+      "gain": 0.18,
+      "gainMax": 0.0873
+    },
+    {
+      "time": 7.68,
+      "asset": "audio/sfx/senyap/creak.wav",
+      "purpose": "door shuts by itself",
+      "gain": 0.38,
+      "gainMax": 0.1141
+    },
+    {
+      "time": 8.18,
+      "asset": "audio/sfx/senyap/boom.wav",
+      "purpose": "door thud",
+      "gain": 0.25,
+      "gainMax": 0.0844
+    },
+    {
+      "time": 9.94,
+      "asset": "audio/sfx/senyap/buzz.wav",
+      "purpose": "cabin light flickers",
+      "gain": 0.25,
+      "gainMax": 0.0484
+    },
+    {
+      "time": 12.42,
+      "asset": "audio/sfx/senyap/engine.wav",
+      "purpose": "engine hum",
+      "gain": 0.3,
+      "gainMax": 0.0715
+    },
+    {
+      "time": 16.54,
+      "asset": "audio/sfx/senyap/ring.wav",
+      "purpose": "the empty seat",
+      "gain": 0.2,
+      "gainMax": 0.038
+    },
+    {
+      "time": 20.14,
+      "asset": "audio/sfx/senyap/steps.wav",
+      "purpose": "Raka walks the aisle",
+      "gain": 0.25,
+      "gainMax": 0.1643
+    },
+    {
+      "time": 22.34,
+      "asset": "audio/sfx/senyap/steps.wav",
+      "purpose": "walking on",
+      "gain": 0.22,
+      "gainMax": 0.1643
+    },
+    {
+      "time": 24.72,
+      "asset": "audio/sfx/senyap/heartbeat.wav",
+      "purpose": "nobody blinks",
+      "gain": 0.25,
+      "gainMax": 0.0851
+    },
+    {
+      "time": 26.56,
+      "asset": "audio/sfx/senyap/tick.wav",
+      "purpose": "ticket roll",
+      "gain": 0.18,
+      "gainMax": 0.0599
+    },
+    {
+      "time": 30.52,
+      "asset": "audio/sfx/senyap/whoosh.wav",
+      "purpose": "cut to the conductor",
+      "gain": 0.15,
+      "gainMax": 0.0873
+    },
+    {
+      "time": 34.18,
+      "asset": "audio/sfx/senyap/heartbeat.wav",
+      "purpose": "Raka freezes",
+      "gain": 0.28,
+      "gainMax": 0.0851
+    },
+    {
+      "time": 37.96,
+      "asset": "audio/sfx/senyap/engine.wav",
+      "purpose": "bus pulls away",
+      "gain": 0.4,
+      "gainMax": 0.0715
+    },
+    {
+      "time": 42.08,
+      "asset": "audio/sfx/senyap/ring.wav",
+      "purpose": "the shelter lamp still on",
+      "gain": 0.18,
+      "gainMax": 0.038
+    },
+    {
+      "time": 43.46,
+      "asset": "audio/sfx/senyap/creak.wav",
+      "purpose": "he sits",
+      "gain": 0.3,
+      "gainMax": 0.1141
+    },
+    {
+      "time": 45.08,
+      "asset": "audio/sfx/senyap/buzz.wav",
+      "purpose": "cabin flicker",
+      "gain": 0.2,
+      "gainMax": 0.0484
+    },
+    {
+      "time": 48.52,
+      "asset": "audio/sfx/senyap/curtain.wav",
+      "purpose": "a passenger shifts",
+      "gain": 0.3,
+      "gainMax": 0.0854
+    },
+    {
+      "time": 51.34,
+      "asset": "audio/sfx/senyap/curtain.wav",
+      "purpose": "a passenger shifts",
+      "gain": 0.3,
+      "gainMax": 0.0854
+    },
+    {
+      "time": 52.52,
+      "asset": "audio/sfx/senyap/footstep.wav",
+      "purpose": "they shift one by one",
+      "gain": 0.12
+    },
+    {
+      "time": 52.97,
+      "asset": "audio/sfx/senyap/footstep.wav",
+      "purpose": "they shift one by one",
+      "gain": 0.12
+    },
+    {
+      "time": 53.42,
+      "asset": "audio/sfx/senyap/footstep.wav",
+      "purpose": "they shift one by one",
+      "gain": 0.12
+    },
+    {
+      "time": 53.87,
+      "asset": "audio/sfx/senyap/footstep.wav",
+      "purpose": "they shift one by one",
+      "gain": 0.12
+    },
+    {
+      "time": 54.32,
+      "asset": "audio/sfx/senyap/footstep.wav",
+      "purpose": "they shift one by one",
+      "gain": 0.12
+    },
+    {
+      "time": 54.77,
+      "asset": "audio/sfx/senyap/footstep.wav",
+      "purpose": "they shift one by one",
+      "gain": 0.12
+    },
+    {
+      "time": 55.22,
+      "asset": "audio/sfx/senyap/footstep.wav",
+      "purpose": "they shift one by one",
+      "gain": 0.12
+    },
+    {
+      "time": 56.84,
+      "asset": "audio/sfx/senyap/glass.wav",
+      "purpose": "the window",
+      "gain": 0.25,
+      "gainMax": 0.0596
+    },
+    {
+      "time": 61.83,
+      "asset": "audio/sfx/senyap/stinger.wav",
+      "purpose": "they are all staring",
+      "gain": 0.4,
+      "gainMax": 0.0989
+    },
+    {
+      "time": 61.98,
+      "asset": "audio/sfx/senyap/ring.wav",
+      "purpose": "eyes in the glass",
+      "gain": 0.25,
+      "gainMax": 0.038
+    },
+    {
+      "time": 63.12,
+      "asset": "audio/sfx/senyap/whoosh.wav",
+      "purpose": "he turns",
+      "gain": 0.25,
+      "gainMax": 0.0873
+    },
+    {
+      "time": 67.12,
+      "asset": "audio/sfx/senyap/curtain.wav",
+      "purpose": "ticket tears",
+      "gain": 0.3,
+      "gainMax": 0.0854
+    },
+    {
+      "time": 69.38,
+      "asset": "audio/sfx/senyap/tick.wav",
+      "purpose": "ticket on his lap",
+      "gain": 0.2,
+      "gainMax": 0.0599
+    },
+    {
+      "time": 73.83,
+      "asset": "audio/sfx/senyap/boom.wav",
+      "purpose": "stamp: sekali jalan",
+      "gain": 0.4,
+      "gainMax": 0.0844
+    },
+    {
+      "time": 75.11,
+      "asset": "audio/sfx/senyap/off.wav",
+      "purpose": "the cabin light dies",
+      "gain": 0.4,
+      "gainMax": 0.1214
+    },
+    {
+      "time": 75.71,
+      "asset": "audio/sfx/senyap/dong.wav",
+      "purpose": "Bersambung",
+      "gain": 0.4,
+      "gainMax": 0.0566
+    }
+  ],
+  "musicSource": "generated-original (style-score senyap)",
+  "rightsNotes": "Generated locally without third-party samples; SFX from style-sfx senyap (original, offline)"
+}
