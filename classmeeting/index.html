@@ -55,6 +55,16 @@
   .admin-only{display:none !important}
   body.admin .admin-only{display:inline-flex !important}
   body.admin .admin-block.admin-only{display:block !important}
+  .pin-form{display:flex;gap:6px}
+  body.admin .pin-form{display:none}
+  .pin-form input{font:inherit;font-size:16px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:#fff;width:150px}
+  .pin-form input:focus,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:20px}
+  .modal[hidden]{display:none}
+  .modal .box{background:var(--card2);border:1px solid var(--red);border-radius:14px;padding:22px;max-width:560px;width:100%;box-shadow:0 0 40px var(--red-glow)}
+  .modal p{margin-bottom:14px}
+  .modal textarea{width:100%;height:220px;background:#000;color:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;font:13px/1.4 monospace;margin-bottom:14px}
+  .modal .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
   .hint{text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:16px}
   .badge-admin{display:none;background:var(--red);color:#fff;font-size:.75rem;padding:3px 10px;border-radius:20px;font-weight:700;margin-left:8px}
   body.admin .badge-admin{display:inline-block}
@@ -162,13 +172,12 @@
     </div>
 
     <div class="toolbar">
-      <button class="btn primary" id="btnAdmin">🔒 Masuk Mode Panitia</button>
+      <form id="pinForm" class="pin-form"><input type="password" id="pinInput" placeholder="PIN panitia" autocomplete="off"><button class="btn primary" type="submit">🔒 Masuk Mode Panitia</button></form>
+      <button class="btn primary admin-only" id="btnAdmin">🔓 Keluar Mode Panitia</button>
       <button class="btn admin-only" id="btnShuffle">🔀 Acak Posisi Tim</button>
       <button class="btn admin-only" id="btnClearRes">↺ Hapus Hasil Pertandingan</button>
-      <button class="btn admin-only" id="btnExport">⬇ Simpan File (JSON)</button>
-      <button class="btn admin-only" id="btnImport">⬆ Muat File (JSON)</button>
+      <button class="btn admin-only" id="btnData">💾 Salin / Muat Data</button>
       <button class="btn danger admin-only" id="btnReset">⚠ Reset Semua</button>
-      <input type="file" id="fileImport" accept="application/json,.json" hidden>
     </div>
     <p class="hint" id="hint">Bagan diperbarui oleh panitia.</p>
 
@@ -265,6 +274,13 @@
   &copy; Class Meeting <b>SMK Sakti Gemolong</b> &mdash; Semangat &amp; Kompak untuk Juara
 </footer>
 
+<div class="modal" id="modal" hidden>
+  <div class="box">
+    <p id="modalMsg"></p>
+    <textarea id="modalText" hidden spellcheck="false"></textarea>
+    <div class="acts" id="modalActs"></div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -326,7 +342,7 @@ function load(){
   }catch(e){}
   return defaultState();
 }
-function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+function save(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
 
 /* Resolusi slot -> indeks tim (atau null jika belum ditentukan) */
 function resolve(slot){
@@ -418,56 +434,63 @@ document.getElementById("bracket").addEventListener("click", e => {
   cleanup(); save(); render();
 });
 
+/* Dialog di dalam halaman (pengganti confirm) */
+function dialog(msg, buttons, text){
+  const m = document.getElementById("modal"), acts = document.getElementById("modalActs"), ta = document.getElementById("modalText");
+  document.getElementById("modalMsg").textContent = msg;
+  ta.hidden = text === undefined; ta.value = text || "";
+  acts.innerHTML = "";
+  buttons.forEach(([label, cls, fn]) => {
+    const b = document.createElement("button"); b.className = "btn " + (cls||""); b.textContent = label;
+    b.onclick = () => { if (fn && fn(ta.value) === false) return; m.hidden = true; };
+    acts.appendChild(b);
+  });
+  m.hidden = false;
+}
+function ask(msg, yes){ dialog(msg, [["Batal",""],["Ya, lanjutkan","primary",yes]]); }
+
 function setAdmin(on){
   document.body.classList.toggle("admin", on);
-  document.getElementById("btnAdmin").textContent = on ? "🔓 Keluar Mode Panitia" : "🔒 Masuk Mode Panitia";
   document.getElementById("hint").textContent = on
     ? "Mode Panitia: ubah nama tim di atas, lalu klik nama tim pada bagan untuk menetapkan pemenang (klik lagi untuk membatalkan)."
     : "Bagan diperbarui oleh panitia.";
-  sessionStorage.setItem("classmeet_admin", on ? "1" : "");
+  try{ sessionStorage.setItem("classmeet_admin", on ? "1" : ""); }catch(e){}
   if (on) renderTeamEditor();
 }
-document.getElementById("btnAdmin").onclick = () => {
-  if (document.body.classList.contains("admin")) return setAdmin(false);
-  const p = prompt("Masukkan PIN panitia:");
-  if (p === null) return;
-  if (p === PIN_PANITIA){ setAdmin(true); toast("Mode panitia aktif"); }
+document.getElementById("btnAdmin").onclick = () => setAdmin(false);
+document.getElementById("pinForm").onsubmit = e => {
+  e.preventDefault();
+  const inp = document.getElementById("pinInput");
+  if (inp.value === PIN_PANITIA){ inp.value = ""; setAdmin(true); toast("Mode panitia aktif"); }
   else toast("PIN salah");
 };
 
-document.getElementById("btnShuffle").onclick = () => {
-  if (!confirm("Acak posisi semua tim? Hasil pertandingan akan dihapus.")) return;
+document.getElementById("btnShuffle").onclick = () => ask("Acak posisi semua tim? Hasil pertandingan akan dihapus.", () => {
   const t = state.teams;
   for (let i = t.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [t[i],t[j]] = [t[j],t[i]]; }
   state.results = {}; save(); renderTeamEditor(); render(); toast("Posisi tim diacak");
-};
-document.getElementById("btnClearRes").onclick = () => {
-  if (!confirm("Hapus semua hasil pertandingan? Nama tim tetap.")) return;
+});
+document.getElementById("btnClearRes").onclick = () => ask("Hapus semua hasil pertandingan? Nama tim tetap.", () => {
   state.results = {}; save(); render(); toast("Hasil dihapus");
-};
-document.getElementById("btnReset").onclick = () => {
-  if (!confirm("Reset semua nama tim dan hasil pertandingan?")) return;
+});
+document.getElementById("btnReset").onclick = () => ask("Reset semua nama tim dan hasil pertandingan?", () => {
   state = defaultState(); save(); renderTeamEditor(); render(); toast("Data direset");
-};
-document.getElementById("btnExport").onclick = () => {
-  const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = "bagan-classmeet-ml.json"; a.click();
-  URL.revokeObjectURL(a.href);
-};
-document.getElementById("btnImport").onclick = () => document.getElementById("fileImport").click();
-document.getElementById("fileImport").onchange = e => {
-  const f = e.target.files[0]; if (!f) return;
-  f.text().then(txt => {
-    try{
-      const s = JSON.parse(txt);
-      if (!Array.isArray(s.teams) || s.teams.length !== 20) throw 0;
-      state = {teams:s.teams.map(String), results:s.results||{}};
-      cleanup(); save(); renderTeamEditor(); render(); toast("Data berhasil dimuat");
-    }catch(err){ toast("File tidak valid"); }
-  });
-  e.target.value = "";
-};
+});
+/* Salin / muat data sebagai teks, untuk dipindah ke perangkat lain */
+document.getElementById("btnData").onclick = () => dialog(
+  "Salin teks di bawah untuk menyimpan bagan, atau tempel teks bagan yang tersimpan lalu klik Muat.",
+  [["Tutup",""],
+   ["Salin","", () => { navigator.clipboard.writeText(document.getElementById("modalText").value)
+       .then(() => toast("Data disalin"), () => toast("Salin manual: pilih teks lalu Ctrl+C")); return false; }],
+   ["Muat","primary", txt => {
+     try{
+       const s = JSON.parse(txt);
+       if (!Array.isArray(s.teams) || s.teams.length !== 20) throw 0;
+       state = {teams:s.teams.map(String), results:s.results||{}};
+       cleanup(); save(); renderTeamEditor(); render(); toast("Data berhasil dimuat");
+     }catch(err){ toast("Teks data tidak valid"); return false; }
+   }]],
+  JSON.stringify(state));
 
 let toastTimer;
 function toast(msg){
@@ -477,7 +500,7 @@ function toast(msg){
 
 cleanup();
 render();
-if (sessionStorage.getItem("classmeet_admin")) setAdmin(true);
+try{ if (sessionStorage.getItem("classmeet_admin")) setAdmin(true); }catch(e){}
 </script>
 </body>
 </html>
