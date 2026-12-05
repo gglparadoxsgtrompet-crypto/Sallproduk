@@ -3,216 +3,319 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Class Meeting Mobile Legends - SMK Sakti Gemolong</title>
+<title>Class Meeting Mobile Legends</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --red:#e3122b; --red-dark:#8c0a19; --red-glow:rgba(227,18,43,.45);
-    --bg:#0a0507; --card:#150a0d; --card2:#1d0d12; --line:rgba(227,18,43,.28);
-    --text:#f5f0f1; --muted:#b9a3a8; --blue:#3fa9ff; --gold:#ffc83d; --silver:#d7dde3; --bronze:#d98a4e;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;
-    background-image:radial-gradient(circle at 80% 10%,rgba(227,18,43,.18),transparent 45%),radial-gradient(circle at 10% 80%,rgba(140,10,25,.25),transparent 50%);
-    background-attachment:fixed}
-  h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.03em}
+/* VOICE: ceria tapi rapi, untuk siswa dan panitia sekolah
+   IDEA: papan turnamen di mading sekolah, dibaca dari kiri ke kanan
+   PICTURE: bagan bergaris penghubung, pemenang menyala merah muda
+   COLOUR and TYPE: blush lembut, merah muda banner, biru kristal; Oswald + Poppins
+   LAYOUT: banner, ringkasan & progres, cara membaca, bagan, juara, peraturan */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fdf5f6,#1b1417);
+  --bg2:light-dark(#fbeaee,#231a1e);
+  --card:light-dark(#ffffff,#2a2025);
+  --ink:light-dark(#3b2a30,#f4e9ec);
+  --muted:light-dark(#8b7179,#bba5ac);
+  --line:light-dark(#f0d6dc,#3d2d34);
+  --rose:light-dark(#e0607a,#f2899d);
+  --rose-d:light-dark(#c9475f,#f6a3b3);
+  --rose-s:light-dark(#fde3e8,#43262f);
+  --blue:light-dark(#5b9ee0,#8cc0f2);
+  --blue-s:light-dark(#e4f0fc,#1f3042);
+  --gold:#e8b746; --gold-s:light-dark(#fdf3d8,#3a3020);
+  --silver:#a9b4bf; --silver-s:light-dark(#eef1f4,#2b3036);
+  --bronze:#d48c5c; --bronze-s:light-dark(#fbeadf,#3a281e);
+  --shadow:0 6px 24px light-dark(rgba(201,71,95,.10),rgba(0,0,0,.35));
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:16px/1.6 'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip}
+h1,h2,h3,h4{font-family:'Oswald',sans-serif;font-weight:600;line-height:1.1}
+button{font:inherit}
 
-  /* NAV */
-  nav{position:sticky;top:0;z-index:50;background:rgba(10,5,7,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;max-width:1300px;margin:auto;flex-wrap:wrap}
-  nav .brand{font-family:'Oswald';font-weight:700;font-size:1.1rem;color:#fff}
-  nav .brand span{color:var(--red)}
-  nav ul{display:flex;gap:4px;list-style:none;flex-wrap:wrap}
-  nav a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500;padding:6px 12px;border-radius:6px;transition:.2s}
-  nav a:hover{color:#fff;background:rgba(227,18,43,.18)}
+/* Banner */
+.banner{background:#000;position:relative;overflow:hidden}
+.banner img{display:block;width:100%;max-width:1672px;height:auto;margin:auto;animation:zoom 1.2s ease-out}
+.banner::after{content:'';position:absolute;inset:auto 0 0;height:60px;background:linear-gradient(transparent,var(--bg))}
+@keyframes zoom{from{transform:scale(1.06);opacity:.4}to{transform:none;opacity:1}}
 
-  /* BANNER */
-  .banner{width:100%;background:#000;border-bottom:3px solid var(--red);box-shadow:0 10px 40px var(--red-glow)}
-  .banner img{display:block;width:100%;max-width:1672px;height:auto;margin:auto}
+/* Nav */
+nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:1240px;margin:auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav .brand{font-family:'Oswald';font-weight:700;font-size:1.15rem}
+nav .brand span{color:var(--rose)}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500;padding:8px 14px;border-radius:999px;transition:.25s}
+nav a:hover,nav a.on{color:var(--rose-d);background:var(--rose-s)}
+.tag-admin{display:none;margin-left:8px;font-size:.72rem;background:var(--rose);color:#fff;padding:3px 10px;border-radius:999px;vertical-align:middle;font-family:'Poppins'}
+body.admin .tag-admin{display:inline-block}
 
-  main{max-width:1300px;margin:auto;padding:0 20px}
-  section{padding:56px 0 20px}
-  .sec-title{text-align:center;margin-bottom:30px}
-  .sec-title h2{font-size:clamp(1.8rem,4vw,2.6rem);color:#fff;text-shadow:0 0 18px var(--red-glow)}
-  .sec-title h2 span{color:var(--red)}
-  .sec-title p{color:var(--muted);margin-top:4px}
-  .sec-title::after{content:'';display:block;width:90px;height:4px;margin:12px auto 0;background:linear-gradient(90deg,transparent,var(--red),transparent);border-radius:4px}
+main{max-width:1240px;margin:auto;padding:0 20px}
+section{padding:clamp(40px,6vw,72px) 0 8px}
+.head{text-align:center;margin-bottom:28px}
+.head h2{font-size:clamp(1.9rem,4vw,2.7rem)}
+.head p{color:var(--muted);margin-top:6px;max-width:620px;margin-inline:auto}
+.head::after{content:'';display:block;width:64px;height:4px;border-radius:4px;margin:14px auto 0;background:linear-gradient(90deg,var(--rose),var(--blue))}
 
-  /* INFO CARDS */
-  .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-  .info .c{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
-  .info .c b{display:block;font-family:'Oswald';font-size:2rem;color:var(--red)}
-  .info .c small{color:var(--muted)}
+/* Ringkasan */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s}
+.stat:hover{transform:translateY(-4px);box-shadow:0 12px 30px light-dark(rgba(201,71,95,.18),rgba(0,0,0,.5))}
+.stat b{display:block;font-family:'Oswald';font-size:1.7rem;color:var(--rose-d)}
+.stat small{color:var(--muted);font-size:.9rem}
+.progress{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+.progress .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600}
+.progress .row span:last-child{color:var(--muted);font-weight:500}
+.bar{height:12px;border-radius:99px;background:var(--rose-s);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--rose),var(--blue));transition:width .8s cubic-bezier(.2,.8,.2,1)}
 
-  /* TOOLBAR */
-  .toolbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:18px}
-  .btn{font-family:inherit;font-weight:600;font-size:.88rem;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--text);cursor:pointer;transition:.2s}
-  .btn:hover{border-color:var(--red);box-shadow:0 0 12px var(--red-glow)}
-  .btn.primary{background:linear-gradient(135deg,var(--red),var(--red-dark));border-color:var(--red)}
-  .btn.danger{color:#ff8b98}
-  .admin-only{display:none !important}
-  body.admin .admin-only{display:inline-flex !important}
-  body.admin .admin-block.admin-only{display:block !important}
-  .pin-form{display:flex;gap:6px}
-  body.admin .pin-form{display:none}
-  .pin-form input{font:inherit;font-size:16px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:#fff;width:150px}
-  .pin-form input:focus,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-  .modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:20px}
-  .modal[hidden]{display:none}
-  .modal .box{background:var(--card2);border:1px solid var(--red);border-radius:14px;padding:22px;max-width:560px;width:100%;box-shadow:0 0 40px var(--red-glow)}
-  .modal p{margin-bottom:14px}
-  .modal textarea{width:100%;height:220px;background:#000;color:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;font:13px/1.4 monospace;margin-bottom:14px}
-  .modal .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-  .hint{text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:16px}
-  .badge-admin{display:none;background:var(--red);color:#fff;font-size:.75rem;padding:3px 10px;border-radius:20px;font-weight:700;margin-left:8px}
-  body.admin .badge-admin{display:inline-block}
+/* Cara membaca */
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-bottom:22px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;font-size:.92rem}
+.how b{display:block;font-size:.95rem}
+.how span{color:var(--muted)}
+.sw{flex:none;width:38px;height:26px;border-radius:8px;margin-top:2px}
+.sw.w{background:var(--rose-s);border:2px solid var(--rose)}
+.sw.l{background:var(--card);border:2px solid var(--line);position:relative}
+.sw.l::after{content:'';position:absolute;left:6px;right:6px;top:50%;border-top:2px solid var(--muted)}
+.sw.r{background:var(--blue-s);border:2px solid var(--blue)}
+.sw.t{border:2px dashed var(--line)}
 
-  /* TEAM EDITOR */
-  .team-editor{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:24px}
-  .team-editor h3{margin-bottom:12px;font-size:1.2rem}
-  .team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-  .team-grid label{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
-  .team-grid label span{font-family:'Oswald';color:var(--red);min-width:26px}
-  .team-grid input{flex:1;background:transparent;border:none;color:#fff;font-family:inherit;font-size:.9rem;outline:none;min-width:0}
+/* Panel panitia */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:20px;box-shadow:var(--shadow)}
+.panel .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.panel .top p{color:var(--muted);font-size:.92rem}
+.pin{display:flex;gap:8px;flex-wrap:wrap}
+.pin input,.teams input{font:inherit;font-size:16px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.pin input{width:160px}
+input:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 4px var(--rose-s)}
+.btn{min-height:44px;padding:9px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:.9rem;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn:active{transform:none}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn.main{background:linear-gradient(135deg,var(--rose),#f08aa0);border-color:transparent;color:#fff}
+.btn.soft{background:var(--rose-s);border-color:transparent;color:var(--rose-d)}
+.btn.warn{color:#c2484e}
+.only-admin{display:none}
+body.admin .only-admin{display:block}
+body.admin .pin{display:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.steps{margin:14px 0 4px;padding:12px 16px;border-radius:12px;background:var(--blue-s);font-size:.9rem}
+.steps ol{padding-left:20px}
+.group{margin-top:16px}
+.group h4{font-family:'Poppins';font-size:.92rem;font-weight:600;margin-bottom:8px;color:var(--muted)}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px}
+.teams label{display:flex;align-items:center;gap:8px}
+.teams label span{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:.8rem;font-weight:700;background:var(--rose-s);color:var(--rose-d)}
+.teams.p label span{background:var(--blue-s);color:var(--blue)}
+.teams input{flex:1;width:100%;padding:7px 12px}
 
-  /* BRACKET */
-  .bracket-wrap{overflow-x:auto;padding:10px 4px 20px;border:1px solid var(--line);border-radius:16px;background:rgba(21,10,13,.7)}
-  .bracket{display:flex;gap:34px;min-width:max-content;padding:10px 16px}
-  .round{display:flex;flex-direction:column;min-width:200px}
-  .round h3{font-size:.95rem;text-align:center;color:var(--red);margin-bottom:10px;padding:6px;border-bottom:1px dashed var(--line)}
-  .round .matches{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:14px}
-  .match{position:relative;background:var(--card2);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.4)}
-  .match .mid{font-size:.68rem;color:var(--muted);padding:3px 10px;background:rgba(0,0,0,.35);display:flex;justify-content:space-between}
-  .slot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 10px;font-size:.88rem;border-top:1px solid rgba(255,255,255,.05);transition:.15s}
-  .slot .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
-  .slot.tbd .nm{color:#6f5a5f;font-style:italic}
-  .slot.win{background:linear-gradient(90deg,rgba(227,18,43,.45),rgba(227,18,43,.08));font-weight:700}
-  .slot.win::after{content:'✔';color:#fff;font-size:.8rem}
-  .slot.lose .nm{color:#7b676b;text-decoration:line-through}
-  body.admin .slot.pickable{cursor:pointer}
-  body.admin .slot.pickable:hover{background:rgba(63,169,255,.18)}
-  .bye-list{margin-top:14px;color:var(--muted);font-size:.85rem;text-align:center}
+/* Bagan */
+.swipe{display:none;text-align:center;color:var(--muted);font-size:.88rem;margin-bottom:8px}
+.bwrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:20px}
+.bracket{position:relative;margin:auto}
+.bracket svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.bracket path{fill:none;stroke:var(--line);stroke-width:2.5;stroke-linejoin:round;transition:stroke .4s}
+.bracket path.on{stroke:var(--rose);stroke-width:3}
+.rh{position:absolute;text-align:center}
+.rh b{display:block;font-family:'Oswald';font-weight:600;font-size:1.05rem;color:var(--rose-d)}
+.rh small{color:var(--muted);font-size:.78rem}
+.m{position:absolute;background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;transition:box-shadow .3s,border-color .3s,transform .3s}
+.m:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.m.ready{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-s)}
+.m.done{border-color:color-mix(in srgb,var(--rose) 45%,var(--line))}
+.m.wait{border-style:dashed}
+.m.big{border-width:2px;border-color:var(--gold)}
+.m .mh{height:26px;padding:0 10px;display:flex;align-items:center;justify-content:space-between;font-size:.72rem;font-weight:600;color:var(--muted);background:var(--bg2)}
+.m .st{padding:1px 8px;border-radius:99px;font-size:.68rem}
+.m.ready .st{background:var(--blue-s);color:var(--blue)}
+.m.done .st{background:var(--rose-s);color:var(--rose-d)}
+.s{height:33px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 10px;font-size:.88rem;border-top:1px solid var(--line);transition:background .25s}
+.s .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s.tbd .n{color:var(--muted);font-size:.8rem;font-style:italic}
+.s.win{background:var(--rose-s);color:var(--rose-d);font-weight:700}
+.s.win::after{content:'';flex:none;width:18px;height:18px;border-radius:50%;background:var(--rose) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.s.win.pop{animation:pop .5s ease}
+@keyframes pop{0%{background:var(--rose);color:#fff}100%{}}
+.s.lose .n{color:var(--muted);text-decoration:line-through;opacity:.7}
+body.admin .s.pick{cursor:pointer}
+body.admin .s.pick:hover{background:var(--blue-s)}
+body.admin .s.pick:not(.win):hover::after{content:'Menang?';font-size:.7rem;color:var(--blue);font-weight:600}
 
-  /* PODIUM */
-  .podium{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:end;max-width:760px;margin:30px auto 0}
-  .pod{text-align:center;border-radius:14px 14px 4px 4px;padding:18px 10px;border:1px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card))}
-  .pod .medal{font-size:2.2rem}
-  .pod h4{font-family:'Oswald';text-transform:uppercase;font-size:1.05rem}
-  .pod .who{font-weight:700;margin-top:6px;word-break:break-word}
-  .pod.p1{min-height:220px;border-color:var(--gold);box-shadow:0 0 24px rgba(255,200,61,.25)} .pod.p1 h4{color:var(--gold)}
-  .pod.p2{min-height:180px;border-color:var(--silver)} .pod.p2 h4{color:var(--silver)}
-  .pod.p3{min-height:150px;border-color:var(--bronze)} .pod.p3 h4{color:var(--bronze)}
-  .podium .p2{order:1}.podium .p1{order:2}.podium .p3{order:3}
+/* Juara */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end;max-width:820px;margin:auto}
+.pod{position:relative;overflow:hidden;text-align:center;border-radius:22px 22px 10px 10px;padding:22px 12px;box-shadow:var(--shadow);border:2px solid}
+.pod .rank{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-family:'Oswald';font-size:1.5rem;color:#fff}
+.pod h4{font-size:1.1rem;letter-spacing:.02em}
+.pod .who{margin-top:6px;font-weight:700;font-size:1.02rem;word-break:break-word}
+.pod .who.empty{color:var(--muted);font-weight:500;font-size:.88rem}
+.p1{min-height:230px;background:var(--gold-s);border-color:var(--gold);order:2}.p1 .rank{background:var(--gold)}
+.p2{min-height:190px;background:var(--silver-s);border-color:var(--silver);order:1}.p2 .rank{background:var(--silver)}
+.p3{min-height:165px;background:var(--bronze-s);border-color:var(--bronze);order:3}.p3 .rank{background:var(--bronze)}
+.pod.filled::before{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.5s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
 
-  /* RULES */
-  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
-  .rule{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:22px 24px}
-  .rule h3{display:flex;align-items:center;gap:10px;font-size:1.25rem;margin-bottom:12px}
-  .rule h3 .ltr{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--red);font-size:1.1rem;box-shadow:0 0 12px var(--red-glow)}
-  .rule ol{padding-left:22px}
-  .rule li{margin-bottom:6px;color:#e6dadd}
-  .rule li::marker{color:var(--red);font-weight:700}
-  .rule p{color:#e6dadd}
-  .rule ul.juara{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:8px}
-  .rule ul.juara li{background:rgba(0,0,0,.3);border-radius:8px;padding:8px 12px;font-weight:600}
-  .note{margin-top:24px;background:rgba(63,169,255,.08);border:1px solid rgba(63,169,255,.35);border-radius:12px;padding:16px 20px;color:#d6ebff}
-  .note b{color:var(--blue)}
+/* Peraturan */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.rule{--c:var(--rose);--cs:var(--rose-s);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px;box-shadow:var(--shadow);transition:transform .3s}
+.rule:hover{transform:translateY(-4px)}
+.rule.b{--c:var(--blue);--cs:var(--blue-s)}
+.rule.c{--c:#d9785a;--cs:light-dark(#fdebe4,#3b261f)}
+.rule.d{--c:#c2484e;--cs:light-dark(#fbe2e3,#3d2224)}
+.rule.e{--c:var(--gold);--cs:var(--gold-s)}
+.rule h3{display:flex;align-items:center;gap:12px;font-size:1.3rem;margin-bottom:14px}
+.rule h3 i{font-style:normal;flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--cs);color:var(--c);font-size:1.2rem}
+.rule ol{list-style:none;counter-reset:n;display:grid;gap:8px}
+.rule ol li{counter-increment:n;display:flex;gap:10px;font-size:.95rem}
+.rule ol li::before{content:counter(n);flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:.75rem;font-weight:700;background:var(--cs);color:var(--c);margin-top:1px}
+.rule p{font-size:.95rem}
+.medals{display:grid;gap:8px;margin-top:12px}
+.medals div{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:var(--bg);font-weight:600}
+.medals i{width:14px;height:14px;border-radius:50%}
+.note{margin-top:20px;padding:16px 20px;border-radius:16px;background:var(--blue-s);border:1px solid color-mix(in srgb,var(--blue) 35%,transparent)}
+.note b{color:var(--blue)}
 
-  footer{margin-top:60px;padding:26px 20px;text-align:center;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
-  footer b{color:var(--red)}
+footer{margin-top:64px;padding:28px 20px;text-align:center;color:var(--muted);font-size:.9rem;background:var(--bg2)}
+footer b{color:var(--rose-d)}
 
-  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--red);color:#fff;padding:10px 20px;border-radius:30px;font-weight:600;transition:.3s;z-index:99}
-  .toast.show{transform:translateX(-50%) translateY(0)}
+/* Dialog & toast */
+.modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(40,20,28,.45);backdrop-filter:blur(4px)}
+.modal[hidden]{display:none}
+.modal .box{width:100%;max-width:540px;background:var(--card);border-radius:20px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:up .3s ease}
+.modal p{margin-bottom:14px}
+.modal textarea{width:100%;height:200px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;font:13px/1.4 ui-monospace,monospace;margin-bottom:14px}
+.modal .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+.toast{position:fixed;left:50%;bottom:22px;z-index:99;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:11px 22px;border-radius:99px;font-weight:600;font-size:.92rem;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.toast.show{transform:translate(-50%,0)}
 
-  @media (max-width:600px){
-    .podium{gap:8px}.pod{padding:12px 6px}.pod .medal{font-size:1.6rem}.pod h4{font-size:.85rem}.pod .who{font-size:.8rem}
-    .rules{grid-template-columns:1fr}
-  }
-  @media print{nav,.toolbar,.hint,.team-editor{display:none !important}}
+/* Muncul saat digulir */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){.swipe{display:block}}
+@media(max-width:600px){
+  nav .links{width:100%;justify-content:space-between}nav a{padding:6px 10px;font-size:.85rem}
+  .podium{gap:8px}.pod{padding:16px 6px}.pod .rank{width:42px;height:42px;font-size:1.2rem}.pod h4{font-size:.95rem}.pod .who{font-size:.85rem}
+  .p1{min-height:190px}.p2{min-height:160px}.p3{min-height:140px}
+  .bwrap{padding:14px;border-radius:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}.js .rv{opacity:1;transform:none}}
+@media print{nav,.panel,.swipe,.how{display:none}}
 </style>
 </head>
 <body>
 
 <header class="banner">
-  <img src="banner.png" alt="Banner Class Meeting Mobile Legends SMK Sakti Gemolong - Semangat & Kompak untuk Juara">
+  <img src="banner.png" alt="Class Meeting Mobile Legends SMK Sakti Gemolong - Semangat dan Kompak untuk Juara">
 </header>
 
 <nav>
   <div class="wrap">
-    <div class="brand">CLASS MEETING <span>ML</span><span class="badge-admin">MODE PANITIA</span></div>
-    <ul>
-      <li><a href="#info">Info</a></li>
-      <li><a href="#bagan">Bagan</a></li>
-      <li><a href="#juara">Juara</a></li>
-      <li><a href="#peraturan">Peraturan</a></li>
-    </ul>
+    <div class="brand">Class Meeting <span>ML</span><span class="tag-admin">Mode Panitia</span></div>
+    <div class="links">
+      <a href="#info">Info</a>
+      <a href="#bagan">Bagan</a>
+      <a href="#juara">Juara</a>
+      <a href="#peraturan">Peraturan</a>
+    </div>
   </div>
 </nav>
 
 <main>
   <section id="info">
-    <div class="sec-title">
-      <h2>Class Meeting <span>Mobile Legends</span></h2>
-      <p>SMK Sakti Gemolong &mdash; Semangat &amp; Kompak untuk Juara</p>
+    <div class="head rv">
+      <h2>Class Meeting Mobile Legends</h2>
+      <p>SMK Sakti Gemolong &mdash; semangat &amp; kompak untuk juara</p>
     </div>
-    <div class="info">
-      <div class="c"><b>20</b><small>Tim Peserta</small></div>
-      <div class="c"><b>5 vs 5</b><small>Mode Custom</small></div>
-      <div class="c"><b>Draft Pick</b><small>Pemilihan Hero</small></div>
-      <div class="c"><b>Gugur</b><small>Sistem Pertandingan</small></div>
+    <div class="stats rv">
+      <div class="stat"><b>20 Tim</b><small>Perwakilan kelas, 5 pemain per tim</small></div>
+      <div class="stat"><b>Custom 5 vs 5</b><small>Mode pertandingan</small></div>
+      <div class="stat"><b>Draft Pick</b><small>Cara memilih hero</small></div>
+      <div class="stat"><b>Sistem Gugur</b><small>Kalah sekali langsung tersingkir</small></div>
+    </div>
+    <div class="progress rv">
+      <div class="row"><span id="progTitle">Turnamen belum dimulai</span><span id="progCount">0 dari 20 pertandingan selesai</span></div>
+      <div class="bar"><i id="progBar"></i></div>
     </div>
   </section>
 
   <section id="bagan">
-    <div class="sec-title">
-      <h2>Bagan <span>Pertandingan</span></h2>
-      <p>Sistem gugur &mdash; 20 tim</p>
+    <div class="head rv">
+      <h2>Bagan Pertandingan</h2>
+      <p>Dibaca dari kiri ke kanan. Pemenang setiap pertandingan maju mengikuti garis ke babak berikutnya.</p>
     </div>
 
-    <div class="toolbar">
-      <form id="pinForm" class="pin-form"><input type="password" id="pinInput" placeholder="PIN panitia" autocomplete="off"><button class="btn primary" type="submit">🔒 Masuk Mode Panitia</button></form>
-      <button class="btn primary admin-only" id="btnAdmin">🔓 Keluar Mode Panitia</button>
-      <button class="btn admin-only" id="btnShuffle">🔀 Acak Posisi Tim</button>
-      <button class="btn admin-only" id="btnClearRes">↺ Hapus Hasil Pertandingan</button>
-      <button class="btn admin-only" id="btnData">💾 Salin / Muat Data</button>
-      <button class="btn danger admin-only" id="btnReset">⚠ Reset Semua</button>
-    </div>
-    <p class="hint" id="hint">Bagan diperbarui oleh panitia.</p>
-
-    <div class="team-editor admin-block admin-only">
-      <h3>✏️ Daftar Tim (ubah nama tim / kelas)</h3>
-      <div class="team-grid" id="teamGrid"></div>
+    <div class="how rv">
+      <div><i class="sw w"></i><p><b>Menang</b><span>Tim maju ke babak berikutnya</span></p></div>
+      <div><i class="sw l"></i><p><b>Kalah</b><span>Tim tersingkir dari turnamen</span></p></div>
+      <div><i class="sw r"></i><p><b>Siap main</b><span>Kedua tim sudah ada, tinggal bertanding</span></p></div>
+      <div><i class="sw t"></i><p><b>Menunggu</b><span>Lawan menunggu hasil pertandingan sebelumnya</span></p></div>
     </div>
 
-    <div class="bracket-wrap">
-      <div class="bracket" id="bracket"></div>
+    <div class="panel rv">
+      <div class="top">
+        <p id="panelText">Khusus panitia: masukkan PIN untuk mengubah nama tim dan hasil pertandingan.</p>
+        <form class="pin" id="pinForm">
+          <input type="password" id="pinInput" placeholder="PIN panitia" autocomplete="off" aria-label="PIN panitia">
+          <button class="btn main" type="submit">Masuk Mode Panitia</button>
+        </form>
+        <button class="btn soft only-admin" id="btnLogout">Keluar Mode Panitia</button>
+      </div>
+      <div class="only-admin">
+        <div class="steps">
+          <ol>
+            <li>Tulis nama tim atau kelas di kolom di bawah. Bagan langsung berubah.</li>
+            <li>Setelah pertandingan selesai, klik nama tim yang menang di bagan.</li>
+            <li>Salah klik? Klik lagi nama yang sama untuk membatalkan.</li>
+          </ol>
+        </div>
+        <div class="group">
+          <h4>Tim 1&ndash;12 &middot; langsung masuk 16 Besar</h4>
+          <div class="teams" id="teamsA"></div>
+        </div>
+        <div class="group">
+          <h4>Tim 13&ndash;20 &middot; mulai dari Babak Penyisihan</h4>
+          <div class="teams p" id="teamsB"></div>
+        </div>
+        <div class="tools">
+          <button class="btn" id="btnShuffle">Acak posisi tim</button>
+          <button class="btn" id="btnData">Salin / muat data</button>
+          <button class="btn" id="btnClear">Hapus hasil pertandingan</button>
+          <button class="btn warn" id="btnReset">Reset semua</button>
+        </div>
+      </div>
     </div>
-    <p class="bye-list" id="byeList"></p>
+
+    <p class="swipe">Geser bagan ke samping untuk melihat babak berikutnya &rarr;</p>
+    <div class="bwrap rv"><div class="bracket" id="bracket"></div></div>
   </section>
 
   <section id="juara">
-    <div class="sec-title">
-      <h2>Para <span>Juara</span></h2>
-      <p>Ditentukan berdasarkan hasil pertandingan sampai babak final</p>
+    <div class="head rv">
+      <h2>Para Juara</h2>
+      <p>Terisi otomatis setelah Final dan Perebutan Juara 3 selesai.</p>
     </div>
-    <div class="podium">
-      <div class="pod p1"><div class="medal">🥇</div><h4>Juara 1</h4><div class="who" id="j1">-</div></div>
-      <div class="pod p2"><div class="medal">🥈</div><h4>Juara 2</h4><div class="who" id="j2">-</div></div>
-      <div class="pod p3"><div class="medal">🥉</div><h4>Juara 3</h4><div class="who" id="j3">-</div></div>
+    <div class="podium rv">
+      <div class="pod p1" id="pod1"><div class="rank">1</div><h4>Juara 1</h4><div class="who" id="j1"></div></div>
+      <div class="pod p2" id="pod2"><div class="rank">2</div><h4>Juara 2</h4><div class="who" id="j2"></div></div>
+      <div class="pod p3" id="pod3"><div class="rank">3</div><h4>Juara 3</h4><div class="who" id="j3"></div></div>
     </div>
   </section>
 
   <section id="peraturan">
-    <div class="sec-title">
-      <h2>Peraturan <span>Lomba</span></h2>
-      <p>Wajib dibaca dan dipatuhi oleh seluruh peserta</p>
+    <div class="head rv">
+      <h2>Peraturan Lomba</h2>
+      <p>Wajib dibaca dan dipatuhi oleh seluruh peserta.</p>
     </div>
 
     <div class="rules">
-      <div class="rule">
-        <h3><span class="ltr">A</span> Peraturan Peserta</h3>
+      <article class="rule a rv">
+        <h3><i>A</i>Peraturan Peserta</h3>
         <ol>
           <li>Setiap tim terdiri dari 5 pemain utama.</li>
           <li>Setiap kelas mengirimkan perwakilan sesuai ketentuan panitia.</li>
@@ -223,10 +326,10 @@
           <li>Dilarang menggunakan cheat, script, maupun aplikasi ilegal.</li>
           <li>Peserta wajib mengikuti arahan panitia selama perlombaan.</li>
         </ol>
-      </div>
+      </article>
 
-      <div class="rule">
-        <h3><span class="ltr">B</span> Peraturan Pertandingan</h3>
+      <article class="rule b rv">
+        <h3><i>B</i>Peraturan Pertandingan</h3>
         <ol>
           <li>Pertandingan menggunakan mode Custom 5 vs 5.</li>
           <li>Sistem pertandingan menggunakan sistem gugur.</li>
@@ -237,10 +340,10 @@
           <li>Jika tim tidak hadir setelah batas waktu yang ditentukan, akan dianggap WO.</li>
           <li>Keputusan panitia bersifat final.</li>
         </ol>
-      </div>
+      </article>
 
-      <div class="rule">
-        <h3><span class="ltr">C</span> Larangan</h3>
+      <article class="rule c rv">
+        <h3><i>C</i>Larangan</h3>
         <ol>
           <li>Tidak boleh menggunakan cheat atau aplikasi tambahan yang merugikan lawan.</li>
           <li>Tidak boleh melakukan provokasi selama pertandingan.</li>
@@ -248,259 +351,261 @@
           <li>Tidak boleh mengganti pemain tanpa izin panitia.</li>
           <li>Tidak boleh mengatur hasil pertandingan dengan tim lawan.</li>
         </ol>
-      </div>
+      </article>
 
-      <div class="rule">
-        <h3><span class="ltr">D</span> Sanksi</h3>
+      <article class="rule d rv">
+        <h3><i>D</i>Sanksi</h3>
         <p>Peserta yang melanggar peraturan akan mendapatkan teguran dari panitia. Jika pelanggaran terus dilakukan atau dianggap berat, panitia berhak memberikan sanksi hingga diskualifikasi.</p>
-      </div>
+      </article>
 
-      <div class="rule">
-        <h3><span class="ltr">E</span> Penentuan Juara</h3>
+      <article class="rule e rv">
+        <h3><i>E</i>Penentuan Juara</h3>
         <p>Pemenang ditentukan berdasarkan hasil pertandingan sampai babak final.</p>
-        <ul class="juara">
-          <li>🥇 Juara 1</li>
-          <li>🥈 Juara 2</li>
-          <li>🥉 Juara 3</li>
-        </ul>
-      </div>
+        <div class="medals">
+          <div><i style="background:var(--gold)"></i>Juara 1</div>
+          <div><i style="background:var(--silver)"></i>Juara 2</div>
+          <div><i style="background:var(--bronze)"></i>Juara 3</div>
+        </div>
+      </article>
     </div>
 
-    <div class="note"><b>Catatan:</b> Hal-hal yang belum tercantum dalam peraturan akan ditentukan oleh panitia sesuai kondisi pertandingan.</div>
+    <div class="note rv"><b>Catatan:</b> Hal-hal yang belum tercantum dalam peraturan akan ditentukan oleh panitia sesuai kondisi pertandingan.</div>
   </section>
 </main>
 
-<footer>
-  &copy; Class Meeting <b>SMK Sakti Gemolong</b> &mdash; Semangat &amp; Kompak untuk Juara
-</footer>
+<footer>Class Meeting <b>SMK Sakti Gemolong</b> &middot; Semangat &amp; Kompak untuk Juara</footer>
 
 <div class="modal" id="modal" hidden>
-  <div class="box">
+  <div class="box" role="dialog" aria-modal="true">
     <p id="modalMsg"></p>
     <textarea id="modalText" hidden spellcheck="false"></textarea>
     <div class="acts" id="modalActs"></div>
   </div>
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-/* ================= PENGATURAN ================= */
-// PIN untuk masuk Mode Panitia. Ganti sesuai kebutuhan.
-// Catatan: ini hanya pengaman sederhana di sisi browser, bukan keamanan sungguhan.
+{
+/* PIN Mode Panitia. Ganti sesuai kebutuhan (pengaman sederhana, bukan keamanan sungguhan). */
 const PIN_PANITIA = "panitia123";
-const STORAGE_KEY = "classmeet_ml_bracket_v1";
+const KEY = "classmeet_ml_bracket_v1";
+document.documentElement.classList.add("js");
 
-/* ============ STRUKTUR BAGAN 20 TIM ============
-   Babak Penyisihan : 8 tim (Tim 13-20) -> 4 pemenang
-   16 Besar         : 12 tim langsung (Tim 1-12) + 4 pemenang penyisihan
-   Perempat Final -> Semifinal -> Final + Perebutan Juara 3
-   Slot: {t:n} = tim ke-n (0-based), {w:'ID'} = pemenang match, {l:'ID'} = kalah match */
+/* Struktur bagan 20 tim.
+   {t:n} = tim ke-(n+1), {w:id} = pemenang pertandingan id, {l:id} = yang kalah. no = nomor pertandingan. */
 const ROUNDS = [
-  { name: "Babak Penyisihan", matches: [
-    {id:"P1", a:{t:12}, b:{t:13}},
-    {id:"P2", a:{t:14}, b:{t:15}},
-    {id:"P3", a:{t:16}, b:{t:17}},
-    {id:"P4", a:{t:18}, b:{t:19}},
-  ]},
-  { name: "16 Besar", matches: [
-    {id:"R1", a:{t:0},  b:{w:"P1"}},
-    {id:"R2", a:{t:1},  b:{t:2}},
-    {id:"R3", a:{t:3},  b:{w:"P2"}},
-    {id:"R4", a:{t:4},  b:{t:5}},
-    {id:"R5", a:{t:6},  b:{w:"P3"}},
-    {id:"R6", a:{t:7},  b:{t:8}},
-    {id:"R7", a:{t:9},  b:{w:"P4"}},
-    {id:"R8", a:{t:10}, b:{t:11}},
-  ]},
-  { name: "Perempat Final", matches: [
-    {id:"Q1", a:{w:"R1"}, b:{w:"R2"}},
-    {id:"Q2", a:{w:"R3"}, b:{w:"R4"}},
-    {id:"Q3", a:{w:"R5"}, b:{w:"R6"}},
-    {id:"Q4", a:{w:"R7"}, b:{w:"R8"}},
-  ]},
-  { name: "Semifinal", matches: [
-    {id:"S1", a:{w:"Q1"}, b:{w:"Q2"}},
-    {id:"S2", a:{w:"Q3"}, b:{w:"Q4"}},
-  ]},
-  { name: "Final & Juara 3", matches: [
-    {id:"F",  label:"FINAL",            a:{w:"S1"}, b:{w:"S2"}},
-    {id:"T3", label:"PEREBUTAN JUARA 3", a:{l:"S1"}, b:{l:"S2"}},
-  ]},
+  {name:"Babak Penyisihan", sub:"8 tim, 4 lolos", m:[
+    {id:"P1",no:1,a:{t:12},b:{t:13}},{id:"P2",no:2,a:{t:14},b:{t:15}},
+    {id:"P3",no:3,a:{t:16},b:{t:17}},{id:"P4",no:4,a:{t:18},b:{t:19}}]},
+  {name:"16 Besar", sub:"16 tim, 8 lolos", m:[
+    {id:"R1",no:5,a:{t:0},b:{w:"P1"}},{id:"R2",no:6,a:{t:1},b:{t:2}},
+    {id:"R3",no:7,a:{t:3},b:{w:"P2"}},{id:"R4",no:8,a:{t:4},b:{t:5}},
+    {id:"R5",no:9,a:{t:6},b:{w:"P3"}},{id:"R6",no:10,a:{t:7},b:{t:8}},
+    {id:"R7",no:11,a:{t:9},b:{w:"P4"}},{id:"R8",no:12,a:{t:10},b:{t:11}}]},
+  {name:"Perempat Final", sub:"8 tim, 4 lolos", m:[
+    {id:"Q1",no:13,a:{w:"R1"},b:{w:"R2"}},{id:"Q2",no:14,a:{w:"R3"},b:{w:"R4"}},
+    {id:"Q3",no:15,a:{w:"R5"},b:{w:"R6"}},{id:"Q4",no:16,a:{w:"R7"},b:{w:"R8"}}]},
+  {name:"Semifinal", sub:"4 tim, 2 lolos", m:[
+    {id:"S1",no:17,a:{w:"Q1"},b:{w:"Q2"}},{id:"S2",no:18,a:{w:"Q3"},b:{w:"Q4"}}]},
+  {name:"Final", sub:"Juara 1, 2 dan 3", m:[
+    {id:"F",no:20,label:"Final",a:{w:"S1"},b:{w:"S2"}},
+    {id:"T3",no:19,label:"Perebutan Juara 3",a:{l:"S1"},b:{l:"S2"}}]}
 ];
-const MATCH = {};
-ROUNDS.forEach(r => r.matches.forEach(m => MATCH[m.id] = m));
+const M = {};
+ROUNDS.forEach(r => r.m.forEach(m => M[m.id] = m));
 
-function defaultState(){
-  return { teams: Array.from({length:20}, (_,i) => "Tim " + (i+1)), results: {} };
-}
-let state = load();
+const fresh = () => ({teams:Array.from({length:20},(_,i)=>"Tim "+(i+1)), results:{}});
+let state = fresh(), lastPick = null;
+try{
+  const s = JSON.parse(localStorage.getItem(KEY));
+  if (s && Array.isArray(s.teams) && s.teams.length === 20) state = {teams:s.teams.map(String), results:s.results||{}};
+}catch(e){}
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} };
 
-function load(){
-  try{
-    const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (s && Array.isArray(s.teams) && s.teams.length === 20) return {teams:s.teams.map(String), results:s.results||{}};
-  }catch(e){}
-  return defaultState();
+const resolve = s => "t" in s ? s.t : "w" in s ? winner(s.w) : loser(s.l);
+const pair = id => [resolve(M[id].a), resolve(M[id].b)];
+function winner(id){
+  const [a,b] = pair(id), w = state.results[id];
+  return a !== null && b !== null && (w === a || w === b) ? w : null;
 }
-function save(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
-
-/* Resolusi slot -> indeks tim (atau null jika belum ditentukan) */
-function resolve(slot){
-  if ("t" in slot) return slot.t;
-  if ("w" in slot) return winnerOf(slot.w);
-  if ("l" in slot) return loserOf(slot.l);
-  return null;
-}
-function teamsOf(id){ const m = MATCH[id]; return [resolve(m.a), resolve(m.b)]; }
-function winnerOf(id){
-  const [a,b] = teamsOf(id), w = state.results[id];
-  return (w !== undefined && w !== null && (w === a || w === b) && a !== null && b !== null) ? w : null;
-}
-function loserOf(id){
-  const w = winnerOf(id); if (w === null) return null;
-  const [a,b] = teamsOf(id); return w === a ? b : a;
-}
-/* Bersihkan hasil yang sudah tidak valid (misalnya pemenang babak sebelumnya diubah) */
+function loser(id){ const w = winner(id); if (w === null) return null; const [a,b] = pair(id); return w === a ? b : a; }
 function cleanup(){
-  let changed = true;
-  while (changed){
-    changed = false;
-    for (const id in state.results){
-      if (!MATCH[id] || winnerOf(id) === null){ delete state.results[id]; changed = true; }
-    }
-  }
+  let again = true;
+  while (again){ again = false;
+    for (const id in state.results) if (!M[id] || winner(id) === null){ delete state.results[id]; again = true; } }
 }
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const title = m => m.label || "Pertandingan " + m.no;
+const waitText = s => "w" in s ? "Menunggu pemenang #" + M[s.w].no : "Menunggu yang kalah #" + M[s.l].no;
 
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function slotLabel(slot){
-  if ("w" in slot) return "Pemenang " + slot.w;
-  if ("l" in slot) return "Kalah " + slot.l;
-  return "TBD";
+/* Tata letak bagan */
+const W = 192, H = 92, G = 18, CG = 46, TOP = 56;
+function layout(){
+  const p = {};
+  ROUNDS[1].m.forEach((m,k) => p[m.id] = {x:W+CG, y:TOP + k*(H+G)});
+  ROUNDS[0].m.forEach((m,k) => p[m.id] = {x:0, y:p["R"+(2*k+1)].y});
+  const mid = (id, col) => { const m = M[id]; p[id] = {x:col*(W+CG), y:(p[m.a.w].y + p[m.b.w].y)/2}; };
+  ["Q1","Q2","Q3","Q4"].forEach(id => mid(id,2));
+  ["S1","S2"].forEach(id => mid(id,3));
+  mid("F",4);
+  p.T3 = {x:4*(W+CG), y:p.F.y + H + 74};
+  return p;
 }
+const POS = layout();
+const BW = 5*W + 4*CG, BH = TOP + 8*(H+G) - G;
 
 function renderBracket(){
   const el = document.getElementById("bracket");
-  el.innerHTML = ROUNDS.map(r => `
-    <div class="round">
-      <h3>${esc(r.name)}</h3>
-      <div class="matches">
-        ${r.matches.map(m => {
-          const [a,b] = teamsOf(m.id), w = winnerOf(m.id);
-          const slot = (t, s) => {
-            if (t === null) return `<div class="slot tbd"><span class="nm">${esc(slotLabel(s))}</span></div>`;
-            const cls = w === null ? "" : (w === t ? "win" : "lose");
-            const pick = (a !== null && b !== null) ? "pickable" : "";
-            return `<div class="slot ${cls} ${pick}" data-m="${m.id}" data-t="${t}" title="${esc(state.teams[t])}"><span class="nm">${esc(state.teams[t])}</span></div>`;
-          };
-          return `<div class="match"><div class="mid"><span>${esc(m.label || "Match " + m.id)}</span>${w!==null?"<span>Selesai</span>":""}</div>${slot(a,m.a)}${slot(b,m.b)}</div>`;
-        }).join("")}
-      </div>
-    </div>`).join("");
+  el.style.width = BW + "px"; el.style.height = BH + "px";
+  let lines = "", heads = "", cards = "";
+  ROUNDS.forEach((r,i) => {
+    heads += `<div class="rh" style="left:${i*(W+CG)}px;top:0;width:${W}px"><b>${r.name}</b><small>${r.sub}</small></div>`;
+  });
+  heads += `<div class="rh" style="left:${POS.T3.x}px;top:${POS.T3.y-30}px;width:${W}px"><small>Yang kalah di Semifinal</small></div>`;
 
-  const byes = [];
-  for (let i = 0; i < 12; i++) byes.push(state.teams[i]);
-  document.getElementById("byeList").innerHTML =
-    "<b>Langsung ke 16 Besar:</b> " + byes.map(esc).join(", ");
+  for (const id in M){
+    const m = M[id], pos = POS[id], [a,b] = pair(id), w = winner(id);
+    ["a","b"].forEach((side,i) => {
+      const src = m[side].w; if (!src) return;
+      const s = POS[src], x1 = s.x + W, y1 = s.y + 26 + 33, x2 = pos.x, y2 = pos.y + 26 + 16.5 + i*33, mx = x1 + CG/2;
+      lines += `<path class="${winner(src)!==null?"on":""}" d="M${x1} ${y1}H${mx}V${y2}H${x2}"/>`;
+    });
+    const state_ = w !== null ? "done" : (a !== null && b !== null ? "ready" : "wait");
+    const badge = {done:"Selesai", ready:"Siap main", wait:"Menunggu"}[state_];
+    const slot = (t, s) => {
+      if (t === null) return `<div class="s tbd"><span class="n">${waitText(s)}</span></div>`;
+      const c = w === null ? "" : (w === t ? "win" + (lastPick === id ? " pop" : "") : "lose");
+      const pick = state_ !== "wait" ? "pick" : "";
+      return `<div class="s ${c} ${pick}" data-m="${id}" data-t="${t}" title="${esc(state.teams[t])}"><span class="n">${esc(state.teams[t])}</span></div>`;
+    };
+    cards += `<div class="m ${state_} ${id==="F"?"big":""}" style="left:${pos.x}px;top:${pos.y}px;width:${W}px">
+      <div class="mh"><span>${title(m)}</span><span class="st">${badge}</span></div>${slot(a,m.a)}${slot(b,m.b)}</div>`;
+  }
+  el.innerHTML = `<svg width="${BW}" height="${BH}">${lines}</svg>${heads}${cards}`;
+}
+
+function renderProgress(){
+  const done = Object.keys(M).filter(id => winner(id) !== null).length;
+  document.getElementById("progCount").textContent = done + " dari 20 pertandingan selesai";
+  document.getElementById("progBar").style.width = (done/20*100) + "%";
+  let t = "Turnamen belum dimulai";
+  if (done === 20) t = "Turnamen selesai! Selamat kepada para juara";
+  else if (done > 0){
+    const r = ROUNDS.find(r => r.m.some(m => winner(m.id) === null));
+    t = "Sedang berlangsung: " + r.name;
+  }
+  document.getElementById("progTitle").textContent = t;
 }
 
 function renderPodium(){
-  const n = t => t === null ? "-" : esc(state.teams[t]);
-  document.getElementById("j1").innerHTML = n(winnerOf("F"));
-  document.getElementById("j2").innerHTML = n(loserOf("F"));
-  document.getElementById("j3").innerHTML = n(winnerOf("T3"));
+  [["j1","pod1",winner("F")],["j2","pod2",loser("F")],["j3","pod3",winner("T3")]].forEach(([j,p,t]) => {
+    const el = document.getElementById(j);
+    el.textContent = t === null ? "Belum ditentukan" : state.teams[t];
+    el.classList.toggle("empty", t === null);
+    document.getElementById(p).classList.toggle("filled", t !== null);
+  });
 }
 
-function renderTeamEditor(){
-  const g = document.getElementById("teamGrid");
-  g.innerHTML = state.teams.map((t,i) =>
-    `<label><span>${i+1}.</span><input type="text" maxlength="40" data-i="${i}" value="${esc(t)}"></label>`).join("");
+function renderTeams(){
+  const row = i => `<label><span>${i+1}</span><input type="text" maxlength="40" data-i="${i}" value="${esc(state.teams[i])}" aria-label="Nama tim ${i+1}"></label>`;
+  document.getElementById("teamsA").innerHTML = [...Array(12).keys()].map(row).join("");
+  document.getElementById("teamsB").innerHTML = [...Array(8).keys()].map(i => row(i+12)).join("");
 }
+const render = () => { renderBracket(); renderProgress(); renderPodium(); };
 
-function render(){ renderBracket(); renderPodium(); }
-
-/* ================= EVENT ================= */
-document.getElementById("teamGrid").addEventListener("input", e => {
-  const i = e.target.dataset.i; if (i === undefined) return;
-  state.teams[+i] = e.target.value.trim() || ("Tim " + (+i + 1));
-  save(); render();
-});
-
-document.getElementById("bracket").addEventListener("click", e => {
-  if (!document.body.classList.contains("admin")) return;
-  const s = e.target.closest(".slot.pickable"); if (!s) return;
-  const id = s.dataset.m, t = +s.dataset.t;
-  if (state.results[id] === t) delete state.results[id];  // klik lagi = batal
-  else state.results[id] = t;
-  cleanup(); save(); render();
-});
-
-/* Dialog di dalam halaman (pengganti confirm) */
+/* Dialog & toast */
 function dialog(msg, buttons, text){
-  const m = document.getElementById("modal"), acts = document.getElementById("modalActs"), ta = document.getElementById("modalText");
+  const md = document.getElementById("modal"), ta = document.getElementById("modalText"), acts = document.getElementById("modalActs");
   document.getElementById("modalMsg").textContent = msg;
   ta.hidden = text === undefined; ta.value = text || "";
   acts.innerHTML = "";
   buttons.forEach(([label, cls, fn]) => {
-    const b = document.createElement("button"); b.className = "btn " + (cls||""); b.textContent = label;
-    b.onclick = () => { if (fn && fn(ta.value) === false) return; m.hidden = true; };
+    const b = document.createElement("button"); b.className = "btn " + cls; b.textContent = label;
+    b.onclick = () => { if (fn && fn(ta.value) === false) return; md.hidden = true; };
     acts.appendChild(b);
   });
-  m.hidden = false;
+  md.hidden = false;
 }
-function ask(msg, yes){ dialog(msg, [["Batal",""],["Ya, lanjutkan","primary",yes]]); }
+const ask = (msg, yes) => dialog(msg, [["Batal",""],["Ya, lanjutkan","main",yes]]);
+let tt;
+function toast(msg){
+  const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2300);
+}
 
 function setAdmin(on){
   document.body.classList.toggle("admin", on);
-  document.getElementById("hint").textContent = on
-    ? "Mode Panitia: ubah nama tim di atas, lalu klik nama tim pada bagan untuk menetapkan pemenang (klik lagi untuk membatalkan)."
-    : "Bagan diperbarui oleh panitia.";
+  document.getElementById("panelText").textContent = on
+    ? "Mode panitia aktif. Ikuti langkah di bawah untuk mengisi bagan."
+    : "Khusus panitia: masukkan PIN untuk mengubah nama tim dan hasil pertandingan.";
   try{ sessionStorage.setItem("classmeet_admin", on ? "1" : ""); }catch(e){}
-  if (on) renderTeamEditor();
+  if (on) renderTeams();
 }
-document.getElementById("btnAdmin").onclick = () => setAdmin(false);
-document.getElementById("pinForm").onsubmit = e => {
+
+/* Event */
+document.getElementById("pinForm").addEventListener("submit", e => {
   e.preventDefault();
   const inp = document.getElementById("pinInput");
   if (inp.value === PIN_PANITIA){ inp.value = ""; setAdmin(true); toast("Mode panitia aktif"); }
-  else toast("PIN salah");
-};
+  else { toast("PIN salah, coba lagi"); inp.select(); }
+});
+document.getElementById("btnLogout").addEventListener("click", () => { setAdmin(false); toast("Keluar dari mode panitia"); });
 
-document.getElementById("btnShuffle").onclick = () => ask("Acak posisi semua tim? Hasil pertandingan akan dihapus.", () => {
+const onTeamInput = e => {
+  const i = e.target.dataset.i; if (i === undefined) return;
+  state.teams[+i] = e.target.value.trim() || "Tim " + (+i + 1);
+  save(); render();
+};
+document.getElementById("teamsA").addEventListener("input", onTeamInput);
+document.getElementById("teamsB").addEventListener("input", onTeamInput);
+
+document.getElementById("bracket").addEventListener("click", e => {
+  if (!document.body.classList.contains("admin")) return;
+  const s = e.target.closest(".s.pick"); if (!s) return;
+  const id = s.dataset.m, t = +s.dataset.t;
+  if (state.results[id] === t){ delete state.results[id]; lastPick = null; toast("Hasil dibatalkan"); }
+  else { state.results[id] = t; lastPick = id; toast(state.teams[t] + " menang!"); }
+  cleanup(); save(); render();
+});
+
+document.getElementById("btnShuffle").addEventListener("click", () => ask("Acak posisi semua tim? Hasil pertandingan yang sudah diisi akan dihapus.", () => {
   const t = state.teams;
-  for (let i = t.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [t[i],t[j]] = [t[j],t[i]]; }
-  state.results = {}; save(); renderTeamEditor(); render(); toast("Posisi tim diacak");
-});
-document.getElementById("btnClearRes").onclick = () => ask("Hapus semua hasil pertandingan? Nama tim tetap.", () => {
-  state.results = {}; save(); render(); toast("Hasil dihapus");
-});
-document.getElementById("btnReset").onclick = () => ask("Reset semua nama tim dan hasil pertandingan?", () => {
-  state = defaultState(); save(); renderTeamEditor(); render(); toast("Data direset");
-});
-/* Salin / muat data sebagai teks, untuk dipindah ke perangkat lain */
-document.getElementById("btnData").onclick = () => dialog(
-  "Salin teks di bawah untuk menyimpan bagan, atau tempel teks bagan yang tersimpan lalu klik Muat.",
+  for (let i = t.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [t[i],t[j]] = [t[j],t[i]]; }
+  state.results = {}; save(); renderTeams(); render(); toast("Posisi tim sudah diacak");
+}));
+document.getElementById("btnClear").addEventListener("click", () => ask("Hapus semua hasil pertandingan? Nama tim tetap.", () => {
+  state.results = {}; save(); render(); toast("Hasil pertandingan dihapus");
+}));
+document.getElementById("btnReset").addEventListener("click", () => ask("Reset semua nama tim dan hasil pertandingan?", () => {
+  state = fresh(); save(); renderTeams(); render(); toast("Semua data direset");
+}));
+document.getElementById("btnData").addEventListener("click", () => dialog(
+  "Salin teks ini untuk menyimpan bagan atau memindahkannya ke perangkat lain. Untuk memuat, tempel teks bagan lalu klik Muat.",
   [["Tutup",""],
-   ["Salin","", () => { navigator.clipboard.writeText(document.getElementById("modalText").value)
-       .then(() => toast("Data disalin"), () => toast("Salin manual: pilih teks lalu Ctrl+C")); return false; }],
-   ["Muat","primary", txt => {
+   ["Salin","soft", v => { navigator.clipboard.writeText(v).then(() => toast("Data disalin"), () => toast("Pilih teks lalu tekan Ctrl+C")); return false; }],
+   ["Muat","main", v => {
      try{
-       const s = JSON.parse(txt);
+       const s = JSON.parse(v);
        if (!Array.isArray(s.teams) || s.teams.length !== 20) throw 0;
        state = {teams:s.teams.map(String), results:s.results||{}};
-       cleanup(); save(); renderTeamEditor(); render(); toast("Data berhasil dimuat");
+       cleanup(); save(); renderTeams(); render(); toast("Data berhasil dimuat");
      }catch(err){ toast("Teks data tidak valid"); return false; }
    }]],
-  JSON.stringify(state));
+  JSON.stringify(state)));
+document.getElementById("modal").addEventListener("click", e => { if (e.target.id === "modal") e.target.hidden = true; });
 
-let toastTimer;
-function toast(msg){
-  const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
-}
+/* Animasi muncul & menu aktif */
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } }), {threshold:.12});
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+const links = [...document.querySelectorAll("nav a")];
+const navObs = new IntersectionObserver(es => es.forEach(x => {
+  if (x.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + x.target.id));
+}), {rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("main section").forEach(s => navObs.observe(s));
 
-cleanup();
-render();
+cleanup(); render();
 try{ if (sessionStorage.getItem("classmeet_admin")) setAdmin(true); }catch(e){}
+}
 </script>
 </body>
 </html>
