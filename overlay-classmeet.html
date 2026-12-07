@@ -2,233 +2,259 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Overlay CLASSMEET - SMK Sakti Gemolong</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+<title>Overlay CLASSMEET MLBB - SMK Sakti Gemolong</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
 <style>
 /*
-  Overlay CLASSMEET 1920x1080 — semua animasi berulang tiap 12 detik (loop mulus).
-  ?bg=transparent  -> latar transparan untuk OBS Browser Source
-  ?text=CLASSMEET  -> ganti teks bawah
+  Overlay CLASSMEET (Mobile Legends) 1920x1080 — semua animasi berulang tiap 12 detik.
+  ?bg=transparent  -> latar transparan (OBS Browser Source)
+  ?text=CLASSMEET  -> teks bawah
+  ?map=360         -> ukuran kotak minimap (px)
 */
 :root{
-  --g1:#fff6c9; --g2:#f7d774; --g3:#e0b13a; --g4:#b8860b; --g5:#7a5506;
-  --gold:linear-gradient(180deg,#fff3b0 0%,#f5cf5d 30%,#c9961c 52%,#f3d36b 70%,#9c6f08 100%);
-  --pearl:linear-gradient(180deg,#ffffff 0%,#f6f3ea 45%,#e6e0cf 100%);
+  --map:360px;
+  --gold:linear-gradient(180deg,#fff4bd 0%,#f4cd57 28%,#c28d13 52%,#f2d06a 72%,#96690a 100%);
+  --goldH:linear-gradient(90deg,#96690a,#f4cd57 30%,#fff4bd 50%,#f4cd57 70%,#96690a);
+  --pearl:linear-gradient(180deg,#ffffff 0%,#f7f4ec 50%,#e4ddc9 100%);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1920px;height:1080px;overflow:hidden}
-body{background:#00ff00;position:relative;font-family:'Cinzel',serif}
+body{background:#00ff00;position:relative;font-family:'Exo 2',sans-serif}
 body.transparent{background:transparent}
-.abs{position:absolute}
 
-/* ================= TOP ================= */
-/* sayap kiri-kanan */
-.wing{position:absolute;top:0;height:74px;width:700px}
-.wing.l{left:260px}
-.wing.r{right:260px;transform:scaleX(-1)}
-.wing .gold{position:absolute;inset:0;background:var(--gold);
-  clip-path:polygon(0 0,100% 0,100% 100%,7% 100%)}
-.wing .white{position:absolute;left:8px;right:0;top:0;bottom:7px;background:var(--pearl);
-  clip-path:polygon(0 0,100% 0,100% 100%,7% 100%);overflow:hidden}
-.wing .white::before{content:'';position:absolute;inset:0;
-  background:repeating-linear-gradient(120deg,transparent 0 26px,rgba(224,177,58,.16) 26px 29px)}
-.wing .stripe{position:absolute;left:70px;right:20px;top:24px;height:4px;background:var(--gold);border-radius:3px}
-.wing .stripe.b{top:38px;left:90px;height:2px;opacity:.7}
-.sweep{position:absolute;top:-20%;bottom:-20%;width:140px;left:-200px;transform:skewX(-25deg);
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,0),rgba(255,250,220,.95),rgba(255,255,255,0),transparent);
-  animation:sweep 3s ease-in-out infinite}
-.wing.r .sweep{animation-delay:-1.5s}
-/* garis emas bawah sayap + komet cahaya */
-.rail{position:absolute;top:82px;height:3px;width:620px;background:linear-gradient(90deg,transparent,var(--g3) 20%,var(--g2));}
-.rail.l{left:330px}.rail.r{right:330px;transform:scaleX(-1)}
-.comet{position:absolute;top:-5px;width:90px;height:13px;border-radius:50%;
-  background:radial-gradient(ellipse at 85% 50%,#fff 0 12%,rgba(255,236,150,.9) 30%,transparent 70%);
-  filter:blur(1px);animation:comet 2s linear infinite}
+/* ================= KOTAK MINIMAP ================= */
+.map{position:absolute;left:0;top:0;width:calc(var(--map) + 18px);height:calc(var(--map) + 18px)}
+.map .frame{position:absolute;inset:0;background:var(--gold);
+  clip-path:polygon(0 0,100% 0,100% 86%,86% 100%,0 100%,0 calc(100% - 4px),
+    calc(86% - 4px) calc(100% - 4px) ,calc(100% - 14px) 86%,calc(100% - 14px) 0, 0 0)}
+.map .frame2{position:absolute;inset:0;background:#fff;
+  clip-path:polygon(calc(100% - 14px) 0,calc(100% - 10px) 0,calc(100% - 10px) calc(86% - 2px),calc(86% - 2px) calc(100% - 10px),0 calc(100% - 10px),0 calc(100% - 14px),calc(86% - 4px) calc(100% - 14px),calc(100% - 14px) calc(86% - 4px))}
+/* cahaya berjalan mengelilingi bingkai */
+.map .run{position:absolute;inset:0;
+  background:conic-gradient(from var(--a,0deg) at 50% 50%,transparent 0 80%,rgba(255,255,255,.0) 82%,#fff 90%,#ffe9a0 93%,transparent 95%);
+  clip-path:polygon(0 0,100% 0,100% 86%,86% 100%,0 100%,0 calc(100% - 14px),calc(86% - 4px) calc(100% - 14px),calc(100% - 14px) calc(86% - 4px),calc(100% - 14px) 0);
+  filter:blur(1px) drop-shadow(0 0 6px #fff);animation:runA 3s linear infinite}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.map .glow{position:absolute;inset:0;box-shadow:inset -6px -6px 16px rgba(255,214,90,.0);
+  filter:drop-shadow(4px 4px 10px rgba(255,205,70,.8))}
+.map .tick{position:absolute;width:26px;height:26px;border:3px solid #fff;filter:drop-shadow(0 0 4px #f4cd57)}
+.map .tick.a{right:22px;top:8px;border-left:0;border-bottom:0}
+.map .tick.b{left:8px;bottom:22px;border-right:0;border-top:0}
+.map-tab{position:absolute;left:0;top:calc(var(--map) + 18px);height:44px;width:250px;
+  background:var(--gold);clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+.map-tab .in{position:absolute;inset:0 5px 5px 0;background:var(--pearl);clip-path:polygon(0 0,100% 0,88% 100%,0 100%);
+  display:flex;align-items:center;gap:10px;padding-left:18px;font:700 26px 'Rajdhani',sans-serif;letter-spacing:4px;color:#7a5506}
+.map-tab .rec{width:14px;height:14px;border-radius:50%;background:#e8b520;box-shadow:0 0 10px #ffcf40;animation:blink 1s steps(2) infinite}
 
-/* plakat tengah tempat logo */
-.plate{position:absolute;top:0;left:50%;transform:translateX(-50%);width:470px;height:160px}
-.plate .gold{position:absolute;inset:0;background:var(--gold);
-  clip-path:polygon(0 0,100% 0,88% 100%,12% 100%)}
-.plate .white{position:absolute;inset:0 9px 9px;background:var(--pearl);
-  clip-path:polygon(0 0,100% 0,88% 100%,12% 100%)}
+/* ================= LOGO / CREST ATAS ================= */
+.toplines{position:absolute;top:26px;height:4px;background:var(--goldH);filter:drop-shadow(0 0 4px rgba(255,215,90,.8))}
+.toplines.l{left:calc(var(--map) + 40px);right:calc(50% + 150px)}
+.toplines.r{left:calc(50% + 150px);right:120px}
+.toplines.l2,.toplines.r2{top:38px;height:2px;opacity:.85;background:#fff}
+.toplines.l2{left:calc(var(--map) + 80px);right:calc(50% + 160px)}
+.toplines.r2{left:calc(50% + 160px);right:160px}
+.comet{position:absolute;top:-6px;width:120px;height:16px;border-radius:50%;
+  background:radial-gradient(ellipse at 80% 50%,#fff 0 12%,rgba(255,232,150,.9) 32%,transparent 70%);animation:cometL 3s linear infinite}
+.toplines.r .comet{animation-name:cometR}
+.diamond{position:absolute;width:16px;height:16px;background:var(--gold);transform:rotate(45deg);top:20px;
+  box-shadow:0 0 10px #ffd86a}
 
-/* halo + sinar berputar di belakang logo */
-.halo{position:absolute;left:50%;top:170px;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;
-  background:repeating-conic-gradient(from 0deg,rgba(255,231,140,.0) 0deg 7deg,rgba(255,224,120,.55) 9deg,rgba(255,231,140,0) 11deg 22.5deg);
-  -webkit-mask:radial-gradient(circle,#000 18%,rgba(0,0,0,.6) 38%,transparent 66%);
-          mask:radial-gradient(circle,#000 18%,rgba(0,0,0,.6) 38%,transparent 66%);
+.rays{position:absolute;left:50%;top:115px;width:700px;height:700px;margin:-350px 0 0 -350px;border-radius:50%;
+  background:repeating-conic-gradient(rgba(255,236,160,0) 0deg 8deg,rgba(255,226,120,.6) 10deg,rgba(255,236,160,0) 12deg 24deg);
+  -webkit-mask:radial-gradient(circle,#000 14%,rgba(0,0,0,.55) 34%,transparent 62%);mask:radial-gradient(circle,#000 14%,rgba(0,0,0,.55) 34%,transparent 62%);
   animation:spin 12s linear infinite}
-.halo.b{top:170px;width:520px;height:520px;margin:-260px 0 0 -260px;animation:spinr 12s linear infinite;opacity:.8;
-  background:repeating-conic-gradient(from 5deg,rgba(255,255,255,0) 0deg 12deg,rgba(255,255,255,.65) 14deg,rgba(255,255,255,0) 16deg 30deg)}
-.glow{position:absolute;left:50%;top:170px;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,245,200,.95) 0%,rgba(255,214,90,.55) 35%,transparent 70%);
-  animation:breathe 3s ease-in-out infinite}
-.ring{position:absolute;left:50%;top:170px;width:330px;height:330px;margin:-165px 0 0 -165px;border-radius:50%;
-  border:3px solid transparent;
-  background:conic-gradient(from 0deg,transparent 0 70%,var(--g2) 85%,#fff 92%,transparent 93%) border-box;
-  -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
-          mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);
-  animation:spin 3s linear infinite}
-.ring.o{width:380px;height:380px;margin:-190px 0 0 -190px;animation:spinr 4s linear infinite;opacity:.8}
+.rays.b{width:560px;height:560px;margin:-280px 0 0 -280px;animation:spinR 12s linear infinite;
+  background:repeating-conic-gradient(rgba(255,255,255,0) 0deg 13deg,rgba(255,255,255,.7) 15deg,rgba(255,255,255,0) 17deg 30deg)}
+.halo{position:absolute;left:50%;top:115px;width:380px;height:380px;margin:-190px 0 0 -190px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,248,215,1) 0%,rgba(255,216,100,.6) 38%,transparent 70%);animation:breathe 3s ease-in-out infinite}
 
-.logo{position:absolute;left:50%;top:12px;width:236px;margin-left:-118px;
-  filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 4px var(--g3)) drop-shadow(0 6px 10px rgba(80,50,0,.45));
-  animation:float 6s ease-in-out infinite}
-.logo img{width:100%;display:block}
+.crest{position:absolute;left:50%;top:0;width:270px;height:250px;margin-left:-135px}
+.crest .g{position:absolute;inset:0;background:var(--gold);
+  clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)}
+.crest .w{position:absolute;inset:0 9px 13px;background:var(--pearl);
+  clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)}
+.crest .w2{position:absolute;inset:0 18px 26px;border:2px solid rgba(194,141,19,.6);
+  clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);background:transparent}
+.crest .sweep{position:absolute;inset:0;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)}
+.crest .sweep::before{content:'';position:absolute;top:-20%;bottom:-20%;width:90px;left:-150px;transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);animation:sweep 4s ease-in-out infinite}
+.crest .ring{position:absolute;left:50%;top:104px;width:236px;height:236px;margin:-118px 0 0 -118px;border-radius:50%;
+  background:conic-gradient(transparent 0 72%,#f4cd57 86%,#fff 93%,transparent 94%);
+  -webkit-mask:radial-gradient(circle,transparent 63%,#000 64.5%,#000 66%,transparent 67.5%);mask:radial-gradient(circle,transparent 63%,#000 64.5%,#000 66%,transparent 67.5%);
+  animation:spin 3s linear infinite;filter:drop-shadow(0 0 4px #ffd86a)}
+.logo{position:absolute;left:50%;top:14px;width:158px;margin-left:-79px;animation:float 6s ease-in-out infinite;
+  filter:drop-shadow(0 4px 6px rgba(90,60,0,.35))}
+.logo img{display:block;width:100%}
 .logo .shine{position:absolute;inset:0;
-  -webkit-mask:url(assets/logo-smk-sakti.png) center/100% 100% no-repeat;
-          mask:url(assets/logo-smk-sakti.png) center/100% 100% no-repeat;
-  background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%) no-repeat;
-  background-size:300% 100%;animation:shineText 4s ease-in-out infinite}
+  -webkit-mask:url(assets/logo-smk-sakti.png) center/100% 100% no-repeat;mask:url(assets/logo-smk-sakti.png) center/100% 100% no-repeat;
+  background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%) no-repeat;background-size:300% 100%;
+  animation:shine 4s ease-in-out infinite}
 
-/* sudut atas */
-.corner{position:absolute;top:22px;width:150px;height:150px;border-top:4px solid var(--g3);border-left:4px solid var(--g3);
-  filter:drop-shadow(0 0 6px rgba(255,215,100,.9))}
-.corner.l{left:22px}.corner.r{right:22px;transform:scaleX(-1)}
-.corner::before{content:'';position:absolute;left:10px;top:10px;width:60px;height:60px;
-  border-top:2px solid #fff;border-left:2px solid #fff}
-.corner .dot{position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;
-  box-shadow:0 0 10px #fff,0 0 22px var(--g2);top:-8px;left:-8px;animation:cornerRun 4s linear infinite}
+/* sudut kanan atas */
+.cr{position:absolute;right:0;top:0;width:110px;height:110px}
+.cr .g{position:absolute;inset:0;background:var(--gold);clip-path:polygon(0 0,100% 0,100% 100%,92% 100%,92% 8%,0 8%)}
+.cr .d{position:absolute;right:26px;top:26px;width:20px;height:20px;transform:rotate(45deg);background:#fff;
+  box-shadow:0 0 10px #fff,0 0 20px #ffd86a;animation:pulse 2s ease-in-out infinite}
 
-/* ================= BOTTOM ================= */
-.base{position:absolute;left:0;right:0;bottom:0;height:62px}
-.base .gold{position:absolute;inset:0;background:var(--gold)}
-.base .white{position:absolute;inset:7px 0 0;background:var(--pearl);overflow:hidden}
-.base .white::before{content:'';position:absolute;inset:0;
-  background:repeating-linear-gradient(60deg,transparent 0 30px,rgba(224,177,58,.15) 30px 33px);
-  animation:drift 6s linear infinite}
-.base .line{position:absolute;top:24px;height:3px;background:var(--gold);border-radius:2px}
-.base .line.l{left:40px;width:520px}.base .line.r{right:40px;width:520px}
-.streak{position:absolute;top:-8px;width:200px;height:20px;border-radius:50%;
-  background:radial-gradient(ellipse,rgba(255,255,255,1) 0 10%,rgba(255,226,130,.85) 35%,transparent 70%);
-  filter:blur(1.5px);animation:streakL 3s ease-in infinite}
-.base .line.r .streak{animation-name:streakR}
+/* ================= BANNER BAWAH ================= */
+.floor{position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--gold)}
+.floor::after{content:'';position:absolute;left:0;right:0;top:4px;height:3px;background:#fff;opacity:.9}
+.floor .streak{position:absolute;top:-6px;width:260px;height:24px;border-radius:50%;
+  background:radial-gradient(ellipse,#fff 0 12%,rgba(255,230,140,.9) 35%,transparent 70%);animation:streakL 3s ease-in infinite}
+.floor .streak.r{animation-name:streakR}
 
-.title{position:absolute;left:50%;bottom:0;width:1120px;height:168px;margin-left:-560px}
-.title .gold{position:absolute;inset:0;background:var(--gold);
-  clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)}
-.title .white{position:absolute;inset:9px 10px 0;background:var(--pearl);overflow:hidden;
-  clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)}
-.title .white::after{content:'';position:absolute;inset:12px 70px 0;border:2px solid rgba(201,150,28,.55);border-bottom:0;
-  clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)}
-.title .flare{position:absolute;top:30%;left:-30%;width:60%;height:40%;border-radius:50%;
-  background:radial-gradient(ellipse,rgba(255,255,255,.9),rgba(255,230,150,.35) 40%,transparent 70%);
-  animation:flare 6s ease-in-out infinite}
+.side{position:absolute;bottom:14px;width:520px;height:64px}
+.side.l{left:calc(50% - 920px)}
+.side.r{right:calc(50% - 920px);transform:scaleX(-1)}
+.side .g{position:absolute;inset:0;background:var(--gold);clip-path:polygon(6% 0,100% 0,100% 100%,0 100%)}
+.side .w{position:absolute;inset:5px 0 0 6px;background:var(--pearl);clip-path:polygon(6% 0,100% 0,100% 100%,0 100%);overflow:hidden}
+.side .w::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(194,141,19,.14) 22px 25px);animation:drift 6s linear infinite}
+.chev{position:absolute;top:14px;width:30px;height:34px;background:var(--gold);
+  clip-path:polygon(0 0,40% 0,100% 50%,40% 100%,0 100%,60% 50%);opacity:.15;animation:chev 1.5s linear infinite}
 
-.word{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-weight:900;font-size:94px;
-  letter-spacing:12px;line-height:1;padding-left:12px}
-.word .base-t{background:linear-gradient(180deg,#fff6c4 0%,#f6cf55 28%,#c08a12 50%,#f0c94e 66%,#8a5d00 100%);
+.plate{position:absolute;left:50%;bottom:14px;width:860px;height:150px;margin-left:-430px}
+.plate .g{position:absolute;inset:0;background:var(--gold);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}
+.plate .w{position:absolute;inset:7px 8px 0;background:var(--pearl);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);overflow:hidden}
+.plate .w::before{content:'';position:absolute;left:60px;right:60px;top:12px;height:2px;background:var(--goldH);opacity:.8}
+.plate .w::after{content:'';position:absolute;left:30px;right:30px;bottom:12px;height:2px;background:var(--goldH);opacity:.8}
+.plate .flare{position:absolute;top:20%;left:-40%;width:50%;height:60%;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(255,255,255,.95),rgba(255,230,150,.35) 40%,transparent 70%);animation:flare 6s ease-in-out infinite}
+.plate .tag{position:absolute;left:50%;top:-22px;transform:translateX(-50%);height:40px;padding:0 34px;
+  background:var(--gold);clip-path:polygon(10% 0,90% 0,100% 100%,0 100%);display:flex;align-items:center;
+  font:700 22px 'Rajdhani',sans-serif;letter-spacing:6px;color:#fff;text-shadow:0 1px 2px #6b4600;white-space:nowrap}
+
+.word{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-weight:900;font-style:italic;
+  font-size:104px;letter-spacing:8px;line-height:1}
+.word .t{background:linear-gradient(180deg,#fff6c4 0%,#f6cf55 30%,#b9840f 52%,#efc84b 68%,#865a00 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  -webkit-text-stroke:1.5px #6b4600;
-  filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 4px 6px rgba(90,60,0,.45))}
-.word .shine-t{position:absolute;left:0;right:0;top:0;padding-left:12px;color:transparent;
-  background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) no-repeat;
-  background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:shineText 3s ease-in-out infinite}
+  filter:drop-shadow(1px 0 0 #6b4600) drop-shadow(-1px 0 0 #6b4600) drop-shadow(0 1px 0 #6b4600) drop-shadow(0 -1px 0 #6b4600) drop-shadow(0 3px 0 #fff) drop-shadow(0 6px 6px rgba(90,60,0,.45))}
+.word .s{position:absolute;inset:0;color:transparent;
+  background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) no-repeat;background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;animation:shine 3s ease-in-out infinite}
 
-.laurel{position:absolute;bottom:12px;width:105px;height:125px}
-.laurel.l{left:118px}.laurel.r{right:118px;transform:scaleX(-1)}
-.laurel svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 1px rgba(90,60,0,.5))}
-
-/* bintang berkilau & partikel */
-.spark{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;
-  background:radial-gradient(circle,#fff 0 8%,transparent 9%),
-    linear-gradient(90deg,transparent 46%,#fff 50%,transparent 54%),
-    linear-gradient(0deg,transparent 46%,#fff 50%,transparent 54%);
-  filter:drop-shadow(0 0 4px #ffe58a) drop-shadow(0 0 8px #ffd34d);
-  animation:twinkle 2s ease-in-out infinite;opacity:0}
-.dust{position:absolute;bottom:40px;width:7px;height:7px;border-radius:50%;
+/* partikel */
+.spark{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;opacity:0;
+  background:radial-gradient(circle,#fff 0 8%,transparent 9%),linear-gradient(90deg,transparent 46%,#fff 50%,transparent 54%),linear-gradient(0deg,transparent 46%,#fff 50%,transparent 54%);
+  filter:drop-shadow(0 0 4px #ffe58a) drop-shadow(0 0 8px #ffd34d);animation:twinkle 2s ease-in-out infinite}
+.dust{position:absolute;border-radius:50%;opacity:0;
   background:radial-gradient(circle,#fff 0 45%,#ffe27a 70%,#f0b90b 100%);
-  box-shadow:0 0 6px 2px #fff6c9,0 0 16px 5px rgba(255,200,60,.9);opacity:0;animation:rise 4s linear infinite}
+  box-shadow:0 0 6px 2px #fff6c9,0 0 16px 5px rgba(255,200,60,.9);animation:rise 4s linear infinite}
+.beam{position:absolute;bottom:80px;width:120px;height:520px;transform-origin:50% 100%;opacity:0;
+  background:linear-gradient(0deg,rgba(255,236,160,.38),rgba(255,255,255,0));filter:blur(6px);animation:beam 6s ease-in-out infinite}
 
-/* ================= KEYFRAMES (semua pembagi 12 detik) ================= */
+/* ================= KEYFRAMES (pembagi 12 detik) ================= */
+@keyframes runA{to{--a:360deg}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes spinr{to{transform:rotate(-360deg)}}
-@keyframes breathe{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.08);opacity:1}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
-@keyframes sweep{0%{left:-200px}55%,100%{left:110%}}
-@keyframes comet{0%{left:100%;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:-15%;opacity:0}}
-@keyframes shineText{0%{background-position:100% 0}60%,100%{background-position:0% 0}}
-@keyframes drift{to{background-position:-200px 0}}
-@keyframes streakL{0%{left:100%;opacity:0}10%{opacity:1}80%{opacity:1}100%{left:-40%;opacity:0}}
-@keyframes streakR{0%{right:100%;opacity:0}10%{opacity:1}80%{opacity:1}100%{right:-40%;opacity:0}}
-@keyframes flare{0%{left:-60%}50%,100%{left:120%}}
+@keyframes spinR{to{transform:rotate(-360deg)}}
+@keyframes breathe{0%,100%{transform:scale(.9);opacity:.7}50%{transform:scale(1.08);opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@keyframes sweep{0%{left:-150px}55%,100%{left:120%}}
+@keyframes shine{0%{background-position:100% 0}60%,100%{background-position:0% 0}}
+@keyframes cometL{0%{left:100%;opacity:0}10%,90%{opacity:1}100%{left:-10%;opacity:0}}
+@keyframes cometR{0%{left:-10%;opacity:0}10%,90%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes streakL{0%{left:50%;opacity:0}10%{opacity:1}80%{opacity:1}100%{left:-15%;opacity:0}}
+@keyframes streakR{0%{left:50%;opacity:0}10%{opacity:1}80%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes drift{to{background-position:-150px 0}}
+@keyframes chev{0%,100%{opacity:.15}30%{opacity:1;filter:drop-shadow(0 0 6px #ffd86a)}60%{opacity:.15}}
+@keyframes flare{0%{left:-50%}50%,100%{left:120%}}
+@keyframes blink{50%{opacity:.2}}
+@keyframes pulse{0%,100%{transform:rotate(45deg) scale(1)}50%{transform:rotate(45deg) scale(1.35)}}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
-@keyframes rise{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-320px) scale(1.1);opacity:0}}
-@keyframes cornerRun{0%{top:-8px;left:-8px}25%{top:-8px;left:142px}50%{top:-8px;left:-8px}75%{top:142px;left:-8px}100%{top:-8px;left:-8px}}
+@keyframes rise{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-300px) scale(1.1);opacity:0}}
+@keyframes beam{0%,100%{opacity:0;transform:rotate(var(--r)) scaleY(.6)}50%{opacity:1;transform:rotate(calc(var(--r) + 6deg)) scaleY(1)}}
 </style>
 </head>
 <body>
 
-<!-- sudut -->
-<div class="corner l"><div class="dot"></div></div>
-<div class="corner r"><div class="dot"></div></div>
+<div id="fxBack"></div>
 
-<!-- sayap atas -->
-<div class="wing l"><div class="gold"></div><div class="white"><div class="sweep"></div></div><div class="stripe"></div><div class="stripe b"></div></div>
-<div class="wing r"><div class="gold"></div><div class="white"><div class="sweep"></div></div><div class="stripe"></div><div class="stripe b"></div></div>
-<div class="rail l"><div class="comet"></div></div>
-<div class="rail r"><div class="comet"></div></div>
-
-<!-- logo tengah -->
-<div class="glow"></div>
-<div class="halo"></div>
-<div class="halo b"></div>
-<div class="plate"><div class="gold"></div><div class="white"></div></div>
-<div class="ring o"></div>
-<div class="ring"></div>
-<div class="logo"><img src="assets/logo-smk-sakti.png" alt="SMK Sakti Gemolong"><div class="shine"></div></div>
-
-<!-- bawah -->
-<div class="base"><div class="gold"></div><div class="white">
-  <div class="line l"><div class="streak"></div></div>
-  <div class="line r"><div class="streak"></div></div>
-</div></div>
-<div class="title">
-  <div class="gold"></div>
-  <div class="white"><div class="flare"></div></div>
-  <div class="laurel l"><svg viewBox="0 0 120 140"></svg></div>
-  <div class="laurel r"><svg viewBox="0 0 120 140"></svg></div>
-  <div class="word"><span class="base-t" id="w">CLASSMEET</span><div class="shine-t" id="ws">CLASSMEET</div></div>
+<!-- KOTAK MINIMAP (bagian dalam tetap hijau) -->
+<div class="map">
+  <div class="glow"><div class="frame"></div></div>
+  <div class="frame2"></div>
+  <div class="run"></div>
+  <div class="tick a"></div><div class="tick b"></div>
 </div>
+<div class="map-tab"><div class="in"><span class="rec"></span>LIVE MATCH</div></div>
+
+<!-- garis atas -->
+<div class="toplines l"><div class="comet"></div></div>
+<div class="toplines r"><div class="comet"></div></div>
+<div class="toplines l2"></div><div class="toplines r2"></div>
+<div class="diamond" style="right:100px"></div>
+
+<!-- crest + logo -->
+<div class="halo"></div>
+<div class="rays"></div>
+<div class="rays b"></div>
+<div class="crest">
+  <div class="g"></div><div class="w"></div><div class="w2"></div>
+  <div class="ring"></div>
+  <div class="logo"><img src="assets/logo-smk-sakti.png" alt="SMK Sakti Gemolong"><div class="shine"></div></div>
+  <div class="sweep"></div>
+</div>
+
+<div class="cr"><div class="g"></div><div class="d"></div></div>
+
+<!-- banner bawah -->
+<div class="side l"><div class="g"></div><div class="w" id="chevL"></div></div>
+<div class="side r"><div class="g"></div><div class="w" id="chevR"></div></div>
+<div class="plate">
+  <div class="g"></div>
+  <div class="w"><div class="flare"></div></div>
+  <div class="tag">SMK SAKTI GEMOLONG</div>
+  <div class="word"><span class="t" id="w">CLASSMEET</span><div class="s" id="ws">CLASSMEET</div></div>
+</div>
+<div class="floor"><div class="streak"></div><div class="streak r"></div></div>
 
 <div id="fx"></div>
 
 <script>
 const q = new URLSearchParams(location.search);
 if (q.get('bg') === 'transparent') document.body.classList.add('transparent');
-if (q.get('text')) { document.getElementById('w').textContent = q.get('text'); document.getElementById('ws').textContent = q.get('text'); }
+if (q.get('map')) document.documentElement.style.setProperty('--map', (+q.get('map') || 360) + 'px');
+if (q.get('text')) ['w', 'ws'].forEach(id => document.getElementById(id).textContent = q.get('text'));
 
-// ranting daun salam (laurel) emas
-let leaves = '<path d="M95 135 Q30 100 40 10" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linecap="round"/>';
-for (let i = 0; i < 7; i++) {
-  const t = i / 7, x = 92 - 58 * t - 8 * Math.sin(t * 3), y = 128 - 112 * t, a = -60 + 50 * t;
-  leaves += `<ellipse cx="${x - 14}" cy="${y}" rx="15" ry="6" transform="rotate(${a} ${x - 14} ${y})" fill="url(#lg)" stroke="#7a5506" stroke-width="1"/>`;
-  leaves += `<ellipse cx="${x + 12}" cy="${y - 8}" rx="13" ry="5.5" transform="rotate(${a - 80} ${x + 12} ${y - 8})" fill="url(#lg)" stroke="#7a5506" stroke-width="1"/>`;
-}
-const defs = '<defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#e0b13a"/><stop offset="1" stop-color="#9c6f08"/></linearGradient></defs>';
-document.querySelectorAll('.laurel svg').forEach(s => s.innerHTML = defs + leaves);
+// chevron di panel samping (menyala berurutan ke arah luar)
+['chevL', 'chevR'].forEach(id => {
+  const box = document.getElementById(id);
+  for (let i = 0; i < 9; i++) {
+    const c = document.createElement('div'); c.className = 'chev';
+    c.style.left = (440 - i * 46) + 'px';
+    c.style.transform = 'scaleX(-1)';
+    c.style.animationDelay = (i * 0.12).toFixed(2) + 's';
+    box.appendChild(c);
+  }
+});
 
+let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+// sorot cahaya dari banner bawah
+const back = document.getElementById('fxBack');
+[[600, -28], [760, -12], [1100, 12], [1260, 28]].forEach(([x, r], i) => {
+  const b = document.createElement('div'); b.className = 'beam';
+  b.style.left = (x - 60) + 'px'; b.style.setProperty('--r', r + 'deg');
+  b.style.animationDelay = (-i * 1.5) + 's';
+  back.appendChild(b);
+});
 const fx = document.getElementById('fx');
-// bintang berkilau di sekitar logo & teks
-[[790,70],[1130,60],[760,215],[1160,230],[905,290],[1030,300],[520,1000],[1400,990],[700,925],[1225,930],[300,40],[1620,40]]
+// bintang berkilau
+[[820, 60], [1100, 50], [835, 190], [1085, 200], [960, 262], [560, 30], [1360, 30], [395, 120], [560, 950], [1360, 950], [745, 1000], [1175, 1000], [1860, 140]]
   .forEach(([x, y], i) => {
     const s = document.createElement('div'); s.className = 'spark';
     s.style.left = x + 'px'; s.style.top = y + 'px';
-    s.style.animationDelay = (-(i * 0.37) % 2).toFixed(2) + 's';
-    s.style.transform = 'scale(' + (0.6 + (i % 3) * 0.25) + ')';
+    s.style.animationDelay = (-(i * 0.41) % 2).toFixed(2) + 's';
     fx.appendChild(s);
   });
-// debu emas naik dari bar bawah
-let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-for (let i = 0; i < 46; i++) {
+// debu emas naik
+for (let i = 0; i < 50; i++) {
   const d = document.createElement('div'); d.className = 'dust';
-  d.style.left = (40 + rnd() * 1840) + 'px';
-  d.style.bottom = (30 + rnd() * 120) + 'px';
-  d.style.setProperty('--dx', ((rnd() - .5) * 80).toFixed(0) + 'px');
+  d.style.left = (420 + rnd() * 1460) + 'px';
+  d.style.bottom = (20 + rnd() * 120) + 'px';
+  d.style.setProperty('--dx', ((rnd() - .5) * 90).toFixed(0) + 'px');
   const dur = [3, 4, 6][i % 3];
   d.style.animationDuration = dur + 's';
   d.style.animationDelay = (-rnd() * dur).toFixed(2) + 's';
-  const sz = 6 + rnd() * 7; d.style.width = d.style.height = sz + 'px';
+  const sz = 5 + rnd() * 7; d.style.width = d.style.height = sz + 'px';
   fx.appendChild(d);
 }
 </script>
