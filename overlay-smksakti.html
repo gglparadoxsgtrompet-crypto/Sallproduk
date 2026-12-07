@@ -31,6 +31,19 @@ svg#ov{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visibl
   animation:pulse 1.5s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
 
+/* logo tengah: tampil, menghilang, muncul lagi dengan kilatan (siklus 6 detik) */
+.logoFx{transform-box:fill-box;transform-origin:50% 50%;animation:logoFx 6s ease-in-out infinite}
+@keyframes logoFx{
+  0%,38%{opacity:1;transform:scale(1);filter:none}
+  41%{opacity:1;transform:scale(1.06);filter:brightness(1.8) drop-shadow(0 0 10px #c4ff1c)}
+  47%{opacity:0;transform:scale(.4) rotate(-8deg);filter:brightness(2.5) blur(3px)}
+  58%{opacity:0;transform:scale(.4);filter:brightness(2.5) blur(3px)}
+  63%{opacity:1;transform:scale(1.15);filter:brightness(1.9) drop-shadow(0 0 14px #c4ff1c)}
+  69%{opacity:1;transform:scale(.97);filter:brightness(1.1)}
+  74%,100%{opacity:1;transform:scale(1);filter:none}}
+.logoFlash{transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:logoFlash 6s ease-out infinite}
+@keyframes logoFlash{0%,42%{opacity:0;transform:scale(.3)}46%{opacity:.9;transform:scale(.8)}52%{opacity:0;transform:scale(1.2)}
+  58%{opacity:0;transform:scale(.3)}62%{opacity:1;transform:scale(.9)}72%{opacity:0;transform:scale(1.5)}100%{opacity:0}}
 .barShine{animation:barShine 4s ease-in-out infinite}
 @keyframes barShine{0%{transform:translateX(-300px)}60%,100%{transform:translateX(1500px)}}
 .sq{animation:sq 1s steps(1) infinite}
@@ -77,7 +90,7 @@ const LOGO = 'assets/logo-smk-sakti.png';
 
 // ---- geometri ----
 const T = 36, B = 82;                       // atas & bawah bar
-const BX0 = M + 100, BX1 = 1478;            // ujung bar
+const BX0 = M + 40, BX1 = 1478;            // ujung bar
 const C = 960;                              // tengah layar
 const shield = [[C-90,20],[C+90,20],[C+90,140],[C,188],[C-90,140]];
 const tab = [[690,B],[1230,B],[1205,108],[715,108]];
@@ -94,8 +107,8 @@ for (let i = 0; i < 46; i++) {
 }
 
 // duri emas
-const spikesUp = [BX0 + 170, 820, 1090, 1330].map(x => `<polygon points="${x},${T + 3} ${x + 20},${T + 3} ${x - 10},${T - 18}" fill="url(#gold)" stroke="#7a4b00" stroke-width="1"/>`).join('');
-const spikesDn = [BX0 + 55, 600, 1300, BX1 - 30].map(x => `<polygon points="${x},${B - 3} ${x + 20},${B - 3} ${x + 30},${B + 18}" fill="url(#gold)" stroke="#7a4b00" stroke-width="1"/>`).join('');
+const spikesUp = [BX0 + 190, 820, 1090, 1330].map(x => `<polygon points="${x},${T + 3} ${x + 20},${T + 3} ${x - 10},${T - 18}" fill="url(#gold)" stroke="#7a4b00" stroke-width="1"/>`).join('');
+const spikesDn = [BX0 + 90, 600, 1300, BX1 - 30].map(x => `<polygon points="${x},${B - 3} ${x + 20},${B - 3} ${x + 30},${B + 18}" fill="url(#gold)" stroke="#7a4b00" stroke-width="1"/>`).join('');
 
 // potongan putih bergerigi
 const torn = (x0, w) => {
@@ -109,8 +122,8 @@ const torn = (x0, w) => {
 };
 
 // jalur cahaya: pinggiran bawah bar -> tab -> perisai -> tab -> bar -> panel kanan
-const pathTop = `M ${M + 92} ${B} L 690 ${B} L 715 108 L ${C - 90} 108 L ${C - 90} 140 L ${C} 188 L ${C + 90} 140 L ${C + 90} 108 L 1205 108 L 1230 ${B} L 1480 ${B} L 1505 84 L 1525 120 L 1880 120 L 1900 84 L 1920 84`;
-const pathMini = `M ${M + 2} 94 L ${M + 2} ${M} L 0 ${M}`;
+const pathTop = `M ${BX0} ${B} L 690 ${B} L 715 108 L ${C - 90} 108 L ${C - 90} 140 L ${C} 188 L ${C + 90} 140 L ${C + 90} 108 L 1205 108 L 1230 ${B} L 1480 ${B} L 1505 84 L 1525 120 L 1880 120 L 1900 84 L 1920 84`;
+const pathMini = `M ${M + 2} 0 L ${M + 2} ${M} L 0 ${M}`;
 
 document.getElementById('ov').innerHTML = `
 <defs>
@@ -122,20 +135,21 @@ document.getElementById('ov').innerHTML = `
   <linearGradient id="green" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6f74a"/><stop offset="1" stop-color="#57b80f"/></linearGradient>
   <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
   <linearGradient id="strip" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe23a"/><stop offset="1" stop-color="#f2b600"/></linearGradient>
-  <clipPath id="barClip"><polygon points="${BX0},${T} ${BX1},${T} ${BX1},${B} ${BX0},${B}"/><polygon points="${P(tab)}"/></clipPath>
+  <clipPath id="barClip"><polygon points="${BX0 + 26},${T} ${BX1},${T} ${BX1},${B} ${BX0},${B}"/><polygon points="${P(tab)}"/></clipPath>
+  <radialGradient id="flash"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#f4ffc0" stop-opacity=".9"/><stop offset=".7" stop-color="#c4ff1c" stop-opacity=".35"/><stop offset="1" stop-color="#c4ff1c" stop-opacity="0"/></radialGradient>
   <clipPath id="stripClip"><polygon points="0,1046 600,1080 0,1080"/><polygon points="1920,1046 1320,1080 1920,1080"/></clipPath>
   <clipPath id="panelClip"><polygon points="1480,0 1920,0 1920,84 1480,84"/></clipPath>
 </defs>
 
 <!-- minimap -->
-<path d="M ${M + 2} 92 L ${M + 2} ${M} L 0 ${M}" fill="none" stroke="#ffd21a" stroke-width="4"/>
-<path d="M ${M + 8} 92 L ${M + 8} ${M + 6} L 0 ${M + 6}" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"/>
+<path d="M ${M + 2} 0 L ${M + 2} ${M} L 0 ${M}" fill="none" stroke="#ffd21a" stroke-width="4"/>
+<path d="M ${M + 8} 0 L ${M + 8} ${M + 6} L 0 ${M + 6}" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"/>
 <path class="comet glow mini" pathLength="1000" d="${pathMini}"/>
 <path class="comet core mini" pathLength="1000" d="${pathMini}"/>
 
 <!-- bar atas -->
 <g>
-  <polygon points="${BX0},${T} ${BX1},${T} ${BX1},${B} ${BX0},${B}" fill="url(#bar)"/>
+  <polygon points="${BX0 + 26},${T} ${BX1},${T} ${BX1},${B} ${BX0},${B}" fill="url(#bar)" stroke="#b06d00" stroke-width="1.5"/>
   <polygon points="${P(tab)}" fill="url(#tabG)"/>
   <g clip-path="url(#barClip)">${shards}
     <rect class="barShine" x="${BX0}" y="${T - 10}" width="220" height="90" fill="url(#shine)"/>
@@ -145,18 +159,14 @@ document.getElementById('ov').innerHTML = `
   <rect class="sq" x="742" y="88" width="15" height="15"/><rect class="sq b" x="765" y="88" width="15" height="15"/>
   <rect class="sq b" x="1140" y="88" width="15" height="15"/><rect class="sq" x="1163" y="88" width="15" height="15"/>
 </g>
-${torn(M + 82, 86)}
-${torn(1414, 80)}
 
-<!-- kotak logo kecil kiri atas -->
-<polygon points="${M - 2},0 ${M + 92},0 ${M + 92},80 ${M + 78},94 ${M - 2},94" fill="url(#panel)" stroke="#b08a00" stroke-width="2"/>
-<image href="${LOGO}" x="${M + 18}" y="8" width="58" height="77"/>
 
 <!-- perisai + logo tengah -->
 <polygon points="${P(shield)}" fill="url(#gold)" stroke="#7a4b00" stroke-width="3"/>
 <polygon points="${P(shield.map(([x, y]) => [C + (x - C) * .9, 20 + (y - 20) * .93]))}" fill="#ffe14a" opacity=".55"/>
 <polygon class="shieldGlow" points="${P(shield)}"/>
-<image href="${LOGO}" x="${C - 56}" y="26" width="112" height="148"/>
+<circle class="logoFlash" cx="${C}" cy="100" r="95" fill="url(#flash)"/>
+<image class="logoFx" href="${LOGO}" x="${C - 56}" y="26" width="112" height="148"/>
 
 <!-- panel kanan atas -->
 <polygon points="1480,0 1920,0 1920,84 1480,84" fill="url(#panel)"/>
