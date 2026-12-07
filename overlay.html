@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>SallXITER Stream Overlay</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Russo+One&display=swap" rel="stylesheet">
+<style>
+/*
+  SallXITER Stream Overlay (1920x1080)
+  URL options:
+    ?bg=green        -> green screen background (default)
+    ?bg=transparent  -> transparent (for OBS Browser Source)
+    &handle=sallxiter
+    &sponsor=SPONSORED BY : SALLXITER STORE
+    &texts=WELCOME CHANNEL|LIKE AND FOLLOW|...
+*/
+:root{
+  --p:#a855f7; --s:#d946ef; --r:#ff2a55; --dark:#12051f; --dark2:#220a3a;
+  --slot:3s; --n:8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:#00ff00;font-family:'Russo One','Arial Black',sans-serif;color:#fff;position:relative}
+body.transparent{background:transparent}
+
+/* ---------- TOP BAR ---------- */
+.top{position:absolute;top:0;left:0;right:0;height:200px}
+.top-strip{position:absolute;top:0;height:132px;background:linear-gradient(180deg,var(--dark2),var(--dark));
+  border-bottom:6px solid var(--p);box-shadow:0 0 25px var(--p);overflow:hidden}
+.top-strip.l{left:460px;width:430px;clip-path:polygon(0 0,100% 0,92% 100%,0 100%)}
+.top-strip.r{left:1030px;width:430px;clip-path:polygon(0 0,100% 0,100% 100%,8% 100%)}
+.top-strip::before{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(115deg,transparent 0 30px,rgba(168,85,247,.18) 30px 34px);
+  animation:slide 4s linear infinite}
+.top-strip::after{content:'';position:absolute;top:0;bottom:0;width:120px;left:-150px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);
+  animation:shine 3.5s ease-in-out infinite}
+.top-strip.r::after{animation-delay:1.75s}
+.gray{position:absolute;top:0;width:110px;height:132px;background:#3a3a44}
+.gray.l{left:350px}.gray.r{display:none}
+.dot{position:absolute;top:58px;width:72px;height:72px;border-radius:14px;background:var(--r);
+  box-shadow:0 0 20px var(--r);animation:pulse 1.6s ease-in-out infinite}
+.dot.l{left:815px}.dot.r{left:1033px;animation-delay:.8s}
+.beam{position:absolute;top:-20px;width:6px;height:190px;background:var(--r);box-shadow:0 0 12px var(--r)}
+.beam.l{left:790px;transform:rotate(-28deg)}.beam.r{left:1124px;transform:rotate(28deg)}
+
+/* logo */
+.logo{position:absolute;left:860px;top:20px;width:200px;height:170px;animation:float 3s ease-in-out infinite}
+.logo svg{width:100%;height:100%;filter:drop-shadow(0 0 14px var(--s))}
+.logo .ring{transform-origin:100px 75px;animation:spin 6s linear infinite}
+
+/* sponsor */
+.sponsor{position:absolute;right:0;top:0;width:470px;height:138px;
+  background:linear-gradient(180deg,var(--p) 0%,#5b1aa0 45%,var(--dark) 100%);
+  clip-path:polygon(6% 0,100% 0,100% 100%,0 100%);overflow:hidden;border-bottom:6px solid var(--s)}
+.sponsor .marquee{position:absolute;top:10px;white-space:nowrap;font-size:30px;font-style:italic;
+  text-shadow:0 0 8px #fff,0 0 18px var(--s);animation:marquee 9s linear infinite}
+.sponsor .sub{position:absolute;bottom:22px;left:60px;right:20px;font-size:20px;letter-spacing:3px;white-space:nowrap;
+  color:#e9d5ff;opacity:.85}
+
+/* ---------- FACECAM ---------- */
+.cam{position:absolute;left:0;top:0;width:345px;height:342px;border-right:7px solid var(--p);
+  border-bottom:7px solid var(--p);box-shadow:6px 6px 20px rgba(168,85,247,.6)}
+.cam::after{content:'';position:absolute;right:-7px;bottom:-7px;width:60px;height:60px;
+  border-right:7px solid var(--r);border-bottom:7px solid var(--r);animation:pulse 1.6s infinite}
+.live{position:absolute;left:18px;top:18px;display:flex;align-items:center;gap:8px;
+  background:var(--r);padding:6px 14px;border-radius:6px;font-size:22px}
+.live i{width:12px;height:12px;border-radius:50%;background:#fff;animation:blink 1s steps(2) infinite}
+.handle{position:absolute;left:18px;top:62px;font-size:24px;text-shadow:0 2px 6px #000}
+
+/* ---------- BOTTOM BAR ---------- */
+.bottom{position:absolute;left:0;right:0;bottom:0;height:150px}
+.bar{position:absolute;left:300px;right:300px;bottom:0;height:130px;overflow:hidden;
+  background:linear-gradient(180deg,#2b0d4a,var(--dark) 60%,#000);border-top:6px solid var(--p);
+  box-shadow:0 -6px 30px rgba(168,85,247,.55)}
+.bar::before{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(65deg,transparent 0 40px,rgba(217,70,239,.12) 40px 44px);
+  animation:slide 3s linear infinite reverse}
+.bar::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,transparent,#fff,transparent);animation:scan 2.5s linear infinite}
+
+.msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Black Ops One','Russo One',sans-serif;font-size:86px;letter-spacing:6px;
+  opacity:0;white-space:nowrap;
+  animation:cycle calc(var(--slot) * var(--n)) linear infinite;
+  animation-delay:calc(var(--slot) * var(--i))}
+.msg span{display:inline-block}
+.msg.neon span{color:#fde8ff;text-shadow:0 0 6px #fff,0 0 14px var(--s),0 0 28px var(--s),0 0 50px var(--p);
+  animation:flicker 1.2s infinite}
+.msg.metal span{background:linear-gradient(180deg,#ffd0d8 0%,#ff2a55 45%,#7a0019 55%,#ff4d6d 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 12px rgba(255,42,85,.8))}
+.msg.glitch::before,.msg.glitch::after{content:attr(data-t);position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:center;opacity:.8}
+.msg.glitch::before{color:#00f0ff;animation:gl1 .9s steps(2) infinite;mix-blend-mode:screen}
+.msg.glitch::after{color:#ff2a55;animation:gl2 .7s steps(2) infinite;mix-blend-mode:screen}
+
+/* corner ornaments */
+.orn{position:absolute;bottom:0;width:330px;height:300px}
+.orn.l{left:0}.orn.r{right:0;transform:scaleX(-1)}
+.orn svg{width:100%;height:100%;overflow:visible}
+.orn .wing{animation:flap 2.4s ease-in-out infinite;transform-origin:60px 300px}
+.orn .core{animation:pulse 1.6s ease-in-out infinite;transform-origin:150px 200px}
+.orn .spark{animation:rise 2.8s linear infinite}
+
+/* ---------- KEYFRAMES ---------- */
+@keyframes slide{from{background-position:0 0}to{background-position:200px 0}}
+@keyframes shine{0%{left:-150px}60%,100%{left:120%}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.75}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes marquee{from{transform:translateX(470px)}to{transform:translateX(-100%)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes scan{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes flap{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-220px);opacity:0}}
+@keyframes flicker{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.4}}
+@keyframes gl1{0%{transform:translate(-4px,2px);clip-path:inset(10% 0 60% 0)}50%{transform:translate(3px,-2px);clip-path:inset(55% 0 15% 0)}100%{transform:translate(-2px,0);clip-path:inset(30% 0 40% 0)}}
+@keyframes gl2{0%{transform:translate(4px,-2px);clip-path:inset(60% 0 5% 0)}50%{transform:translate(-3px,2px);clip-path:inset(5% 0 70% 0)}100%{transform:translate(2px,1px);clip-path:inset(40% 0 30% 0)}}
+/* one slot = 100% / n of the cycle (n=8 -> 12.5%) */
+@keyframes cycle{
+  0%   {opacity:0;transform:scale(1.6) skewX(-25deg);filter:blur(8px)}
+  1.5% {opacity:1;transform:scale(.95) skewX(8deg);filter:blur(0)}
+  2.5% {transform:scale(1) skewX(0)}
+  10.5%{opacity:1;transform:translateX(0);filter:blur(0)}
+  12.5%{opacity:0;transform:translateX(-120px) skewX(20deg);filter:blur(6px)}
+  100% {opacity:0}
+}
+</style>
+</head>
+<body>
+
+<!-- FACECAM -->
+<div class="cam">
+  <div class="live"><i></i>LIVE</div>
+  <div class="handle" id="handle">@sallxiter</div>
+</div>
+
+<!-- TOP -->
+<div class="top">
+  <div class="gray l"></div>
+  <div class="top-strip l"></div>
+  <div class="top-strip r"></div>
+  <div class="gray r"></div>
+  <div class="beam l"></div><div class="beam r"></div>
+  <div class="dot l"></div><div class="dot r"></div>
+  <div class="logo">
+    <svg viewBox="0 0 200 170">
+      <defs>
+        <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f0abfc"/><stop offset=".5" stop-color="#d946ef"/><stop offset="1" stop-color="#7e22ce"/>
+        </linearGradient>
+      </defs>
+      <g class="ring"><circle cx="100" cy="75" r="68" fill="none" stroke="#a855f7" stroke-width="3" stroke-dasharray="18 10"/></g>
+      <polygon points="20,18 180,18 100,160" fill="#12051f" stroke="url(#lg)" stroke-width="8"/>
+      <polygon points="48,32 100,32 74,78" fill="url(#lg)"/>
+      <polygon points="100,32 152,32 126,78" fill="#ff2a55"/>
+      <text x="100" y="118" text-anchor="middle" font-family="Black Ops One, Russo One, sans-serif" font-size="40" fill="#fff">SX</text>
+    </svg>
+  </div>
+</div>
+
+<!-- SPONSOR -->
+<div class="sponsor">
+  <div class="marquee" id="sponsor">SPONSORED BY : SALLXITER STORE</div>
+  <div class="sub">PREMIUM GAMING SOLUTIONS</div>
+</div>
+
+<!-- BOTTOM -->
+<div class="bottom">
+  <div class="bar" id="bar"></div>
+  <div class="orn l"><svg viewBox="0 0 330 300"></svg></div>
+  <div class="orn r"><svg viewBox="0 0 330 300"></svg></div>
+</div>
+
+<script>
+const q = new URLSearchParams(location.search);
+if (q.get('bg') === 'transparent') document.body.classList.add('transparent');
+if (q.get('handle')) document.getElementById('handle').textContent = '@' + q.get('handle').replace(/^@/, '');
+if (q.get('sponsor')) document.getElementById('sponsor').textContent = q.get('sponsor');
+
+const texts = (q.get('texts') || 'WELCOME CHANNEL|SALLXITER STORE|JANGAN LUPA|LIKE AND FOLLOW|YOUTUBE : SALLXITER|SALLXITER STORE|TIKTOK : @SALLXITER|SHARE KE TEMAN')
+  .split('|').map(s => s.trim()).filter(Boolean);
+const bar = document.getElementById('bar');
+document.documentElement.style.setProperty('--n', texts.length);
+// the cycle keyframes assume n=8; rebuild them for other counts
+if (texts.length !== 8) {
+  const s = 100 / texts.length, k = p => (p * s / 12.5).toFixed(3) + '%';
+  const st = document.createElement('style');
+  st.textContent = `@keyframes cycle{0%{opacity:0;transform:scale(1.6) skewX(-25deg);filter:blur(8px)}
+  ${k(1.5)}{opacity:1;transform:scale(.95) skewX(8deg);filter:blur(0)}${k(2.5)}{transform:scale(1) skewX(0)}
+  ${k(10.5)}{opacity:1;transform:translateX(0);filter:blur(0)}${k(12.5)}{opacity:0;transform:translateX(-120px) skewX(20deg);filter:blur(6px)}100%{opacity:0}}`;
+  document.head.appendChild(st);
+}
+texts.forEach((t, i) => {
+  const d = document.createElement('div');
+  d.className = 'msg ' + (i % 2 ? 'metal' : 'neon glitch');
+  d.style.setProperty('--i', i);
+  d.dataset.t = t;
+  d.innerHTML = '<span>' + t.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])) + '</span>';
+  bar.appendChild(d);
+});
+
+// corner ornaments: original angular neon "crystal wings"
+const ornSVG = `
+  <defs>
+    <linearGradient id="og" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#12051f"/><stop offset=".55" stop-color="#7e22ce"/><stop offset="1" stop-color="#f0abfc"/>
+    </linearGradient>
+    <linearGradient id="or" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b0010"/><stop offset="1" stop-color="#ff2a55"/>
+    </linearGradient>
+  </defs>
+  <g class="wing" style="filter:drop-shadow(0 0 10px #d946ef)">
+    <polygon points="0,300 0,40 70,120 60,300" fill="url(#og)" stroke="#f0abfc" stroke-width="2"/>
+    <polygon points="40,300 90,70 150,170 120,300" fill="url(#or)" stroke="#ff8fa3" stroke-width="2"/>
+    <polygon points="100,300 200,110 230,210 200,300" fill="url(#og)" stroke="#f0abfc" stroke-width="2"/>
+    <polygon points="180,300 300,170 330,300" fill="#12051f" stroke="#a855f7" stroke-width="3"/>
+  </g>
+  <g class="core">
+    <polygon points="150,150 185,200 150,250 115,200" fill="#fff" opacity=".9" style="filter:drop-shadow(0 0 16px #d946ef) drop-shadow(0 0 30px #ff2a55)"/>
+  </g>
+  ${[30,95,160,220,275].map((x,i)=>`<rect class="spark" x="${x}" y="290" width="6" height="14" fill="${i%2?'#ff2a55':'#f0abfc'}" style="animation-delay:${i*0.55}s"/>`).join('')}
+`;
+document.querySelectorAll('.orn svg').forEach(s => s.innerHTML = ornSVG);
+</script>
+</body>
+</html>
