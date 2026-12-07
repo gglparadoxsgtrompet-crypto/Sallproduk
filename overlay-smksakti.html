@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Overlay MLBB - SMK Sakti Gemolong</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,900&display=swap" rel="stylesheet">
+<style>
+/*
+  Overlay turnamen MLBB 1920x1080 — semua animasi berulang tiap 12 detik.
+  ?bg=transparent      -> latar transparan (OBS Browser Source)
+  ?text=CLASSMEET 2026 -> teks panel kanan atas
+  ?map=330             -> ukuran kotak minimap (px)
+*/
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:#00ff00;position:relative}
+body.transparent{background:transparent}
+svg#ov{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+
+/* cahaya neon hijau yang berjalan di pinggiran */
+.comet{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.comet.glow{stroke:#c4ff1c;stroke-width:9;filter:blur(5px);opacity:.95}
+.comet.core{stroke:#f2ffe0;stroke-width:3.5;filter:drop-shadow(0 0 3px #d6ff4a) drop-shadow(0 0 8px #b2ec10)}
+.fwd{stroke-dasharray:90 1300;animation:fwd 3s linear infinite}
+.rev{stroke-dasharray:90 1300;animation:rev 3s linear infinite;animation-delay:-1.5s}
+.mini{stroke-dasharray:120 1300;animation:fwd 3s linear infinite;animation-delay:-.7s}
+@keyframes fwd{from{stroke-dashoffset:90}to{stroke-dashoffset:-1000}}
+@keyframes rev{from{stroke-dashoffset:-1000}to{stroke-dashoffset:90}}
+
+.shieldGlow{fill:none;stroke:#c4ff1c;stroke-width:4;filter:drop-shadow(0 0 6px #c4ff1c) drop-shadow(0 0 14px #a6e00a);
+  animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+
+.barShine{animation:barShine 4s ease-in-out infinite}
+@keyframes barShine{0%{transform:translateX(-300px)}60%,100%{transform:translateX(1500px)}}
+.sq{animation:sq 1s steps(1) infinite}
+.sq.b{animation-delay:-.5s}
+@keyframes sq{0%{fill:#e3141e}50%{fill:#ff5a4a}}
+.star{transform-box:fill-box;transform-origin:50% 50%;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* teks panel: hilang huruf per huruf, laser, muncul lagi */
+#txt{position:absolute;top:86px;left:1528px;width:350px;height:34px;text-align:center;
+  font:900 italic 27px/34px 'Exo 2',sans-serif;letter-spacing:2px;color:#1e1200;white-space:pre}
+#txt span{display:inline-block;opacity:0}
+#laser{position:absolute;top:81px;left:1480px;width:170px;height:5px;border-radius:3px;opacity:0;
+  background:linear-gradient(90deg,transparent,#ffffff 45%,#e4ff8a 70%,transparent);
+  box-shadow:0 0 8px #d6ff4a,0 0 18px #b2ec10;animation:laser 6s linear infinite}
+@keyframes laser{0%,82%{opacity:0;left:1470px}83.5%{opacity:1;left:1470px}97%{opacity:1;left:1760px}100%{opacity:0;left:1780px}}
+
+/* pojok bawah: halftone + garis kuning */
+.dots{position:absolute;bottom:0;width:760px;height:230px;
+  background-image:radial-gradient(circle,#f6f6f6 0 3.2px,transparent 3.8px);background-size:15px 15px;
+  -webkit-mask-image:linear-gradient(to top right,#000 0%,rgba(0,0,0,.8) 20%,transparent 46%);
+          mask-image:linear-gradient(to top right,#000 0%,rgba(0,0,0,.8) 20%,transparent 46%)}
+.dots.l{left:0}
+.dots.r{right:0;transform:scaleX(-1)}
+.stripShine{animation:stripShine 3s ease-in infinite}
+.stripShine.r{animation-name:stripShineR}
+@keyframes stripShineR{0%{transform:translateX(200px);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateX(-700px);opacity:0}}
+@keyframes stripShine{0%{transform:translateX(-200px);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateX(700px);opacity:0}}
+</style>
+</head>
+<body>
+<div class="dots l"></div>
+<div class="dots r"></div>
+<svg id="ov" viewBox="0 0 1920 1080"></svg>
+<div id="txt"></div>
+<div id="laser"></div>
+
+<script>
+const q = new URLSearchParams(location.search);
+if (q.get('bg') === 'transparent') document.body.classList.add('transparent');
+const M = Math.max(200, Math.min(500, +q.get('map') || 330));   // ukuran minimap
+const TEXT = (q.get('text') || 'CLASSMEET 2026').toUpperCase();
+const LOGO = 'assets/logo-smk-sakti.png';
+
+// ---- geometri ----
+const T = 36, B = 82;                       // atas & bawah bar
+const BX0 = M + 100, BX1 = 1478;            // ujung bar
+const C = 960;                              // tengah layar
+const shield = [[C-90,20],[C+90,20],[C+90,140],[C,188],[C-90,140]];
+const tab = [[690,B],[1230,B],[1205,108],[715,108]];
+const P = a => a.map(p => p.join(',')).join(' ');
+
+let seed = 5; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+
+// serpihan api/kristal di dalam bar
+let shards = '';
+for (let i = 0; i < 46; i++) {
+  const x = BX0 + rnd() * (BX1 - BX0), w = 30 + rnd() * 90, h = 10 + rnd() * 40, y = T - 6 + rnd() * 52;
+  const col = ['#f59e0b', '#ffffff', '#ffb300', '#fff7a0', '#e88a00'][i % 5];
+  shards += `<polygon points="${x},${y} ${x + w},${y - h * .4} ${x + w * .45},${y + h * .5}" fill="${col}" opacity="${(0.25 + rnd() * .45).toFixed(2)}"/>`;
+}
+
+// duri emas
+const spikesUp = [BX0 + 170, 820, 1090, 1330].map(x => `<polygon points="${x},${T + 3} ${x + 20},${T + 3} ${x - 10},${T - 18}" fill="url(#gold)" stroke="#7a4b00" stroke-width="1"/>`).join('');
+const spikesDn = [BX0 + 55, 600, 1300, BX1 - 30].map(x => `<polygon points="${x},${B - 3} ${x + 20},${B - 3} ${x + 30},${B + 18}" fill="url(#gold)" stroke="#7a4b00" stroke-width="1"/>`).join('');
+
+// potongan putih bergerigi
+const torn = (x0, w) => {
+  const pts = [[x0, T - 6], [x0 + w, T - 6]];
+  const n = 7;
+  for (let i = 0; i <= n; i++) {
+    const x = x0 + w - (w / n) * i;
+    pts.push([x, (i % 2 ? B + 4 : B + 18) + (i === 3 ? 6 : 0)]);
+  }
+  return `<polygon points="${P(pts)}" fill="#f4f4f4" stroke="#cfcfcf" stroke-width="1.5"/>`;
+};
+
+// jalur cahaya: pinggiran bawah bar -> tab -> perisai -> tab -> bar -> panel kanan
+const pathTop = `M ${M + 92} ${B} L 690 ${B} L 715 108 L ${C - 90} 108 L ${C - 90} 140 L ${C} 188 L ${C + 90} 140 L ${C + 90} 108 L 1205 108 L 1230 ${B} L 1480 ${B} L 1505 84 L 1525 120 L 1880 120 L 1900 84 L 1920 84`;
+const pathMini = `M ${M + 2} 94 L ${M + 2} ${M} L 0 ${M}`;
+
+document.getElementById('ov').innerHTML = `
+<defs>
+  <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff46e"/><stop offset=".55" stop-color="#ffd21a"/><stop offset="1" stop-color="#f2a900"/></linearGradient>
+  <linearGradient id="tabG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5c400"/><stop offset="1" stop-color="#d98a00"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset=".5" stop-color="#f0bd2a"/><stop offset="1" stop-color="#a86b00"/></linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f25c"/><stop offset="1" stop-color="#d7dd1f"/></linearGradient>
+  <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb41f"/><stop offset="1" stop-color="#e57a00"/></linearGradient>
+  <linearGradient id="green" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6f74a"/><stop offset="1" stop-color="#57b80f"/></linearGradient>
+  <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="strip" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe23a"/><stop offset="1" stop-color="#f2b600"/></linearGradient>
+  <clipPath id="barClip"><polygon points="${BX0},${T} ${BX1},${T} ${BX1},${B} ${BX0},${B}"/><polygon points="${P(tab)}"/></clipPath>
+  <clipPath id="stripClip"><polygon points="0,1046 600,1080 0,1080"/><polygon points="1920,1046 1320,1080 1920,1080"/></clipPath>
+  <clipPath id="panelClip"><polygon points="1480,0 1920,0 1920,84 1480,84"/></clipPath>
+</defs>
+
+<!-- minimap -->
+<path d="M ${M + 2} 92 L ${M + 2} ${M} L 0 ${M}" fill="none" stroke="#ffd21a" stroke-width="4"/>
+<path d="M ${M + 8} 92 L ${M + 8} ${M + 6} L 0 ${M + 6}" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"/>
+<path class="comet glow mini" pathLength="1000" d="${pathMini}"/>
+<path class="comet core mini" pathLength="1000" d="${pathMini}"/>
+
+<!-- bar atas -->
+<g>
+  <polygon points="${BX0},${T} ${BX1},${T} ${BX1},${B} ${BX0},${B}" fill="url(#bar)"/>
+  <polygon points="${P(tab)}" fill="url(#tabG)"/>
+  <g clip-path="url(#barClip)">${shards}
+    <rect class="barShine" x="${BX0}" y="${T - 10}" width="220" height="90" fill="url(#shine)"/>
+  </g>
+  <polyline points="${BX0},${B} ${BX1},${B}" stroke="#b06d00" stroke-width="2"/>
+  ${spikesUp}${spikesDn}
+  <rect class="sq" x="742" y="88" width="15" height="15"/><rect class="sq b" x="765" y="88" width="15" height="15"/>
+  <rect class="sq b" x="1140" y="88" width="15" height="15"/><rect class="sq" x="1163" y="88" width="15" height="15"/>
+</g>
+${torn(M + 82, 86)}
+${torn(1414, 80)}
+
+<!-- kotak logo kecil kiri atas -->
+<polygon points="${M - 2},0 ${M + 92},0 ${M + 92},80 ${M + 78},94 ${M - 2},94" fill="url(#panel)" stroke="#b08a00" stroke-width="2"/>
+<image href="${LOGO}" x="${M + 18}" y="8" width="58" height="77"/>
+
+<!-- perisai + logo tengah -->
+<polygon points="${P(shield)}" fill="url(#gold)" stroke="#7a4b00" stroke-width="3"/>
+<polygon points="${P(shield.map(([x, y]) => [C + (x - C) * .9, 20 + (y - 20) * .93]))}" fill="#ffe14a" opacity=".55"/>
+<polygon class="shieldGlow" points="${P(shield)}"/>
+<image href="${LOGO}" x="${C - 56}" y="26" width="112" height="148"/>
+
+<!-- panel kanan atas -->
+<polygon points="1480,0 1920,0 1920,84 1480,84" fill="url(#panel)"/>
+<g clip-path="url(#panelClip)">
+  <polygon points="1600,0 1700,0 1640,84 1540,84" fill="#fff" opacity=".18"/>
+  <polygon points="1720,0 1760,0 1700,84 1660,84" fill="#fff" opacity=".12"/>
+</g>
+<polygon points="1920,6 1920,84 1828,84" fill="url(#green)"/>
+<polygon points="1505,84 1900,84 1880,120 1525,120" fill="url(#orange)" stroke="#a85600" stroke-width="1.5"/>
+<g class="star"><polygon points="1886,40 1893,56 1910,60 1893,64 1886,80 1879,64 1862,60 1879,56" fill="url(#gold)" stroke="#7a4b00" stroke-width="1.5"/></g>
+
+<!-- jalur neon hijau -->
+<path class="comet glow fwd" pathLength="1000" d="${pathTop}"/>
+<path class="comet core fwd" pathLength="1000" d="${pathTop}"/>
+<path class="comet glow rev" pathLength="1000" d="${pathTop}"/>
+<path class="comet core rev" pathLength="1000" d="${pathTop}"/>
+
+<!-- pojok bawah -->
+<polygon points="0,1046 600,1080 0,1080" fill="url(#strip)"/>
+<polyline points="0,1030 720,1076" stroke="#ffd21a" stroke-width="3" fill="none"/>
+<polygon points="1920,1046 1320,1080 1920,1080" fill="url(#strip)"/>
+<polyline points="1920,1030 1200,1076" stroke="#ffd21a" stroke-width="3" fill="none"/>
+<g clip-path="url(#stripClip)">
+  <rect class="stripShine" x="0" y="1040" width="160" height="40" fill="url(#shine)"/>
+  <rect class="stripShine r" x="1760" y="1040" width="160" height="40" fill="url(#shine)"/>
+</g>
+`;
+
+// teks: muncul kiri->kanan, tahan, hilang kanan->kiri, lalu laser (siklus 6 detik)
+const box = document.getElementById('txt'), st = document.createElement('style');
+const n = TEXT.length, pct = s => (s / 6 * 100).toFixed(2) + '%';
+let css = '';
+[...TEXT].forEach((ch, i) => {
+  const a = 0.15 + i * (1.0 / n), v = 4.0 + (n - 1 - i) * (0.9 / n);
+  css += `@keyframes L${i}{0%,${pct(a)}{opacity:0;transform:translateY(-6px);text-shadow:none}
+    ${pct(a + 0.08)}{opacity:1;transform:none;text-shadow:0 0 10px #fff,0 0 18px #d6ff4a}
+    ${pct(a + 0.3)}{opacity:1;text-shadow:none}${pct(v)}{opacity:1}${pct(v + 0.06)},100%{opacity:0}}
+    #txt span:nth-child(${i + 1}){animation:L${i} 6s linear infinite}`;
+  const s = document.createElement('span'); s.textContent = ch; box.appendChild(s);
+});
+st.textContent = css; document.head.appendChild(st);
+</script>
+</body>
+</html>
