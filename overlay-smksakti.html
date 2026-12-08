@@ -19,15 +19,15 @@ svg#ov{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visibl
 
 /* cahaya neon hijau yang berjalan di pinggiran */
 .comet{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.comet.glow{stroke:#c4ff1c;stroke-width:9;filter:blur(5px);opacity:.95}
-.comet.core{stroke:#f2ffe0;stroke-width:3.5;filter:drop-shadow(0 0 3px #d6ff4a) drop-shadow(0 0 8px #b2ec10)}
+.comet.glow{stroke:#3cc4ff;stroke-width:9;filter:blur(5px);opacity:.95}
+.comet.core{stroke:#f0faff;stroke-width:3.5;filter:drop-shadow(0 0 3px #8fdcff) drop-shadow(0 0 8px #1e90ff)}
 .fwd{stroke-dasharray:90 1300;animation:fwd 3s linear infinite}
 .rev{stroke-dasharray:90 1300;animation:rev 3s linear infinite;animation-delay:-1.5s}
 .mini{stroke-dasharray:120 1300;animation:fwd 3s linear infinite;animation-delay:-.7s}
 @keyframes fwd{from{stroke-dashoffset:90}to{stroke-dashoffset:-1000}}
 @keyframes rev{from{stroke-dashoffset:-1000}to{stroke-dashoffset:90}}
 
-.shieldGlow{fill:none;stroke:#c4ff1c;stroke-width:4;filter:drop-shadow(0 0 6px #c4ff1c) drop-shadow(0 0 14px #a6e00a);
+.shieldGlow{fill:none;stroke:#3cc4ff;stroke-width:4;filter:drop-shadow(0 0 6px #3cc4ff) drop-shadow(0 0 14px #1e7bff);
   animation:pulse 1.5s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
 
@@ -35,10 +35,10 @@ svg#ov{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visibl
 .logoFx{transform-box:fill-box;transform-origin:50% 50%;animation:logoFx 6s ease-in-out infinite}
 @keyframes logoFx{
   0%,38%{opacity:1;transform:scale(1);filter:none}
-  41%{opacity:1;transform:scale(1.06);filter:brightness(1.8) drop-shadow(0 0 10px #c4ff1c)}
+  41%{opacity:1;transform:scale(1.06);filter:brightness(1.8) drop-shadow(0 0 10px #3cc4ff)}
   47%{opacity:0;transform:scale(.4) rotate(-8deg);filter:brightness(2.5) blur(3px)}
   58%{opacity:0;transform:scale(.4);filter:brightness(2.5) blur(3px)}
-  63%{opacity:1;transform:scale(1.15);filter:brightness(1.9) drop-shadow(0 0 14px #c4ff1c)}
+  63%{opacity:1;transform:scale(1.15);filter:brightness(1.9) drop-shadow(0 0 14px #3cc4ff)}
   69%{opacity:1;transform:scale(.97);filter:brightness(1.1)}
   74%,100%{opacity:1;transform:scale(1);filter:none}}
 .logoFlash{transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:logoFlash 6s ease-out infinite}
@@ -48,17 +48,17 @@ svg#ov{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visibl
 @keyframes barShine{0%{transform:translateX(-300px)}60%,100%{transform:translateX(1500px)}}
 .sq{animation:sq 1s steps(1) infinite}
 .sq.b{animation-delay:-.5s}
-@keyframes sq{0%{fill:#e3141e}50%{fill:#ff5a4a}}
+@keyframes sq{0%{fill:#f2c230}50%{fill:#fff3b0}}
 .star{transform-box:fill-box;transform-origin:50% 50%;animation:spin 6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* teks panel: hilang huruf per huruf, laser, muncul lagi */
 #txt{position:absolute;top:86px;left:1528px;width:350px;height:34px;text-align:center;
-  font:900 italic 27px/34px 'Exo 2',sans-serif;letter-spacing:2px;color:#1e1200;white-space:pre}
+  font:900 italic 27px/34px 'Exo 2',sans-serif;letter-spacing:2px;color:#0a2160;white-space:pre}
 #txt span{display:inline-block;opacity:0}
 #laser{position:absolute;top:81px;left:1480px;width:170px;height:5px;border-radius:3px;opacity:0;
-  background:linear-gradient(90deg,transparent,#ffffff 45%,#e4ff8a 70%,transparent);
-  box-shadow:0 0 8px #d6ff4a,0 0 18px #b2ec10;animation:laser 6s linear infinite}
+  background:linear-gradient(90deg,transparent,#ffffff 45%,#bfeaff 70%,transparent);
+  box-shadow:0 0 8px #8fdcff,0 0 18px #1e90ff;animation:laser 6s linear infinite}
 @keyframes laser{0%,82%{opacity:0;left:1470px}83.5%{opacity:1;left:1470px}97%{opacity:1;left:1760px}100%{opacity:0;left:1780px}}
 
 /* pojok bawah: halftone + garis kuning */
@@ -102,7 +102,7 @@ let seed = 5; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280
 let shards = '';
 for (let i = 0; i < 46; i++) {
   const x = BX0 + rnd() * (BX1 - BX0), w = 30 + rnd() * 90, h = 10 + rnd() * 40, y = T - 6 + rnd() * 52;
-  const col = ['#f59e0b', '#ffffff', '#ffb300', '#fff7a0', '#e88a00'][i % 5];
+  const col = ['#5aa8ff', '#ffffff', '#0b3a9e', '#a9d4ff', '#2f8cff'][i % 5];
   shards += `<polygon points="${x},${y} ${x + w},${y - h * .4} ${x + w * .45},${y + h * .5}" fill="${col}" opacity="${(0.25 + rnd() * .45).toFixed(2)}"/>`;
 }
 
@@ -127,34 +127,34 @@ const pathMini = `M ${M + 2} 0 L ${M + 2} ${M} L 0 ${M}`;
 
 document.getElementById('ov').innerHTML = `
 <defs>
-  <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff46e"/><stop offset=".55" stop-color="#ffd21a"/><stop offset="1" stop-color="#f2a900"/></linearGradient>
-  <linearGradient id="tabG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5c400"/><stop offset="1" stop-color="#d98a00"/></linearGradient>
+  <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d8bff"/><stop offset=".5" stop-color="#1450c8"/><stop offset="1" stop-color="#082d7a"/></linearGradient>
+  <linearGradient id="tabG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3c96"/><stop offset="1" stop-color="#061d52"/></linearGradient>
   <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset=".5" stop-color="#f0bd2a"/><stop offset="1" stop-color="#a86b00"/></linearGradient>
-  <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f25c"/><stop offset="1" stop-color="#d7dd1f"/></linearGradient>
-  <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb41f"/><stop offset="1" stop-color="#e57a00"/></linearGradient>
-  <linearGradient id="green" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6f74a"/><stop offset="1" stop-color="#57b80f"/></linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a7bff"/><stop offset="1" stop-color="#0a338c"/></linearGradient>
+  <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".5" stop-color="#f2c230"/><stop offset="1" stop-color="#c58a0c"/></linearGradient>
+  <linearGradient id="green" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#c58a0c"/></linearGradient>
   <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-  <linearGradient id="strip" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe23a"/><stop offset="1" stop-color="#f2b600"/></linearGradient>
+  <linearGradient id="strip" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f6fff"/><stop offset="1" stop-color="#0a338c"/></linearGradient>
   <clipPath id="barClip"><polygon points="${BX0 + 26},${T} ${BX1},${T} ${BX1},${B} ${BX0},${B}"/><polygon points="${P(tab)}"/></clipPath>
-  <radialGradient id="flash"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#f4ffc0" stop-opacity=".9"/><stop offset=".7" stop-color="#c4ff1c" stop-opacity=".35"/><stop offset="1" stop-color="#c4ff1c" stop-opacity="0"/></radialGradient>
+  <radialGradient id="flash"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#d8f3ff" stop-opacity=".9"/><stop offset=".7" stop-color="#3cc4ff" stop-opacity=".35"/><stop offset="1" stop-color="#3cc4ff" stop-opacity="0"/></radialGradient>
   <clipPath id="stripClip"><polygon points="0,1046 600,1080 0,1080"/><polygon points="1920,1046 1320,1080 1920,1080"/></clipPath>
   <clipPath id="panelClip"><polygon points="1480,0 1920,0 1920,84 1480,84"/></clipPath>
 </defs>
 
 <!-- minimap -->
-<path d="M ${M + 2} 0 L ${M + 2} ${M} L 0 ${M}" fill="none" stroke="#ffd21a" stroke-width="4"/>
-<path d="M ${M + 8} 0 L ${M + 8} ${M + 6} L 0 ${M + 6}" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"/>
+<path d="M ${M + 2} 0 L ${M + 2} ${M} L 0 ${M}" fill="none" stroke="#f2c230" stroke-width="4"/>
+<path d="M ${M + 8} 0 L ${M + 8} ${M + 6} L 0 ${M + 6}" fill="none" stroke="#5aa8ff" stroke-width="1.5" opacity=".7"/>
 <path class="comet glow mini" pathLength="1000" d="${pathMini}"/>
 <path class="comet core mini" pathLength="1000" d="${pathMini}"/>
 
 <!-- bar atas -->
 <g>
-  <polygon points="${BX0 + 26},${T} ${BX1},${T} ${BX1},${B} ${BX0},${B}" fill="url(#bar)" stroke="#b06d00" stroke-width="1.5"/>
-  <polygon points="${P(tab)}" fill="url(#tabG)"/>
+  <polygon points="${BX0 + 26},${T} ${BX1},${T} ${BX1},${B} ${BX0},${B}" fill="url(#bar)" stroke="#f2c230" stroke-width="2.5"/>
+  <polygon points="${P(tab)}" fill="url(#tabG)" stroke="#f2c230" stroke-width="2.5"/>
   <g clip-path="url(#barClip)">${shards}
     <rect class="barShine" x="${BX0}" y="${T - 10}" width="220" height="90" fill="url(#shine)"/>
   </g>
-  <polyline points="${BX0},${B} ${BX1},${B}" stroke="#b06d00" stroke-width="2"/>
+  <polyline points="${BX0},${B} ${BX1},${B}" stroke="#f2c230" stroke-width="3"/>
   ${spikesUp}${spikesDn}
   <rect class="sq" x="742" y="88" width="15" height="15"/><rect class="sq b" x="765" y="88" width="15" height="15"/>
   <rect class="sq b" x="1140" y="88" width="15" height="15"/><rect class="sq" x="1163" y="88" width="15" height="15"/>
@@ -163,20 +163,20 @@ document.getElementById('ov').innerHTML = `
 
 <!-- perisai + logo tengah -->
 <polygon points="${P(shield)}" fill="url(#gold)" stroke="#7a4b00" stroke-width="3"/>
-<polygon points="${P(shield.map(([x, y]) => [C + (x - C) * .9, 20 + (y - 20) * .93]))}" fill="#ffe14a" opacity=".55"/>
+<polygon points="${P(shield.map(([x, y]) => [C + (x - C) * .9, 20 + (y - 20) * .93]))}" fill="#fff0a8" opacity=".5"/>
 <polygon class="shieldGlow" points="${P(shield)}"/>
 <circle class="logoFlash" cx="${C}" cy="100" r="95" fill="url(#flash)"/>
 <image class="logoFx" href="${LOGO}" x="${C - 56}" y="26" width="112" height="148"/>
 
 <!-- panel kanan atas -->
-<polygon points="1480,0 1920,0 1920,84 1480,84" fill="url(#panel)"/>
+<polygon points="1480,0 1920,0 1920,84 1480,84" fill="url(#panel)" stroke="#f2c230" stroke-width="3"/>
 <g clip-path="url(#panelClip)">
   <polygon points="1600,0 1700,0 1640,84 1540,84" fill="#fff" opacity=".18"/>
   <polygon points="1720,0 1760,0 1700,84 1660,84" fill="#fff" opacity=".12"/>
 </g>
 <polygon points="1920,6 1920,84 1828,84" fill="url(#green)"/>
-<polygon points="1505,84 1900,84 1880,120 1525,120" fill="url(#orange)" stroke="#a85600" stroke-width="1.5"/>
-<g class="star"><polygon points="1886,40 1893,56 1910,60 1893,64 1886,80 1879,64 1862,60 1879,56" fill="url(#gold)" stroke="#7a4b00" stroke-width="1.5"/></g>
+<polygon points="1505,84 1900,84 1880,120 1525,120" fill="url(#orange)" stroke="#8a5f00" stroke-width="1.5"/>
+<g class="star"><polygon points="1886,40 1893,56 1910,60 1893,64 1886,80 1879,64 1862,60 1879,56" fill="#ffffff" stroke="#0a338c" stroke-width="1.5"/></g>
 
 <!-- jalur neon hijau -->
 <path class="comet glow fwd" pathLength="1000" d="${pathTop}"/>
@@ -186,9 +186,9 @@ document.getElementById('ov').innerHTML = `
 
 <!-- pojok bawah -->
 <polygon points="0,1046 600,1080 0,1080" fill="url(#strip)"/>
-<polyline points="0,1030 720,1076" stroke="#ffd21a" stroke-width="3" fill="none"/>
+<polyline points="0,1030 720,1076" stroke="#f2c230" stroke-width="3" fill="none"/>
 <polygon points="1920,1046 1320,1080 1920,1080" fill="url(#strip)"/>
-<polyline points="1920,1030 1200,1076" stroke="#ffd21a" stroke-width="3" fill="none"/>
+<polyline points="1920,1030 1200,1076" stroke="#f2c230" stroke-width="3" fill="none"/>
 <g clip-path="url(#stripClip)">
   <rect class="stripShine" x="0" y="1040" width="160" height="40" fill="url(#shine)"/>
   <rect class="stripShine r" x="1760" y="1040" width="160" height="40" fill="url(#shine)"/>
@@ -202,7 +202,7 @@ let css = '';
 [...TEXT].forEach((ch, i) => {
   const a = 0.15 + i * (1.0 / n), v = 4.0 + (n - 1 - i) * (0.9 / n);
   css += `@keyframes L${i}{0%,${pct(a)}{opacity:0;transform:translateY(-6px);text-shadow:none}
-    ${pct(a + 0.08)}{opacity:1;transform:none;text-shadow:0 0 10px #fff,0 0 18px #d6ff4a}
+    ${pct(a + 0.08)}{opacity:1;transform:none;text-shadow:0 0 10px #fff,0 0 18px #8fdcff}
     ${pct(a + 0.3)}{opacity:1;text-shadow:none}${pct(v)}{opacity:1}${pct(v + 0.06)},100%{opacity:0}}
     #txt span:nth-child(${i + 1}){animation:L${i} 6s linear infinite}`;
   const s = document.createElement('span'); s.textContent = ch; box.appendChild(s);
