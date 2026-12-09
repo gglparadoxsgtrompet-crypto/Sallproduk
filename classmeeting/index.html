@@ -258,7 +258,7 @@ footer b{color:var(--acc-d)}
     <div class="progress rv">
       <div class="row"><span id="progTitle">Turnamen belum dimulai</span><span id="progCount">0 dari 50 pertandingan selesai</span></div>
       <div class="bar"><i id="progBar"></i></div>
-      <p class="sync" id="sync">Menampilkan data terakhir yang dibagikan panitia.</p>
+      <p class="sync" id="sync">Memuat hasil terbaru…</p>
     </div>
   </section>
 
@@ -454,12 +454,12 @@ ROUNDS.forEach(r => r.m.forEach(m => M[m.id] = m));
 const fresh = () => ({teams:Array.from({length:N_TEAMS},(_,i)=>"Tim "+(i+1)), results:{}});
 const valid = s => s && Array.isArray(s.teams) && s.teams.length === N_TEAMS;
 const clean = s => ({teams:s.teams.map(x => String(x).slice(0,40)), results:{...(s.results && typeof s.results === "object" ? s.results : {})}});
-let state = fresh(), lastPick = null, localAt = 0;
+let state = fresh(), lastPick = null, localAt = 0, bakedAt = 0;
 /* Urutan sumber data: perangkat ini (panitia) -> data terakhir yang ditanam di halaman -> kosong.
    Setelah tersambung ke penyimpanan online, data online yang dipakai. */
 try{
   const baked = JSON.parse(document.getElementById("baked").textContent);
-  if (valid(baked)) state = clean(baked);
+  if (valid(baked)){ state = clean(baked); bakedAt = +baked.at || 0; }
 }catch(e){}
 try{
   const s = JSON.parse(localStorage.getItem(KEY));
@@ -478,7 +478,7 @@ function setSync(kind){
   const el = document.getElementById("sync");
   const when = lastAt ? " Terakhir diubah " + new Date(lastAt).toLocaleString("id-ID", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}) + "." : "";
   const txt = {
-    off:"Menampilkan data terakhir yang dibagikan panitia. Untuk hasil langsung, buka link ini sambil login ke akun Claude.",
+    off:(bakedAt ? "Hasil terakhir dari panitia, diperbarui " + new Date(bakedAt).toLocaleString("id-ID", {day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"}) + "." : "Bagan akan diisi panitia setelah pertandingan dimulai.") + " Muat ulang halaman untuk melihat hasil terbaru.",
     wait:"Menyambungkan ke hasil langsung…",
     slow:"Koneksi lambat, hasil yang tampil mungkin belum yang terbaru.",
     live:(mode === "gh" ? "Hasil langsung: bagan diperbarui otomatis setiap 20 detik." : "Hasil langsung: bagan diperbarui otomatis tanpa perlu refresh.") + when,
