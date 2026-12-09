@@ -513,12 +513,12 @@ function makeSchedule(c){
   return out;
 }
 function normalize(s){
-  // Data lama tanpa pengaturan istirahat: pakai jadwal bawaan yang baru (nama tim & hasil tetap)
-  const old = !s.cfg || !("bStart" in s.cfg);
+  // Jadwal versi lama: pakai jadwal bawaan yang baru (nama tim & hasil tetap)
+  const old = !s.cfg || s.cfg.v !== DEF_CFG.v;
   const cfg = old ? {...DEF_CFG} : {...DEF_CFG, ...s.cfg};
   return {teams:s.teams.map(String), results:s.results||{}, cfg, schedule:(!old && s.schedule) || makeSchedule(cfg)};
 }
-const DEF_CFG = {date:"2026-12-14", start:"07:30", end:"11:30", bStart:"09:30", bEnd:"10:00", dur:30, arenas:2};
+const DEF_CFG = {date:"2026-12-14", start:"07:30", end:"11:30", bStart:"09:30", bEnd:"10:00", dur:30, arenas:3, v:3};
 const fresh = () => ({teams:Array.from({length:N_TEAMS},(_,i)=>"Tim "+(i+1)), results:{}, cfg:{...DEF_CFG}, schedule:makeSchedule(DEF_CFG)});
 let state = fresh(), lastPick = null;
 try{
@@ -761,7 +761,7 @@ document.getElementById("schedule").addEventListener("change", e => {
 document.getElementById("genForm").addEventListener("submit", e => {
   e.preventDefault();
   const [gDate,gStart,gEnd,gDur,gArena,gBS,gBE] = ["gDate","gStart","gEnd","gDur","gArena","gBS","gBE"].map(x => document.getElementById(x));
-  const c = {date:gDate.value, start:gStart.value, end:gEnd.value, bStart:gBS.value, bEnd:gBE.value, dur:+gDur.value, arenas:+gArena.value};
+  const c = {date:gDate.value, start:gStart.value, end:gEnd.value, bStart:gBS.value, bEnd:gBE.value, v:DEF_CFG.v, dur:+gDur.value, arenas:+gArena.value};
   if (toMin(c.end) - toMin(c.start) < c.dur){ toast("Jam selesai harus lebih lambat dari jam mulai + durasi"); return; }
   if ((c.bStart || c.bEnd) && !(c.bStart && c.bEnd && toMin(c.bEnd) > toMin(c.bStart))){ toast("Isi jam istirahat mulai dan selesai dengan benar, atau kosongkan keduanya"); return; }
   ask("Buat ulang seluruh jadwal? Perubahan jam yang diisi manual akan diganti.", () => {
