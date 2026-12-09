@@ -492,15 +492,27 @@ function setSync(kind){
     wait:"Menyambungkan ke hasil langsung…",
     slow:"Koneksi lambat, hasil yang tampil mungkin belum yang terbaru.",
     live:(mode === "gh" ? "Hasil langsung: bagan diperbarui otomatis setiap 20 detik." : "Hasil langsung: bagan diperbarui otomatis tanpa perlu refresh.") + when,
-    sent:"Perubahan terkirim. Tampil di HP siswa dalam sekitar 1 menit." + when,
+    sent:"Perubahan terkirim. Tampil di HP siswa dalam 1–2 menit." + when,
+    pending:"Perubahan disimpan. Dikirim ke semua HP dalam beberapa detik…",
     empty:"Tersambung. Panitia belum mengirim bagan online.",
     err:"Sambungan ke hasil langsung terputus. Muat ulang halaman untuk mencoba lagi."
   }[kind];
   el.textContent = txt;
-  el.className = "sync " + (kind === "live" ? "live" : (kind === "slow" || kind === "err" ? "warn" : ""));
+  el.className = "sync " + (kind === "live" || kind === "sent" ? "live" : (kind === "slow" || kind === "err" || kind === "pending" ? "warn" : ""));
   document.getElementById("upload").classList.toggle("show", kind === "empty" && canWrite);
 }
-function scheduleRemote(delay){ clearTimeout(wt); wt = setTimeout(pushRemote, delay || 0); }
+let lastPush = 0;
+const GH_GAP = 25000;   // kumpulkan perubahan, kirim paling sering tiap 25 detik
+function scheduleRemote(delay){
+  clearTimeout(wt);
+  let wait = delay || 0;
+  if (mode === "gh"){
+    wait = Math.max(wait, 4000, lastPush + GH_GAP - Date.now());
+    if (hasToken()) setSync("pending");
+  }
+  wt = setTimeout(pushRemote, wait);
+}
+const hasToken = () => { try{ return !!localStorage.getItem(TOKEN_KEY); }catch(e){ return false; } };
 async function pushRemote(){
   if (mode === "gh") return pushGh();
   if (!ref || !ready || !canWrite) return;
@@ -556,9 +568,10 @@ async function poll(first){
     const res = await fetch("data.json?v=" + Date.now(), {cache:"no-store"});
     if (!res.ok) throw 0;
     applyRemote(await res.json());
-    if (!writing) setSync("live");
+    if (!writing && !(mode === "gh" && hasToken() && localAt > lastAt)) setSync("live");
   }catch(e){ if (first) setSync("off"); }
 }
+window.addEventListener("beforeunload", e => { if (mode === "gh" && hasToken() && localAt > lastAt){ e.preventDefault(); e.returnValue = ""; } });
 function connectGh(){
   mode = "gh"; ready = true;
   document.getElementById("ghKey").hidden = false;
@@ -586,7 +599,7 @@ async function pushGh(){
       const res = await fetch(api, {method:"PUT", headers, body:JSON.stringify({
         message:"Perbarui bagan class meeting", branch:GH.branch, sha:sha || undefined,
         content:b64(JSON.stringify({teams:state.teams, results:state.results, at}))})});
-      if (res.ok){ sha = (await res.json()).content.sha; lastAt = at; setSync("sent"); break; }
+      if (res.ok){ sha = (await res.json()).content.sha; lastAt = at; lastPush = Date.now(); setSync(at === localAt ? "sent" : "pending"); break; }
       if (res.status === 401 || res.status === 403) throw "auth";
       if (res.status === 409 || res.status === 422){ sha = null; continue; }
       throw "net";
