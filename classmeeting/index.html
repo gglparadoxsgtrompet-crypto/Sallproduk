@@ -469,7 +469,7 @@ let state = fresh(), lastPick = null, localAt = 0, bakedAt = 0;
    Setelah tersambung ke penyimpanan online, data online yang dipakai. */
 try{
   const baked = JSON.parse(document.getElementById("baked").textContent);
-  if (valid(baked)){ state = clean(baked); bakedAt = +baked.at || 0; }
+  if (valid(baked)){ state = clean(baked); bakedAt = localAt = +baked.at || 0; }
 }catch(e){}
 try{
   const s = JSON.parse(localStorage.getItem(KEY));
