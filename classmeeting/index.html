@@ -66,6 +66,15 @@ section{padding:clamp(40px,6vw,72px) 0 8px}
 .progress{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
 .progress .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600}
 .progress .row span:last-child{color:var(--muted);font-weight:500}
+.sync{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.86rem;color:var(--muted)}
+.sync::before{content:'';flex:none;width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.sync.live::before{background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2s infinite}
+.sync.live{color:var(--ink)}
+.sync.warn::before{background:var(--fire)}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.upload{display:none;margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--fire-s);border:1px solid var(--fire)}
+.upload p{margin-bottom:10px;font-size:.9rem}
+body.admin .upload.show{display:block}
 .bar{height:12px;border-radius:99px;background:var(--acc-s);margin-top:10px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--fire),var(--acc),#ffe9a8);box-shadow:0 0 12px rgba(242,182,50,.6);transition:width .8s cubic-bezier(.2,.8,.2,1)}
 
@@ -247,6 +256,7 @@ footer b{color:var(--acc-d)}
     <div class="progress rv">
       <div class="row"><span id="progTitle">Turnamen belum dimulai</span><span id="progCount">0 dari 50 pertandingan selesai</span></div>
       <div class="bar"><i id="progBar"></i></div>
+      <p class="sync" id="sync">Menampilkan data terakhir yang dibagikan panitia.</p>
     </div>
   </section>
 
@@ -277,8 +287,13 @@ footer b{color:var(--acc-d)}
           <ol>
             <li>Tulis nama tim atau kelas di kolom di bawah, atau klik <b>Tempel daftar tim</b> untuk mengisi 50 nama sekaligus. Bagan langsung berubah.</li>
             <li>Setelah pertandingan selesai, klik nama tim yang menang di bagan.</li>
+            <li>Jika status di bagian atas <b>Hasil langsung</b>, semua perubahan otomatis terkirim ke HP semua orang.</li>
             <li>Salah klik? Klik lagi nama yang sama untuk membatalkan.</li>
           </ol>
+        </div>
+        <div class="upload" id="upload">
+          <p><b>Bagan online masih kosong.</b> Kirim nama tim dan hasil yang ada di perangkat ini supaya tampil di semua HP.</p>
+          <button class="btn main" id="btnUpload" type="button">Kirim bagan ini ke semua HP</button>
         </div>
         <div class="group">
           <h4>Tim 1&ndash;14 &middot; langsung masuk 32 Besar</h4>
@@ -391,6 +406,7 @@ footer b{color:var(--acc-d)}
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<script type="application/json" id="baked">null</script>
 <script>
 {
 /* PIN Mode Panitia. Ganti sesuai kebutuhan (pengaman sederhana, bukan keamanan sungguhan). */
@@ -427,12 +443,84 @@ const M = {};
 ROUNDS.forEach(r => r.m.forEach(m => M[m.id] = m));
 
 const fresh = () => ({teams:Array.from({length:N_TEAMS},(_,i)=>"Tim "+(i+1)), results:{}});
+const valid = s => s && Array.isArray(s.teams) && s.teams.length === N_TEAMS;
+const clean = s => ({teams:s.teams.map(x => String(x).slice(0,40)), results:{...(s.results && typeof s.results === "object" ? s.results : {})}});
 let state = fresh(), lastPick = null;
+/* Urutan sumber data: perangkat ini (panitia) -> data terakhir yang ditanam di halaman -> kosong.
+   Setelah tersambung ke penyimpanan online, data online yang dipakai. */
+try{
+  const baked = JSON.parse(document.getElementById("baked").textContent);
+  if (valid(baked)) state = clean(baked);
+}catch(e){}
 try{
   const s = JSON.parse(localStorage.getItem(KEY));
-  if (s && Array.isArray(s.teams) && s.teams.length === N_TEAMS) state = {teams:s.teams.map(String), results:s.results||{}};
+  if (valid(s)) state = clean(s);
 }catch(e){}
-const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} };
+const saveLocal = () => { try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} };
+const save = (delay) => { saveLocal(); scheduleRemote(delay); };
+
+/* ===== Penyimpanan online bersama ===== */
+let db = null, ref = null, ready = false, canWrite = true, remoteEmpty = false, writing = false, dirty = false, lastAt = 0, wt, slowT;
+function setSync(kind){
+  const el = document.getElementById("sync");
+  const when = lastAt ? " Terakhir diubah " + new Date(lastAt).toLocaleString("id-ID", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}) + "." : "";
+  const txt = {
+    off:"Menampilkan data terakhir yang dibagikan panitia. Untuk hasil langsung, buka link ini sambil login ke akun Claude.",
+    wait:"Menyambungkan ke hasil langsung…",
+    slow:"Koneksi lambat, hasil yang tampil mungkin belum yang terbaru.",
+    live:"Hasil langsung: bagan diperbarui otomatis tanpa perlu refresh." + when,
+    empty:"Tersambung. Panitia belum mengirim bagan online.",
+    err:"Sambungan ke hasil langsung terputus. Muat ulang halaman untuk mencoba lagi."
+  }[kind];
+  el.textContent = txt;
+  el.className = "sync " + (kind === "live" ? "live" : (kind === "slow" || kind === "err" ? "warn" : ""));
+  document.getElementById("upload").classList.toggle("show", kind === "empty" && canWrite);
+}
+function scheduleRemote(delay){ clearTimeout(wt); wt = setTimeout(pushRemote, delay || 0); }
+async function pushRemote(){
+  if (!ref || !ready || !canWrite) return;
+  if (writing){ dirty = true; return; }
+  writing = true;
+  try{
+    const at = Date.now();
+    await ref.set({teams:state.teams, results:state.results, at});
+    lastAt = at; remoteEmpty = false; setSync("live");
+  }catch(e){
+    if (e && e.code === "invalid_argument"){ canWrite = false; toast("Akun ini tidak punya izin menyimpan online. Login dengan akun pemilik website."); }
+    else if (e && e.code === "quota_exceeded") toast("Penyimpanan online penuh.");
+    else toast("Gagal menyimpan online, perubahan dicoba lagi saat diubah berikutnya.");
+  }
+  writing = false;
+  if (dirty){ dirty = false; pushRemote(); }
+}
+async function connect(){
+  if (!window.claude || typeof window.claude.use !== "function"){ setSync("off"); return; }
+  setSync("off");
+  try{ db = await window.claude.use("db"); }catch(e){ db = null; }
+  if (!db){ setSync("off"); return; }
+  setSync("wait");
+  slowT = setTimeout(() => setSync("slow"), 10000);
+  ref = db.doc("bracket/main");
+  ref.onSnapshot(snap => {
+    if (!snap.metadata.fromCache){ clearTimeout(slowT); ready = true; }
+    if (snap.exists){
+      const d = snap.data();
+      remoteEmpty = false;
+      if (valid(d) && !snap.metadata.hasPendingWrites){
+        state = clean(d); lastAt = +d.at || 0; cleanup(); saveLocal(); render();
+        const a = document.activeElement;
+        if (document.body.classList.contains("admin") && !(a && a.dataset && a.dataset.i !== undefined)) renderTeams();
+      }
+      setSync(snap.metadata.fromCache ? "wait" : "live");
+    } else if (!snap.metadata.fromCache){
+      remoteEmpty = true; setSync("empty");
+    }
+  }, () => { clearTimeout(slowT); ref = null; ready = false; setSync("err"); });
+}
+function editable(){
+  if (ref && !ready){ toast("Sedang menyambung ke server, tunggu sebentar…"); return false; }
+  return true;
+}
 
 const resolve = s => "t" in s ? s.t : "w" in s ? winner(s.w) : loser(s.l);
 const pair = id => [resolve(M[id].a), resolve(M[id].b)];
@@ -565,33 +653,34 @@ document.getElementById("btnLogout").addEventListener("click", () => { setAdmin(
 
 const onTeamInput = e => {
   const i = e.target.dataset.i; if (i === undefined) return;
+  if (!editable()){ e.target.value = state.teams[+i]; return; }
   state.teams[+i] = e.target.value.trim() || "Tim " + (+i + 1);
-  save(); render();
+  save(800); render();
 };
 document.getElementById("teamsA").addEventListener("input", onTeamInput);
 document.getElementById("teamsB").addEventListener("input", onTeamInput);
 
 document.getElementById("bracket").addEventListener("click", e => {
   if (!document.body.classList.contains("admin")) return;
-  const s = e.target.closest(".s.pick"); if (!s) return;
+  const s = e.target.closest(".s.pick"); if (!s || !editable()) return;
   const id = s.dataset.m, t = +s.dataset.t;
   if (state.results[id] === t){ delete state.results[id]; lastPick = null; toast("Hasil dibatalkan"); }
   else { state.results[id] = t; lastPick = id; toast(state.teams[t] + " menang!"); }
   cleanup(); save(); render();
 });
 
-document.getElementById("btnShuffle").addEventListener("click", () => ask("Acak posisi semua tim? Hasil pertandingan yang sudah diisi akan dihapus.", () => {
+document.getElementById("btnShuffle").addEventListener("click", () => editable() && ask("Acak posisi semua tim? Hasil pertandingan yang sudah diisi akan dihapus.", () => {
   const t = state.teams;
   for (let i = t.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [t[i],t[j]] = [t[j],t[i]]; }
   state.results = {}; save(); renderTeams(); render(); toast("Posisi tim sudah diacak");
 }));
-document.getElementById("btnClear").addEventListener("click", () => ask("Hapus semua hasil pertandingan? Nama tim tetap.", () => {
+document.getElementById("btnClear").addEventListener("click", () => editable() && ask("Hapus semua hasil pertandingan? Nama tim tetap.", () => {
   state.results = {}; save(); render(); toast("Hasil pertandingan dihapus");
 }));
-document.getElementById("btnReset").addEventListener("click", () => ask("Reset semua nama tim dan hasil pertandingan?", () => {
+document.getElementById("btnReset").addEventListener("click", () => editable() && ask("Reset semua nama tim dan hasil pertandingan?", () => {
   state = fresh(); save(); renderTeams(); render(); toast("Semua data direset");
 }));
-document.getElementById("btnPaste").addEventListener("click", () => dialog(
+document.getElementById("btnPaste").addEventListener("click", () => editable() && dialog(
   "Tempel nama tim, satu nama per baris (maksimal 50). Urutan baris = nomor tim. Hasil pertandingan akan dihapus.",
   [["Batal",""],
    ["Pakai daftar ini","main", v => {
@@ -608,12 +697,16 @@ document.getElementById("btnData").addEventListener("click", () => dialog(
    ["Muat","main", v => {
      try{
        const s = JSON.parse(v);
-       if (!Array.isArray(s.teams) || s.teams.length !== N_TEAMS) throw 0;
-       state = {teams:s.teams.map(String), results:s.results||{}};
+       if (!valid(s) || !editable()) throw 0;
+       state = clean(s);
        cleanup(); save(); renderTeams(); render(); toast("Data berhasil dimuat");
      }catch(err){ toast("Teks data tidak valid"); return false; }
    }]],
   JSON.stringify(state)));
+document.getElementById("btnUpload").addEventListener("click", () => {
+  if (!ready){ toast("Sedang menyambung ke server, tunggu sebentar…"); return; }
+  scheduleRemote(0); toast("Bagan dikirim ke semua HP");
+});
 document.getElementById("modal").addEventListener("click", e => { if (e.target.id === "modal") e.target.hidden = true; });
 
 /* Animasi muncul & menu aktif */
@@ -625,7 +718,7 @@ const navObs = new IntersectionObserver(es => es.forEach(x => {
 }), {rootMargin:"-40% 0px -55% 0px"});
 document.querySelectorAll("main section").forEach(s => navObs.observe(s));
 
-cleanup(); render();
+cleanup(); render(); connect();
 try{ if (sessionStorage.getItem("classmeet_admin")) setAdmin(true); }catch(e){}
 }
 </script>
