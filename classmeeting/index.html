@@ -213,6 +213,8 @@ footer b{color:var(--acc-d)}
 .day h3 small{font-family:'Poppins';font-style:normal;text-transform:none;font-weight:500;font-size:.85rem;color:var(--muted)}
 .srow{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 12px;border-bottom:1px solid var(--line);border-radius:12px;transition:background .2s}
 .srow:hover{background:var(--card)}
+.srow.brk{background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(255,255,255,.025) 10px 20px);color:var(--muted)}
+.srow.brk .tm{color:var(--muted);font-size:1.3rem}
 .srow.next{background:var(--fire-s);box-shadow:inset 3px 0 0 var(--fire)}
 .srow .tm{font-family:'Saira Condensed';font-weight:800;font-style:italic;font-size:1.7rem;line-height:1;white-space:nowrap}
 .srow .tm small{display:block;font-family:'Poppins';font-style:normal;font-weight:500;font-size:.75rem;color:var(--muted);margin-top:4px}
@@ -346,6 +348,8 @@ footer b{color:var(--acc-d)}
         <label>Tanggal mulai<input type="date" id="gDate" required></label>
         <label>Jam mulai<input type="time" id="gStart" required></label>
         <label>Jam selesai per hari<input type="time" id="gEnd" required></label>
+        <label>Istirahat mulai<input type="time" id="gBS"></label>
+        <label>Istirahat selesai<input type="time" id="gBE"></label>
         <label>Durasi per pertandingan (menit)<input type="number" id="gDur" min="10" max="180" required></label>
         <label>Jumlah arena / HP panitia<input type="number" id="gArena" min="1" max="10" required></label>
         <button class="btn main" type="submit">Buat jadwal</button>
@@ -490,8 +494,12 @@ function addDays(d, n){ const [y,mo,da] = d.split("-").map(Number); const x = ne
   return x.getFullYear() + "-" + String(x.getMonth()+1).padStart(2,"0") + "-" + String(x.getDate()).padStart(2,"0"); }
 function makeSchedule(c){
   const start = toMin(c.start), end = toMin(c.end), dur = Math.max(10, +c.dur || 30), P = Math.max(1, +c.arenas || 1);
+  const hasBreak = c.bStart && c.bEnd && toMin(c.bEnd) > toMin(c.bStart);
+  const bS = hasBreak ? toMin(c.bStart) : -1, bE = hasBreak ? toMin(c.bEnd) : -1;
+  const skipBreak = () => { if (hasBreak && t < bE && t + dur > bS) t = bE; };
   const out = {}; let day = 0, t = start, a = 0;
-  const step = () => { t += dur; a = 0; if (t + dur > end){ day++; t = start; } };
+  skipBreak();
+  const step = () => { t += dur; a = 0; skipBreak(); if (t + dur > end){ day++; t = start; skipBreak(); } };
   const order = ROUNDS.map(r => r.m === ROUNDS[ROUNDS.length-1].m ? [T3, FIN] : r.m);
   order.forEach((list, ri) => {
     const last = ri === order.length - 1;
@@ -505,10 +513,12 @@ function makeSchedule(c){
   return out;
 }
 function normalize(s){
-  const cfg = {...DEF_CFG, ...(s.cfg||{})};
-  return {teams:s.teams.map(String), results:s.results||{}, cfg, schedule:s.schedule || makeSchedule(cfg)};
+  // Data lama tanpa pengaturan istirahat: pakai jadwal bawaan yang baru (nama tim & hasil tetap)
+  const old = !s.cfg || !("bStart" in s.cfg);
+  const cfg = old ? {...DEF_CFG} : {...DEF_CFG, ...s.cfg};
+  return {teams:s.teams.map(String), results:s.results||{}, cfg, schedule:(!old && s.schedule) || makeSchedule(cfg)};
 }
-const DEF_CFG = {date:"2026-12-14", start:"08:00", end:"14:00", dur:30, arenas:2};
+const DEF_CFG = {date:"2026-12-14", start:"07:30", end:"11:30", bStart:"09:30", bEnd:"10:00", dur:30, arenas:2};
 const fresh = () => ({teams:Array.from({length:N_TEAMS},(_,i)=>"Tim "+(i+1)), results:{}, cfg:{...DEF_CFG}, schedule:makeSchedule(DEF_CFG)});
 let state = fresh(), lastPick = null;
 try{
@@ -627,14 +637,18 @@ function renderSchedule(){
     const ed = admin ? `<div class="ed"><input type="date" data-id="${m.id}" data-k="d" value="${esc(s.d)}" aria-label="Tanggal">
       <input type="time" data-id="${m.id}" data-k="t" value="${esc(s.t)}" aria-label="Jam">
       <input type="text" data-id="${m.id}" data-k="a" value="${esc(s.a)}" maxlength="30" aria-label="Arena"></div>` : "";
-    (days[s.d] = days[s.d] || []).push(`<div class="srow ${m.id === nextId && !q ? "next" : ""}">
+    const list = (days[s.d] = days[s.d] || []);
+    const bs = state.cfg.bStart, be = state.cfg.bEnd;
+    if (bs && be && !q && s.t >= be && !list.brk && list.length){ list.brk = true;
+      list.push(`<div class="srow brk"><div class="tm">${esc(bs)}<small>s.d. ${esc(be)}</small></div><div class="info"><div class="vs">Istirahat</div><small>Semua pertandingan berhenti sementara</small></div></div>`); }
+    list.push(`<div class="srow ${m.id === nextId && !q ? "next" : ""}">
       <div class="tm">${esc(s.t || "--:--")}<small>${esc(s.a)}</small></div>
       <div class="info"><small>${title(m) === roundOf(m.id) ? title(m) : title(m) + " &middot; " + roundOf(m.id)}</small>
         <div class="vs">${team(a, m.a)}<i>VS</i>${team(b, m.b)}</div>${ed}</div>
       <span class="chip ${st[0]}">${st[1]}</span></div>`);
   });
   const el = document.getElementById("schedule");
-  el.innerHTML = shown ? Object.keys(days).map(d => `<div class="day"><h3>${d ? fmtDay(d) : "Belum dijadwalkan"}<small>${days[d].length} pertandingan</small></h3>${days[d].join("")}</div>`).join("")
+  el.innerHTML = shown ? Object.keys(days).map(d => `<div class="day"><h3>${d ? fmtDay(d) : "Belum dijadwalkan"}<small>${days[d].filter(x => !x.includes("srow brk")).length} pertandingan</small></h3>${days[d].join("")}</div>`).join("")
     : `<div class="empty">Tidak ada pertandingan untuk &ldquo;${esc(q)}&rdquo;. Coba ketik sebagian nama, misalnya &ldquo;TKJ&rdquo;.</div>`;
   const nDays = Object.keys(days).filter(Boolean).length;
   document.getElementById("schedInfo").textContent = q ? shown + " pertandingan ditemukan" : N_MATCH + " pertandingan dalam " + nDays + " hari";
@@ -642,7 +656,7 @@ function renderSchedule(){
 function fillGen(){
   const c = state.cfg;
   document.getElementById("gDate").value = c.date; document.getElementById("gStart").value = c.start;
-  document.getElementById("gEnd").value = c.end; document.getElementById("gDur").value = c.dur; document.getElementById("gArena").value = c.arenas;
+  document.getElementById("gEnd").value = c.end; document.getElementById("gBS").value = c.bStart || ""; document.getElementById("gBE").value = c.bEnd || ""; document.getElementById("gDur").value = c.dur; document.getElementById("gArena").value = c.arenas;
 }
 const render = () => { renderBracket(); renderProgress(); renderPodium(); renderSchedule(); };
 
@@ -746,9 +760,10 @@ document.getElementById("schedule").addEventListener("change", e => {
 });
 document.getElementById("genForm").addEventListener("submit", e => {
   e.preventDefault();
-  const [gDate,gStart,gEnd,gDur,gArena] = ["gDate","gStart","gEnd","gDur","gArena"].map(x => document.getElementById(x));
-  const c = {date:gDate.value, start:gStart.value, end:gEnd.value, dur:+gDur.value, arenas:+gArena.value};
+  const [gDate,gStart,gEnd,gDur,gArena,gBS,gBE] = ["gDate","gStart","gEnd","gDur","gArena","gBS","gBE"].map(x => document.getElementById(x));
+  const c = {date:gDate.value, start:gStart.value, end:gEnd.value, bStart:gBS.value, bEnd:gBE.value, dur:+gDur.value, arenas:+gArena.value};
   if (toMin(c.end) - toMin(c.start) < c.dur){ toast("Jam selesai harus lebih lambat dari jam mulai + durasi"); return; }
+  if ((c.bStart || c.bEnd) && !(c.bStart && c.bEnd && toMin(c.bEnd) > toMin(c.bStart))){ toast("Isi jam istirahat mulai dan selesai dengan benar, atau kosongkan keduanya"); return; }
   ask("Buat ulang seluruh jadwal? Perubahan jam yang diisi manual akan diganti.", () => {
     state.cfg = c; state.schedule = makeSchedule(c); save(); renderSchedule(); toast("Jadwal baru sudah dibuat");
   });
