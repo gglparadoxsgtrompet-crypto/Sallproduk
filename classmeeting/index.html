@@ -75,6 +75,8 @@ section{padding:clamp(40px,6vw,72px) 0 8px}
 .upload{display:none;margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--fire-s);border:1px solid var(--fire)}
 .upload p{margin-bottom:10px;font-size:.9rem}
 body.admin .upload.show{display:block}
+body.admin .ghkey:not([hidden]){display:block}
+.tok{flex:1 1 220px;font:inherit;font-size:16px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .bar{height:12px;border-radius:99px;background:var(--acc-s);margin-top:10px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--fire),var(--acc),#ffe9a8);box-shadow:0 0 12px rgba(242,182,50,.6);transition:width .8s cubic-bezier(.2,.8,.2,1)}
 
@@ -291,6 +293,13 @@ footer b{color:var(--acc-d)}
             <li>Salah klik? Klik lagi nama yang sama untuk membatalkan.</li>
           </ol>
         </div>
+        <div class="upload ghkey" id="ghKey" hidden>
+          <p><b>Kunci GitHub panitia.</b> Supaya perubahan terkirim ke HP semua siswa, tempel kunci (token) GitHub sekali saja. Kunci hanya disimpan di perangkat ini.</p>
+          <form id="ghForm" style="display:flex;gap:8px;flex-wrap:wrap">
+            <input type="password" id="ghToken" class="tok" placeholder="github_pat_..." autocomplete="off" aria-label="Kunci GitHub">
+            <button class="btn main" type="submit">Simpan kunci</button>
+          </form>
+        </div>
         <div class="upload" id="upload">
           <p><b>Bagan online masih kosong.</b> Kirim nama tim dan hasil yang ada di perangkat ini supaya tampil di semua HP.</p>
           <button class="btn main" id="btnUpload" type="button">Kirim bagan ini ke semua HP</button>
@@ -445,7 +454,7 @@ ROUNDS.forEach(r => r.m.forEach(m => M[m.id] = m));
 const fresh = () => ({teams:Array.from({length:N_TEAMS},(_,i)=>"Tim "+(i+1)), results:{}});
 const valid = s => s && Array.isArray(s.teams) && s.teams.length === N_TEAMS;
 const clean = s => ({teams:s.teams.map(x => String(x).slice(0,40)), results:{...(s.results && typeof s.results === "object" ? s.results : {})}});
-let state = fresh(), lastPick = null;
+let state = fresh(), lastPick = null, localAt = 0;
 /* Urutan sumber data: perangkat ini (panitia) -> data terakhir yang ditanam di halaman -> kosong.
    Setelah tersambung ke penyimpanan online, data online yang dipakai. */
 try{
@@ -454,12 +463,16 @@ try{
 }catch(e){}
 try{
   const s = JSON.parse(localStorage.getItem(KEY));
-  if (valid(s)) state = clean(s);
+  if (valid(s)){ state = clean(s); localAt = +s.at || 0; }
 }catch(e){}
-const saveLocal = () => { try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} };
-const save = (delay) => { saveLocal(); scheduleRemote(delay); };
+const saveLocal = () => { try{ localStorage.setItem(KEY, JSON.stringify({...state, at:localAt})); }catch(e){} };
+const save = (delay) => { localAt = Date.now(); saveLocal(); scheduleRemote(delay); };
 
 /* ===== Penyimpanan online bersama ===== */
+/* Lokasi data di GitHub (dipakai saat website dibuka lewat GitHub Pages) */
+const GH = {owner:"gglparadoxsgtrompet-crypto", repo:"Sallproduk", branch:"ccr-1843c71e-q1sibz", path:"classmeeting/data.json"};
+const TOKEN_KEY = "classmeet_gh_token";
+let mode = "", sha = null, warnedToken = false;
 let db = null, ref = null, ready = false, canWrite = true, remoteEmpty = false, writing = false, dirty = false, lastAt = 0, wt, slowT;
 function setSync(kind){
   const el = document.getElementById("sync");
@@ -468,7 +481,8 @@ function setSync(kind){
     off:"Menampilkan data terakhir yang dibagikan panitia. Untuk hasil langsung, buka link ini sambil login ke akun Claude.",
     wait:"Menyambungkan ke hasil langsung…",
     slow:"Koneksi lambat, hasil yang tampil mungkin belum yang terbaru.",
-    live:"Hasil langsung: bagan diperbarui otomatis tanpa perlu refresh." + when,
+    live:(mode === "gh" ? "Hasil langsung: bagan diperbarui otomatis setiap 20 detik." : "Hasil langsung: bagan diperbarui otomatis tanpa perlu refresh.") + when,
+    sent:"Perubahan terkirim. Tampil di HP siswa dalam sekitar 1 menit." + when,
     empty:"Tersambung. Panitia belum mengirim bagan online.",
     err:"Sambungan ke hasil langsung terputus. Muat ulang halaman untuk mencoba lagi."
   }[kind];
@@ -478,6 +492,7 @@ function setSync(kind){
 }
 function scheduleRemote(delay){ clearTimeout(wt); wt = setTimeout(pushRemote, delay || 0); }
 async function pushRemote(){
+  if (mode === "gh") return pushGh();
   if (!ref || !ready || !canWrite) return;
   if (writing){ dirty = true; return; }
   writing = true;
@@ -494,7 +509,7 @@ async function pushRemote(){
   if (dirty){ dirty = false; pushRemote(); }
 }
 async function connect(){
-  if (!window.claude || typeof window.claude.use !== "function"){ setSync("off"); return; }
+  if (!window.claude || typeof window.claude.use !== "function"){ connectGh(); return; }
   setSync("off");
   try{ db = await window.claude.use("db"); }catch(e){ db = null; }
   if (!db){ setSync("off"); return; }
@@ -517,6 +532,62 @@ async function connect(){
     }
   }, () => { clearTimeout(slowT); ref = null; ready = false; setSync("err"); });
 }
+/* ===== Mode GitHub Pages: tanpa login ===== */
+function applyRemote(d){
+  if (!valid(d)) return;
+  const at = +d.at || 0;
+  if (at <= localAt && localAt) { if (at === localAt) lastAt = at; return; }  // jangan timpa perubahan panitia yang lebih baru
+  state = clean(d); lastAt = localAt = at; cleanup(); saveLocal(); render();
+  const a = document.activeElement;
+  if (document.body.classList.contains("admin") && !(a && a.dataset && a.dataset.i !== undefined)) renderTeams();
+}
+async function poll(first){
+  try{
+    const res = await fetch("data.json?v=" + Date.now(), {cache:"no-store"});
+    if (!res.ok) throw 0;
+    applyRemote(await res.json());
+    if (!writing) setSync("live");
+  }catch(e){ if (first) setSync("off"); }
+}
+function connectGh(){
+  mode = "gh"; ready = true;
+  document.getElementById("ghKey").hidden = false;
+  try{ document.getElementById("ghToken").value = localStorage.getItem(TOKEN_KEY) || ""; }catch(e){}
+  poll(true);
+  setInterval(() => { if (!document.hidden) poll(false); }, 20000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(false); });
+}
+const b64 = str => btoa(unescape(encodeURIComponent(str)));
+async function pushGh(){
+  let token = ""; try{ token = localStorage.getItem(TOKEN_KEY) || ""; }catch(e){}
+  if (!token){ if (!warnedToken){ warnedToken = true; toast("Tersimpan di perangkat ini saja. Masukkan kunci GitHub agar terkirim ke semua HP."); } return; }
+  if (writing){ dirty = true; return; }
+  writing = true;
+  const api = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;
+  const headers = {Authorization:"Bearer " + token, Accept:"application/vnd.github+json"};
+  const at = localAt;
+  try{
+    for (let attempt = 0; attempt < 2; attempt++){
+      if (!sha){
+        const g = await fetch(api + "?ref=" + encodeURIComponent(GH.branch) + "&v=" + Date.now(), {headers, cache:"no-store"});
+        if (g.status === 401 || g.status === 403) throw "auth";
+        if (g.ok) sha = (await g.json()).sha;
+      }
+      const res = await fetch(api, {method:"PUT", headers, body:JSON.stringify({
+        message:"Perbarui bagan class meeting", branch:GH.branch, sha:sha || undefined,
+        content:b64(JSON.stringify({teams:state.teams, results:state.results, at}))})});
+      if (res.ok){ sha = (await res.json()).content.sha; lastAt = at; setSync("sent"); break; }
+      if (res.status === 401 || res.status === 403) throw "auth";
+      if (res.status === 409 || res.status === 422){ sha = null; continue; }
+      throw "net";
+    }
+  }catch(e){
+    toast(e === "auth" ? "Kunci GitHub salah atau sudah kedaluwarsa. Periksa lagi di panel panitia." : "Gagal mengirim ke GitHub. Dicoba lagi saat ada perubahan berikutnya.");
+  }
+  writing = false;
+  if (dirty){ dirty = false; pushGh(); }
+}
+
 function editable(){
   if (ref && !ready){ toast("Sedang menyambung ke server, tunggu sebentar…"); return false; }
   return true;
@@ -703,6 +774,14 @@ document.getElementById("btnData").addEventListener("click", () => dialog(
      }catch(err){ toast("Teks data tidak valid"); return false; }
    }]],
   JSON.stringify(state)));
+document.getElementById("ghForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = document.getElementById("ghToken").value.trim();
+  try{ v ? localStorage.setItem(TOKEN_KEY, v) : localStorage.removeItem(TOKEN_KEY); }catch(err){}
+  warnedToken = false;
+  toast(v ? "Kunci disimpan. Mengirim bagan…" : "Kunci dihapus dari perangkat ini");
+  if (v){ localAt = localAt || Date.now(); scheduleRemote(0); }
+});
 document.getElementById("btnUpload").addEventListener("click", () => {
   if (!ready){ toast("Sedang menyambung ke server, tunggu sebentar…"); return; }
   scheduleRemote(0); toast("Bagan dikirim ke semua HP");
