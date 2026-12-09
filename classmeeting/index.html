@@ -118,7 +118,7 @@ body.admin .pin{display:none}
 
 /* Bagan */
 .swipe{display:none;text-align:center;color:var(--muted);font-size:.88rem;margin-bottom:8px}
-.bwrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:20px}
+.bwrap{width:min(1400px,calc(100vw - 32px));margin-inline:calc(50% - min(700px,50vw - 16px));overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:20px}
 .bracket{position:relative;margin:auto}
 .bracket svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
 .bracket path{fill:none;stroke:var(--line);stroke-width:2.5;stroke-linejoin:round;transition:stroke .4s}
@@ -199,7 +199,7 @@ footer b{color:var(--acc-d)}
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .js .rv.in{opacity:1;transform:none}
 
-@media(max-width:900px){.swipe{display:block}}
+@media(max-width:1400px){.swipe{display:block}}
 @media(max-width:600px){
   nav .links{width:100%;justify-content:space-between}nav a{padding:6px 10px;font-size:.85rem}
   .podium{gap:8px}.pod{padding:16px 6px}.pod .rank{width:42px;height:42px;font-size:1.2rem}.pod h4{font-size:.95rem}.pod .who{font-size:.85rem}
@@ -239,13 +239,13 @@ footer b{color:var(--acc-d)}
       </div>
     </div>
     <div class="stats rv">
-      <div class="stat"><b>20 Tim</b><small>Perwakilan kelas, 5 pemain per tim</small></div>
+      <div class="stat"><b>50 Tim</b><small>Perwakilan kelas, 5 pemain per tim</small></div>
       <div class="stat"><b>Custom 5 vs 5</b><small>Mode pertandingan</small></div>
       <div class="stat"><b>Draft Pick</b><small>Cara memilih hero</small></div>
       <div class="stat"><b>Sistem Gugur</b><small>Kalah sekali langsung tersingkir</small></div>
     </div>
     <div class="progress rv">
-      <div class="row"><span id="progTitle">Turnamen belum dimulai</span><span id="progCount">0 dari 20 pertandingan selesai</span></div>
+      <div class="row"><span id="progTitle">Turnamen belum dimulai</span><span id="progCount">0 dari 50 pertandingan selesai</span></div>
       <div class="bar"><i id="progBar"></i></div>
     </div>
   </section>
@@ -275,20 +275,21 @@ footer b{color:var(--acc-d)}
       <div class="only-admin">
         <div class="steps">
           <ol>
-            <li>Tulis nama tim atau kelas di kolom di bawah. Bagan langsung berubah.</li>
+            <li>Tulis nama tim atau kelas di kolom di bawah, atau klik <b>Tempel daftar tim</b> untuk mengisi 50 nama sekaligus. Bagan langsung berubah.</li>
             <li>Setelah pertandingan selesai, klik nama tim yang menang di bagan.</li>
             <li>Salah klik? Klik lagi nama yang sama untuk membatalkan.</li>
           </ol>
         </div>
         <div class="group">
-          <h4>Tim 1&ndash;12 &middot; langsung masuk 16 Besar</h4>
+          <h4>Tim 1&ndash;14 &middot; langsung masuk 32 Besar</h4>
           <div class="teams" id="teamsA"></div>
         </div>
         <div class="group">
-          <h4>Tim 13&ndash;20 &middot; mulai dari Babak Penyisihan</h4>
+          <h4>Tim 15&ndash;50 &middot; mulai dari Babak Penyisihan</h4>
           <div class="teams p" id="teamsB"></div>
         </div>
         <div class="tools">
+          <button class="btn" id="btnPaste">Tempel daftar tim</button>
           <button class="btn" id="btnShuffle">Acak posisi tim</button>
           <button class="btn" id="btnData">Salin / muat data</button>
           <button class="btn" id="btnClear">Hapus hasil pertandingan</button>
@@ -394,37 +395,42 @@ footer b{color:var(--acc-d)}
 {
 /* PIN Mode Panitia. Ganti sesuai kebutuhan (pengaman sederhana, bukan keamanan sungguhan). */
 const PIN_PANITIA = "panitia123";
-const KEY = "classmeet_ml_bracket_v1";
+const KEY = "classmeet_ml_bracket_50_v1";
 document.documentElement.classList.add("js");
 
-/* Struktur bagan 20 tim.
+/* Struktur bagan 50 tim (sistem gugur).
+   Tim 1-14 langsung ke 32 Besar. Tim 15-50 (36 tim) main di Babak Penyisihan -> 18 lolos.
    {t:n} = tim ke-(n+1), {w:id} = pemenang pertandingan id, {l:id} = yang kalah. no = nomor pertandingan. */
+const N_TEAMS = 50, N_BYE = 14;
+let mNo = 0;
+const mk = (id, a, b, label) => ({id, no:++mNo, a, b, label});
+const PRE = Array.from({length:18}, (_,j) => mk("P"+(j+1), {t:N_BYE+2*j}, {t:N_BYE+2*j+1}));
+const DOUBLE = new Set([3,12]);   // 32 Besar yang kedua slotnya diisi pemenang penyisihan
+let pc = 0, bc = 0;
+const R32 = Array.from({length:16}, (_,k) => DOUBLE.has(k)
+  ? mk("R"+(k+1), {w:PRE[pc++].id}, {w:PRE[pc++].id})
+  : mk("R"+(k+1), {t:bc++}, {w:PRE[pc++].id}));
+const next = (list, pre) => Array.from({length:list.length/2}, (_,k) => mk(pre+(k+1), {w:list[2*k].id}, {w:list[2*k+1].id}));
+const R16 = next(R32,"E"), QF = next(R16,"Q"), SF = next(QF,"S");
+const T3 = mk("T3", {l:"S1"}, {l:"S2"}, "Juara 3");
+const FIN = mk("F", {w:"S1"}, {w:"S2"}, "Final");
 const ROUNDS = [
-  {name:"Babak Penyisihan", sub:"8 tim, 4 lolos", m:[
-    {id:"P1",no:1,a:{t:12},b:{t:13}},{id:"P2",no:2,a:{t:14},b:{t:15}},
-    {id:"P3",no:3,a:{t:16},b:{t:17}},{id:"P4",no:4,a:{t:18},b:{t:19}}]},
-  {name:"16 Besar", sub:"16 tim, 8 lolos", m:[
-    {id:"R1",no:5,a:{t:0},b:{w:"P1"}},{id:"R2",no:6,a:{t:1},b:{t:2}},
-    {id:"R3",no:7,a:{t:3},b:{w:"P2"}},{id:"R4",no:8,a:{t:4},b:{t:5}},
-    {id:"R5",no:9,a:{t:6},b:{w:"P3"}},{id:"R6",no:10,a:{t:7},b:{t:8}},
-    {id:"R7",no:11,a:{t:9},b:{w:"P4"}},{id:"R8",no:12,a:{t:10},b:{t:11}}]},
-  {name:"Perempat Final", sub:"8 tim, 4 lolos", m:[
-    {id:"Q1",no:13,a:{w:"R1"},b:{w:"R2"}},{id:"Q2",no:14,a:{w:"R3"},b:{w:"R4"}},
-    {id:"Q3",no:15,a:{w:"R5"},b:{w:"R6"}},{id:"Q4",no:16,a:{w:"R7"},b:{w:"R8"}}]},
-  {name:"Semifinal", sub:"4 tim, 2 lolos", m:[
-    {id:"S1",no:17,a:{w:"Q1"},b:{w:"Q2"}},{id:"S2",no:18,a:{w:"Q3"},b:{w:"Q4"}}]},
-  {name:"Final", sub:"Juara 1, 2 dan 3", m:[
-    {id:"F",no:20,label:"Final",a:{w:"S1"},b:{w:"S2"}},
-    {id:"T3",no:19,label:"Juara 3",a:{l:"S1"},b:{l:"S2"}}]}
+  {name:"Babak Penyisihan", sub:"36 tim, 18 lolos", m:PRE},
+  {name:"32 Besar", sub:"32 tim, 16 lolos", m:R32},
+  {name:"16 Besar", sub:"16 tim, 8 lolos", m:R16},
+  {name:"Perempat Final", sub:"8 tim, 4 lolos", m:QF},
+  {name:"Semifinal", sub:"4 tim, 2 lolos", m:SF},
+  {name:"Final", sub:"Juara 1, 2 dan 3", m:[FIN, T3]}
 ];
+const N_MATCH = mNo;
 const M = {};
 ROUNDS.forEach(r => r.m.forEach(m => M[m.id] = m));
 
-const fresh = () => ({teams:Array.from({length:20},(_,i)=>"Tim "+(i+1)), results:{}});
+const fresh = () => ({teams:Array.from({length:N_TEAMS},(_,i)=>"Tim "+(i+1)), results:{}});
 let state = fresh(), lastPick = null;
 try{
   const s = JSON.parse(localStorage.getItem(KEY));
-  if (s && Array.isArray(s.teams) && s.teams.length === 20) state = {teams:s.teams.map(String), results:s.results||{}};
+  if (s && Array.isArray(s.teams) && s.teams.length === N_TEAMS) state = {teams:s.teams.map(String), results:s.results||{}};
 }catch(e){}
 const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} };
 
@@ -445,20 +451,20 @@ const title = m => m.label || "Pertandingan " + m.no;
 const waitText = s => "w" in s ? "Pemenang #" + M[s.w].no : "Kalah #" + M[s.l].no;
 
 /* Tata letak bagan */
-const W = 192, H = 92, G = 18, CG = 46, TOP = 56;
+const W = 184, H = 92, G = 18, CG = 40, TOP = 56;
 function layout(){
-  const p = {};
-  ROUNDS[1].m.forEach((m,k) => p[m.id] = {x:W+CG, y:TOP + k*(H+G)});
-  ROUNDS[0].m.forEach((m,k) => p[m.id] = {x:0, y:p["R"+(2*k+1)].y});
-  const mid = (id, col) => { const m = M[id]; p[id] = {x:col*(W+CG), y:(p[m.a.w].y + p[m.b.w].y)/2}; };
-  ["Q1","Q2","Q3","Q4"].forEach(id => mid(id,2));
-  ["S1","S2"].forEach(id => mid(id,3));
-  mid("F",4);
-  p.T3 = {x:4*(W+CG), y:p.F.y + H + 74};
+  const p = {}, colX = c => c*(W+CG);
+  PRE.forEach((m,j) => p[m.id] = {x:0, y:TOP + j*(H+G)});
+  R32.forEach(m => {
+    const ys = [m.a, m.b].filter(x => x.w).map(x => p[x.w].y);
+    p[m.id] = {x:colX(1), y:ys.reduce((a,b) => a+b, 0)/ys.length};
+  });
+  [R16, QF, SF, [FIN]].forEach((list, i) => list.forEach(m => p[m.id] = {x:colX(i+2), y:(p[m.a.w].y + p[m.b.w].y)/2}));
+  p.T3 = {x:colX(5), y:p.F.y + H + 74};
   return p;
 }
 const POS = layout();
-const BW = 5*W + 4*CG, BH = TOP + 8*(H+G) - G;
+const BW = 6*W + 5*CG, BH = TOP + PRE.length*(H+G) - G;
 
 function renderBracket(){
   const el = document.getElementById("bracket");
@@ -492,10 +498,10 @@ function renderBracket(){
 
 function renderProgress(){
   const done = Object.keys(M).filter(id => winner(id) !== null).length;
-  document.getElementById("progCount").textContent = done + " dari 20 pertandingan selesai";
-  document.getElementById("progBar").style.width = (done/20*100) + "%";
+  document.getElementById("progCount").textContent = done + " dari " + N_MATCH + " pertandingan selesai";
+  document.getElementById("progBar").style.width = (done/N_MATCH*100) + "%";
   let t = "Turnamen belum dimulai";
-  if (done === 20) t = "Turnamen selesai! Selamat kepada para juara";
+  if (done === N_MATCH) t = "Turnamen selesai! Selamat kepada para juara";
   else if (done > 0){
     const r = ROUNDS.find(r => r.m.some(m => winner(m.id) === null));
     t = "Sedang berlangsung: " + r.name;
@@ -514,8 +520,8 @@ function renderPodium(){
 
 function renderTeams(){
   const row = i => `<label><span>${i+1}</span><input type="text" maxlength="40" data-i="${i}" value="${esc(state.teams[i])}" aria-label="Nama tim ${i+1}"></label>`;
-  document.getElementById("teamsA").innerHTML = [...Array(12).keys()].map(row).join("");
-  document.getElementById("teamsB").innerHTML = [...Array(8).keys()].map(i => row(i+12)).join("");
+  document.getElementById("teamsA").innerHTML = [...Array(N_BYE).keys()].map(row).join("");
+  document.getElementById("teamsB").innerHTML = [...Array(N_TEAMS-N_BYE).keys()].map(i => row(i+N_BYE)).join("");
 }
 const render = () => { renderBracket(); renderProgress(); renderPodium(); };
 
@@ -585,6 +591,16 @@ document.getElementById("btnClear").addEventListener("click", () => ask("Hapus s
 document.getElementById("btnReset").addEventListener("click", () => ask("Reset semua nama tim dan hasil pertandingan?", () => {
   state = fresh(); save(); renderTeams(); render(); toast("Semua data direset");
 }));
+document.getElementById("btnPaste").addEventListener("click", () => dialog(
+  "Tempel nama tim, satu nama per baris (maksimal 50). Urutan baris = nomor tim. Hasil pertandingan akan dihapus.",
+  [["Batal",""],
+   ["Pakai daftar ini","main", v => {
+     const names = v.split(/\r?\n/).map(x => x.trim()).filter(Boolean).slice(0, N_TEAMS);
+     if (!names.length){ toast("Daftar masih kosong"); return false; }
+     state.teams = Array.from({length:N_TEAMS}, (_,i) => (names[i] || "Tim " + (i+1)).slice(0,40));
+     state.results = {}; save(); renderTeams(); render(); toast(names.length + " nama tim dimasukkan");
+   }]],
+  state.teams.join("\n")));
 document.getElementById("btnData").addEventListener("click", () => dialog(
   "Salin teks ini untuk menyimpan bagan atau memindahkannya ke perangkat lain. Untuk memuat, tempel teks bagan lalu klik Muat.",
   [["Tutup",""],
@@ -592,7 +608,7 @@ document.getElementById("btnData").addEventListener("click", () => dialog(
    ["Muat","main", v => {
      try{
        const s = JSON.parse(v);
-       if (!Array.isArray(s.teams) || s.teams.length !== 20) throw 0;
+       if (!Array.isArray(s.teams) || s.teams.length !== N_TEAMS) throw 0;
        state = {teams:s.teams.map(String), results:s.results||{}};
        cleanup(); save(); renderTeams(); render(); toast("Data berhasil dimuat");
      }catch(err){ toast("Teks data tidak valid"); return false; }
