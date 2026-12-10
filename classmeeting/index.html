@@ -491,8 +491,8 @@ function setSync(kind){
     off:(bakedAt ? "Hasil terakhir dari panitia, diperbarui " + new Date(bakedAt).toLocaleString("id-ID", {day:"numeric", month:"long", hour:"2-digit", minute:"2-digit"}) + "." : "Bagan akan diisi panitia setelah pertandingan dimulai.") + " Muat ulang halaman untuk melihat hasil terbaru.",
     wait:"Menyambungkan ke hasil langsung…",
     slow:"Koneksi lambat, hasil yang tampil mungkin belum yang terbaru.",
-    live:(mode === "gh" ? "Hasil langsung: bagan diperbarui otomatis setiap 20 detik." : "Hasil langsung: bagan diperbarui otomatis tanpa perlu refresh.") + when,
-    sent:"Perubahan terkirim. Tampil di HP siswa dalam 1–2 menit." + when,
+    live:(mode === "gh" ? "Hasil langsung: bagan diperbarui otomatis setiap 20 detik tanpa perlu refresh." : "Hasil langsung: bagan diperbarui otomatis tanpa perlu refresh.") + when,
+    sent:"Perubahan terkirim. Tampil di HP siswa dalam kurang dari 1 menit." + when,
     pending:"Perubahan disimpan. Dikirim ke semua HP dalam beberapa detik…",
     empty:"Tersambung. Panitia belum mengirim bagan online.",
     err:"Sambungan ke hasil langsung terputus. Muat ulang halaman untuk mencoba lagi."
@@ -502,7 +502,7 @@ function setSync(kind){
   document.getElementById("upload").classList.toggle("show", kind === "empty" && canWrite);
 }
 let lastPush = 0;
-const GH_GAP = 25000;   // kumpulkan perubahan, kirim paling sering tiap 25 detik
+const GH_GAP = 10000;   // kumpulkan perubahan, kirim paling sering tiap 10 detik
 function scheduleRemote(delay){
   clearTimeout(wt);
   let wait = delay || 0;
@@ -565,9 +565,12 @@ function applyRemote(d){
 }
 async function poll(first){
   try{
-    const res = await fetch("data.json?v=" + Date.now(), {cache:"no-store"});
-    if (!res.ok) throw 0;
-    applyRemote(await res.json());
+    // Utama: langsung dari repo GitHub (selalu terbaru). Cadangan: salinan di GitHub Pages.
+    const raw = `https://raw.githubusercontent.com/${GH.owner}/${GH.repo}/${GH.branch}/${GH.path}?v=${Date.now()}`;
+    let d = null;
+    try{ const a = await fetch(raw, {cache:"no-store"}); if (a.ok) d = await a.json(); }catch(e){}
+    if (!d){ const b = await fetch("data.json?v=" + Date.now(), {cache:"no-store"}); if (!b.ok) throw 0; d = await b.json(); }
+    applyRemote(d);
     if (!writing && !(mode === "gh" && hasToken() && localAt > lastAt)) setSync("live");
   }catch(e){ if (first) setSync("off"); }
 }
