@@ -1,0 +1,312 @@
+{
+  "durationSeconds": 76.3,
+  "seed": 1128,
+  "sections": [
+    {
+      "start": 0,
+      "end": 26.02,
+      "mood": "neutral",
+      "energy": 0.3
+    },
+    {
+      "start": 26.02,
+      "end": 37.48,
+      "mood": "suspense",
+      "energy": 0.4
+    },
+    {
+      "start": 37.48,
+      "end": 54,
+      "mood": "tense",
+      "energy": 0.5
+    },
+    {
+      "start": 54,
+      "end": 54.8,
+      "mood": "silence",
+      "energy": 0
+    },
+    {
+      "start": 54.8,
+      "end": 70.67,
+      "mood": "dramatic",
+      "energy": 0.6
+    },
+    {
+      "start": 70.67,
+      "end": 76.3,
+      "mood": "reflective",
+      "energy": 0.25
+    }
+  ],
+  "intentionalSilences": [
+    {
+      "start": 54,
+      "end": 54.8,
+      "reason": "held breath before the empty bench"
+    }
+  ],
+  "accents": [
+    {
+      "time": 56.09,
+      "type": "sting"
+    },
+    {
+      "time": 30.88,
+      "type": "boom"
+    },
+    {
+      "time": 68.32,
+      "type": "swell"
+    },
+    {
+      "time": 60,
+      "type": "hush"
+    }
+  ],
+  "sfxCues": [
+    {
+      "time": 0.05,
+      "asset": "audio/sfx/senyap/wind.wav",
+      "purpose": "night air at the shelter",
+      "gain": 0.3,
+      "gainMax": 0.1078
+    },
+    {
+      "time": 0.15,
+      "asset": "audio/sfx/senyap/buzz.wav",
+      "purpose": "street lamp stutters on",
+      "gain": 0.22,
+      "gainMax": 0.0565
+    },
+    {
+      "time": 1.2,
+      "asset": "audio/sfx/senyap/footstep.wav",
+      "purpose": "broom sweep",
+      "gain": 0.12
+    },
+    {
+      "time": 2.4,
+      "asset": "audio/sfx/senyap/footstep.wav",
+      "purpose": "broom sweep",
+      "gain": 0.12
+    },
+    {
+      "time": 3.6,
+      "asset": "audio/sfx/senyap/footstep.wav",
+      "purpose": "broom sweep",
+      "gain": 0.12
+    },
+    {
+      "time": 4.46,
+      "asset": "audio/sfx/senyap/whoosh.wav",
+      "purpose": "the rule lands",
+      "gain": 0.25,
+      "gainMax": 0.1021
+    },
+    {
+      "time": 6.02,
+      "asset": "audio/sfx/senyap/steps.wav",
+      "purpose": "Raka walks from the warehouse",
+      "gain": 0.22,
+      "gainMax": 0.1921
+    },
+    {
+      "time": 9.08,
+      "asset": "audio/sfx/senyap/engine.wav",
+      "purpose": "23.00 bus pulls away",
+      "gain": 0.35,
+      "gainMax": 0.0835
+    },
+    {
+      "time": 9.28,
+      "asset": "audio/sfx/senyap/tick.wav",
+      "purpose": "time mark 23.04",
+      "gain": 0.15,
+      "gainMax": 0.07
+    },
+    {
+      "time": 13.2,
+      "asset": "audio/sfx/senyap/steps.wav",
+      "purpose": "Raka arrives at the shelter",
+      "gain": 0.2,
+      "gainMax": 0.1921
+    },
+    {
+      "time": 16.02,
+      "asset": "audio/sfx/senyap/footstep.wav",
+      "purpose": "last sweep",
+      "gain": 0.14
+    },
+    {
+      "time": 19.86,
+      "asset": "audio/sfx/senyap/whoosh.wav",
+      "purpose": "cut to Pak Darman",
+      "gain": 0.18,
+      "gainMax": 0.1021
+    },
+    {
+      "time": 21.94,
+      "asset": "audio/sfx/senyap/heartbeat.wav",
+      "purpose": "the warning",
+      "gain": 0.25,
+      "gainMax": 0.0995
+    },
+    {
+      "time": 25.62,
+      "asset": "audio/sfx/senyap/wind.wav",
+      "purpose": "mist rolls down from the flyover",
+      "gain": 0.35,
+      "gainMax": 0.1078
+    },
+    {
+      "time": 28.4,
+      "asset": "audio/sfx/senyap/tick.wav",
+      "purpose": "time mark 00.00",
+      "gain": 0.15,
+      "gainMax": 0.07
+    },
+    {
+      "time": 29.17,
+      "asset": "audio/sfx/senyap/buzz.wav",
+      "purpose": "tube flickers",
+      "gain": 0.32,
+      "gainMax": 0.0565
+    },
+    {
+      "time": 30.9,
+      "asset": "audio/sfx/senyap/off.wav",
+      "purpose": "one tube dies",
+      "gain": 0.42,
+      "gainMax": 0.1376
+    },
+    {
+      "time": 31.92,
+      "asset": "audio/sfx/senyap/engine.wav",
+      "purpose": "far bus engine",
+      "gain": 0.28,
+      "gainMax": 0.0835
+    },
+    {
+      "time": 34.28,
+      "asset": "audio/sfx/senyap/engine.wav",
+      "purpose": "engine closer",
+      "gain": 0.34,
+      "gainMax": 0.0835
+    },
+    {
+      "time": 35,
+      "asset": "audio/sfx/senyap/ring.wav",
+      "purpose": "one headlight in the mist",
+      "gain": 0.22,
+      "gainMax": 0.0444
+    },
+    {
+      "time": 37.18,
+      "asset": "audio/sfx/senyap/engine.wav",
+      "purpose": "bus rolls in",
+      "gain": 0.4,
+      "gainMax": 0.0835
+    },
+    {
+      "time": 39.36,
+      "asset": "audio/sfx/senyap/boom.wav",
+      "purpose": "bus stops",
+      "gain": 0.3,
+      "gainMax": 0.0987
+    },
+    {
+      "time": 40.3,
+      "asset": "audio/sfx/senyap/creak.wav",
+      "purpose": "door opens by itself",
+      "gain": 0.38,
+      "gainMax": 0.1333
+    },
+    {
+      "time": 41.74,
+      "asset": "audio/sfx/senyap/whoosh.wav",
+      "purpose": "cut inside",
+      "gain": 0.2,
+      "gainMax": 0.1021
+    },
+    {
+      "time": 44.5,
+      "asset": "audio/sfx/senyap/drip.wav",
+      "purpose": "still cabin",
+      "gain": 0.15,
+      "gainMax": 0.1317
+    },
+    {
+      "time": 50.04,
+      "asset": "audio/sfx/senyap/buzz.wav",
+      "purpose": "cabin light flickers",
+      "gain": 0.25,
+      "gainMax": 0.0566
+    },
+    {
+      "time": 51.6,
+      "asset": "audio/sfx/senyap/whoosh.wav",
+      "purpose": "he turns",
+      "gain": 0.22,
+      "gainMax": 0.1021
+    },
+    {
+      "time": 56.09,
+      "asset": "audio/sfx/senyap/stinger.wav",
+      "purpose": "the bench is empty",
+      "gain": 0.38,
+      "gainMax": 0.1156
+    },
+    {
+      "time": 59.1,
+      "asset": "audio/sfx/senyap/footstep.wav",
+      "purpose": "step one",
+      "gain": 0.38,
+      "gainMax": 0.1491
+    },
+    {
+      "time": 60.68,
+      "asset": "audio/sfx/senyap/footstep.wav",
+      "purpose": "step two",
+      "gain": 0.4,
+      "gainMax": 0.1491
+    },
+    {
+      "time": 61.3,
+      "asset": "audio/sfx/senyap/glass.wav",
+      "purpose": "the bus window",
+      "gain": 0.25,
+      "gainMax": 0.0696
+    },
+    {
+      "time": 65.5,
+      "asset": "audio/sfx/senyap/heartbeat.wav",
+      "purpose": "he is still there",
+      "gain": 0.3,
+      "gainMax": 0.0995
+    },
+    {
+      "time": 69.92,
+      "asset": "audio/sfx/senyap/ring.wav",
+      "purpose": "reflection eyes switch on",
+      "gain": 0.3,
+      "gainMax": 0.0444
+    },
+    {
+      "time": 70.47,
+      "asset": "audio/sfx/senyap/off.wav",
+      "purpose": "shelter tube dies",
+      "gain": 0.4,
+      "gainMax": 0.1376
+    },
+    {
+      "time": 70.87,
+      "asset": "audio/sfx/senyap/dong.wav",
+      "purpose": "Bersambung",
+      "gain": 0.4,
+      "gainMax": 0.0661
+    }
+  ],
+  "musicSource": "generated-original (style-score senyap)",
+  "rightsNotes": "Generated locally without third-party samples; SFX from style-sfx senyap (original, offline)"
+}
