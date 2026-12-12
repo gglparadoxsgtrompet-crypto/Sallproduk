@@ -4,101 +4,176 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bagan pertandingan antar kelas</title>
-<meta name="claude:search" content="Bagan sistem gugur untuk turnamen antar kelas dengan 36 tim kelas X, XI dan XII. Klik nama tim untuk menetapkan pemenang, lalu tim itu maju otomatis ke babak berikutnya hingga final. Tampil seperti papan bracket olahraga di atas latar hijau lapangan, dengan garis penghubung antar laga.">
+<meta name="claude:search" content="Bagan sistem gugur untuk turnamen antar kelas dengan 36 tim kelas X, XI dan XII. Klik nama tim untuk menetapkan pemenang, tim maju otomatis hingga final dan juara tampil di samping piala. Tampil seperti papan bracket olahraga di atas rumput lapangan bergaris, dengan lencana warna per tingkat kelas, pencarian kelas, zoom dan progres laga.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#0d5c3a,#082a1c);--ink:#fff;--card:light-dark(#fff,#13241c);--cink:light-dark(#10231a,#eaf3ee);--line:light-dark(#ffffff70,#ffffff45);--acc:#ffd21f;--mute:light-dark(#5d6f66,#8aa597)}
+:root{color-scheme:light dark;--g1:light-dark(#0f6b43,#0a3d27);--g2:light-dark(#0c5f3b,#08331f);--ink:#fff;--card:light-dark(#fff,#16261e);--cink:light-dark(#10231a,#eaf3ee);--line:#ffffff66;--acc:#ffd21f;--mute:light-dark(#6b7d74,#8aa597);--x:#2fa8ff;--xi:#ff7a1a;--xii:#e8336f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-header{max-width:1240px;margin:0 auto;padding:28px 16px 12px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
-h1{font:800 clamp(32px,6vw,52px)/1.05 "Barlow Condensed",sans-serif;margin:0}
-header p{margin:6px 0 0;opacity:.85;max-width:62ch}
-button{font:inherit;cursor:pointer}
-#reset{background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:8px;min-height:44px;padding:0 18px;font-weight:600}
-#reset:hover{background:#ffffff1f}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#champ{max-width:1240px;margin:0 auto;padding:0 16px;min-height:0}
-#champ div{display:inline-block;background:var(--acc);color:#1a1a00;font:800 24px "Barlow Condensed",sans-serif;padding:6px 16px;border-radius:8px;margin-bottom:8px}
-.scroll{overflow-x:auto;padding:8px 16px 32px}
-#board{position:relative;margin:0 auto}
-#board svg{position:absolute;inset:0;pointer-events:none}
-#board path{fill:none;stroke:var(--line);stroke-width:2}
-#board path.on{stroke:var(--acc);stroke-width:3}
-.rh{position:absolute;top:0;font:800 20px "Barlow Condensed",sans-serif;letter-spacing:.02em}
-.rh small{display:block;font:400 13px Barlow,sans-serif;opacity:.8;letter-spacing:0}
-.m{position:absolute;background:var(--card);color:var(--cink);border-radius:8px;overflow:hidden;box-shadow:0 2px 8px #0003}
-.m button{display:flex;align-items:center;gap:8px;width:100%;height:32px;border:0;background:none;color:inherit;padding:0 10px;text-align:left;font-weight:600;font-size:15px}
-.m button+button{border-top:1px solid #8883}
+body{margin:0;color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+background:repeating-linear-gradient(90deg,var(--g1) 0 120px,var(--g2) 120px 240px)}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+.hero{position:relative;overflow:hidden;border-bottom:3px solid #ffffff55}
+.hero svg.pitch{position:absolute;inset:0;width:100%;height:100%;opacity:.22;pointer-events:none}
+.hero-in{position:relative;max-width:1240px;margin:0 auto;padding:34px 16px 24px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 40px;align-items:end}
+.kick{font:800 18px "Barlow Condensed",sans-serif;color:var(--acc);margin:0 0 4px}
+h1{font:italic 800 clamp(40px,7.5vw,76px)/.95 "Barlow Condensed",sans-serif;margin:0;text-shadow:0 3px 0 #0003}
+.hero p{margin:12px 0 0;max-width:56ch;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:#0003;border:1px solid #fff3;border-radius:12px;padding:10px 14px}
+.stat b{display:block;font:800 40px/1 "Barlow Condensed",sans-serif}
+.stat span{font-size:14px;opacity:.85}
+.prog{grid-column:1/-1;height:10px;border-radius:9px;background:#0004;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+
+.bar{position:sticky;top:0;z-index:5;background:#062a1acc;backdrop-filter:blur(6px);border-bottom:1px solid #fff2}
+.bar-in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar input{flex:1 1 200px;min-height:44px;border-radius:10px;border:2px solid #fff5;background:#0003;color:#fff;padding:0 14px;font-size:16px}
+.bar input::placeholder{color:#fffa}
+.btn{min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:2px solid #fff8;background:transparent;color:#fff;font-weight:700}
+.btn:hover{background:#ffffff1f}
+.grp{display:flex;gap:6px}
+.chips{display:flex;gap:6px;align-items:center;font-size:14px}
+
+.scroll{overflow-x:auto;padding:22px 16px 40px}
+#wrap{margin:0 auto;position:relative}
+#board{position:absolute;left:0;top:0;transform-origin:0 0}
+#board>svg{position:absolute;inset:0;pointer-events:none;overflow:visible}
+#board>svg path{fill:none;stroke:var(--line);stroke-width:2;stroke-linejoin:round}
+#board>svg path.on{stroke:var(--acc);stroke-width:3}
+.rh{position:absolute;top:0;text-align:center;font:800 22px/1 "Barlow Condensed",sans-serif;padding:8px 0;border-radius:10px;background:#0003;border:1px solid #fff3}
+.rh small{display:block;font:600 13px Barlow,sans-serif;opacity:.8;margin-top:3px}
+.rh.fin{background:var(--acc);color:#1a1a00;border-color:transparent}
+.m{position:absolute;background:var(--card);color:var(--cink);border-radius:10px;box-shadow:0 4px 0 #0002,0 6px 16px #0003;transition:transform .15s}
+.m .no{position:absolute;left:-8px;top:50%;transform:translate(-100%,-50%);font:800 13px "Barlow Condensed",sans-serif;color:#fffb}
+.m button{display:flex;align-items:center;gap:8px;width:100%;height:34px;border:0;background:none;color:inherit;padding:0 10px 0 6px;text-align:left;font-weight:700;font-size:15px;border-radius:0}
+.m button:first-of-type{border-radius:10px 10px 0 0}
+.m button:last-of-type{border-radius:0 0 10px 10px}
+.m button+button{border-top:1px dashed #8885}
+.m button:not(:disabled):hover{background:light-dark(#fff6cc,#2e3a20)}
 .m button:disabled{cursor:default}
+.lv{flex:none;min-width:30px;text-align:center;border-radius:6px;padding:1px 5px;font:800 13px/18px "Barlow Condensed",sans-serif;color:#fff}
+.lv.x{background:var(--x)}.lv.xi{background:var(--xi)}.lv.xii{background:var(--xii)}
+.nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ck{flex:none;opacity:0;font-weight:800}
 .m button.w{background:var(--acc);color:#1a1a00}
-.m button.l{color:var(--mute);text-decoration:line-through}
+.m button.w .ck{opacity:1}
+.m button.l{color:var(--mute)}.m button.l .nm{text-decoration:line-through}.m button.l .lv{opacity:.45}
 .m button.e{color:var(--mute);font-weight:400;font-style:italic}
-footer{max-width:1240px;margin:0 auto;padding:0 16px 32px;font-size:14px;opacity:.85}
+.m.hit{transform:scale(1.06);box-shadow:0 0 0 4px var(--acc),0 6px 16px #0005;z-index:2}
+.m.dim{opacity:.35}
+
+.cup{position:absolute;text-align:center}
+.cup svg{display:block;margin:0 auto;width:120px;height:130px;filter:drop-shadow(0 6px 10px #0005)}
+.cup .who{margin-top:6px;font:italic 800 28px/1.05 "Barlow Condensed",sans-serif;color:var(--acc)}
+.cup .sub{font-size:14px;opacity:.85}
+footer{max-width:1240px;margin:0 auto;padding:0 16px 36px;font-size:14px;opacity:.85}
+@media(max-width:760px){.hero-in{grid-template-columns:minmax(0,1fr)}.stat b{font-size:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <div>
-    <h1>Bagan pertandingan antar kelas</h1>
-    <p>36 tim, sistem gugur. Klik nama tim untuk menetapkan pemenang; tim itu langsung maju ke babak berikutnya. Klik lagi untuk membatalkan.</p>
+<section class="hero">
+  <svg class="pitch" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="4"><rect x="20" y="20" width="1160" height="360"/><line x1="600" y1="20" x2="600" y2="380"/><circle cx="600" cy="200" r="80"/><circle cx="600" cy="200" r="5" fill="#fff"/><rect x="20" y="100" width="150" height="200"/><rect x="1030" y="100" width="150" height="200"/><rect x="20" y="150" width="55" height="100"/><rect x="1125" y="150" width="55" height="100"/></svg>
+  <div class="hero-in">
+    <div>
+      <p class="kick">Turnamen antar kelas · sistem gugur</p>
+      <h1>Bagan pertandingan</h1>
+      <p>Klik nama tim yang menang; tim itu langsung maju ke babak berikutnya. Klik lagi untuk membatalkan. Hasil tersimpan di perangkat ini.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>36</b><span>tim</span></div>
+      <div class="stat"><b>6</b><span>babak</span></div>
+      <div class="stat"><b id="done">0/35</b><span>laga selesai</span></div>
+      <div class="prog"><i id="pbar"></i></div>
+    </div>
   </div>
-  <button id="reset" type="button">Kosongkan hasil</button>
-</header>
-<div id="champ"></div>
-<div class="scroll"><div id="board"></div></div>
+</section>
+<div class="bar"><div class="bar-in">
+  <input id="q" type="search" placeholder="Cari kelas, mis. TKJ atau XII TP A" aria-label="Cari kelas">
+  <div class="chips"><span class="lv x">X</span><span class="lv xi">XI</span><span class="lv xii">XII</span></div>
+  <div class="grp"><button class="btn" id="zo" aria-label="Perkecil">−</button><button class="btn" id="zf">Pas layar</button><button class="btn" id="zi" aria-label="Perbesar">+</button></div>
+  <button class="btn" id="reset">Kosongkan hasil</button>
+</div></div>
+<div class="scroll"><div id="wrap"><div id="board"></div></div></div>
 <footer>Babak 1 disalin dari daftar tulisan tangan. Karena 18 → 9 tim tidak habis dibagi dua, satu tim mendapat bye (lolos langsung) di babak 3, 4 dan semifinal.</footer>
 <script>
 {
 const R1=[["XI TP E","X TKJ"],["X TP A","X TKR F"],["XI TP C","X TP C"],["XI TKP","XI TKR F"],["XI TKJ","XI TKR B"],["XI TP B","XI TPP"],["X TP B","X TKR E"],["XII TKP A","XI TKR A"],["XII TKR B","XI TKR C"],["XII TP D","XI TSM"],["XII TKJ","X TP E"],["X TSM A","X TKR D"],["X TSM B","XII TP A"],["X TKP A","XI TKR D"],["X TKR A","X TKP B"],["X TKR C","XI TP A"],["X TKR B","X TP D"],["XI TKR E","XII TKR A"]];
-const NAMES=["Babak 1","Babak 2","Babak 3","Babak 4","Semifinal","Final"];
+const NAMES=["Babak 1","Babak 2","Babak 3","Babak 4","Semifinal","Final"],SH=["B1","B2","B3","B4","SF","F"];
 const R=[R1.map(([a,b])=>({a:{t:a},b:{t:b}}))];
 while(R.at(-1).length>1){const p=R.at(-1),n=[];for(let i=0;i<p.length;i+=2)n.push({a:{m:i},b:i+1<p.length?{m:i+1}:null});R.push(n)}
+const TOTAL=R.flat().filter(m=>m.b).length;
 const KEY="bagan-antar-kelas-v1";
 let win;try{win=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){win={}}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(win))}catch(e){}};
+let zoom;try{zoom=+localStorage.getItem(KEY+"-z")||0}catch(e){zoom=0}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(win));localStorage.setItem(KEY+"-z",zoom)}catch(e){}};
 const team=(r,s)=>!s?null:s.t!=null?s.t:winner(r-1,s.m);
 function winner(r,i){const m=R[r][i],A=team(r,m.a);if(!m.b)return A;const B=team(r,m.b),w=win[r+"-"+i];if(!A||!B||!w)return null;return w==="a"?A:B}
 function clearUp(r,i){if(r+1>=R.length)return;const j=Math.floor(i/2);delete win[(r+1)+"-"+j];clearUp(r+1,j)}
-const W=190,G=46,H=64,S=80,TOP=50;
+const W=200,G=50,H=68,S=84,TOP=70,CUP=220,OX=24;
 const Y=R.map(()=>[]);
 R.forEach((rd,r)=>rd.forEach((m,i)=>{Y[r][i]=r===0?TOP+i*S:(m.b?(Y[r-1][m.a.m]+Y[r-1][m.b.m])/2:Y[r-1][m.a.m])}));
-const board=document.getElementById("board");
-board.style.width=(R.length*(W+G)-G)+"px";board.style.height=(TOP+R1.length*S)+"px";
+const BW=OX+R.length*(W+G)+CUP,BH=TOP+R1.length*S;
+const board=document.getElementById("board"),wrap=document.getElementById("wrap"),scr=document.querySelector(".scroll");
+board.style.width=BW+"px";board.style.height=BH+"px";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const split=t=>{const [lv,...rest]=t.split(" ");return {lv,rest:rest.join(" ")}};
+const cupSvg=`<svg viewBox="0 0 120 130"><path d="M30 10h60v22c0 22-13 38-30 38S30 54 30 32z" fill="#ffd21f" stroke="#a8860a" stroke-width="3"/><path d="M30 18H14c0 18 8 28 20 30M90 18h16c0 18-8 28-20 30" fill="none" stroke="#ffd21f" stroke-width="7" stroke-linecap="round"/><rect x="54" y="68" width="12" height="22" fill="#e9b90c"/><rect x="36" y="90" width="48" height="10" rx="2" fill="#ffd21f"/><rect x="28" y="100" width="64" height="20" rx="3" fill="#6b3f1d"/><path d="M48 22l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#fff6" transform="translate(12 0)"/></svg>`;
 function render(){
-  let svg="",html="";
+  let svg="",html="",done=0;
   R.forEach((rd,r)=>{
-    const x=r*(W+G);
-    html+=`<div class="rh" style="left:${x}px">${NAMES[r]}<small>${rd.length} laga</small></div>`;
+    const x=OX+r*(W+G),last=r===R.length-1;
+    html+=`<div class="rh${last?" fin":""}" style="left:${x}px;width:${W}px">${NAMES[r]}<small>${rd.length} laga</small></div>`;
     rd.forEach((m,i)=>{
       const y=Y[r][i],k=r+"-"+i,A=team(r,m.a),B=m.b?team(r,m.b):null,w=win[k],ready=A&&B;
+      if(m.b&&w&&ready)done++;
       const row=(side,name,src)=>{
-        if(side==="b"&&!m.b)return `<button class="e" disabled>bye</button>`;
-        const cls=!name?"e":w?(w===side?"w":"l"):"";
-        const label=name?esc(name):`Pemenang ${NAMES[r-1].replace("Babak ","B")} #${src.m+1}`;
-        return `<button class="${cls}" data-k="${k}" data-s="${side}" ${ready?"":"disabled"}>${label}</button>`;
+        if(side==="b"&&!m.b)return `<button class="e" disabled><span class="nm">bye · lolos langsung</span></button>`;
+        if(!name)return `<button class="e" disabled><span class="nm">Pemenang ${SH[r-1]} #${src.m+1}</span></button>`;
+        const cls=!m.b?"w":w?(w===side?"w":"l"):"",p=split(name),lv=p.lv.toLowerCase();
+        return `<button class="${cls}" data-k="${k}" data-s="${side}" data-t="${esc(name.toLowerCase())}" ${ready?"":"disabled"} aria-pressed="${w===side}"><span class="lv ${esc(lv)}">${esc(p.lv)}</span><span class="nm">${esc(p.rest)}</span><span class="ck">✓</span></button>`;
       };
-      html+=`<div class="m" style="left:${x}px;top:${y}px;width:${W}px" aria-label="${NAMES[r]} laga ${i+1}">${row("a",A,m.a)}${row("b",B,m.b)}</div>`;
+      html+=`<div class="m" style="left:${x}px;top:${y}px;width:${W}px" aria-label="${NAMES[r]} laga ${i+1}"><span class="no">${i+1}</span>${row("a",A,m.a)}${row("b",B,m.b)}</div>`;
       [m.a,m.b].forEach((s,si)=>{if(!s||s.m==null)return;
-        const py=Y[r-1][s.m]+H/2,ty=y+(si?48:16),x0=x-G,xm=x-G/2;
-        const on=winner(r-1,s.m)?"on":"";
-        svg+=`<path class="${on}" d="M${x0} ${py}H${xm}V${ty}H${x}"/>`;});
+        const py=Y[r-1][s.m]+H/2,ty=y+(si?51:17),x0=x-G,xm=x-G/2;
+        svg+=`<path class="${winner(r-1,s.m)?"on":""}" d="M${x0} ${py}H${xm}V${ty}H${x}"/>`;});
     });
   });
-  board.innerHTML=`<svg width="100%" height="100%">${svg}</svg>`+html;
-  const c=winner(R.length-1,0);
-  document.getElementById("champ").innerHTML=c?`<div>Juara: ${esc(c)}</div>`:"";
+  const c=winner(R.length-1,0),fx=OX+R.length*(W+G),fy=Y[R.length-1][0];
+  svg+=`<path class="${c?"on":""}" d="M${fx-G} ${fy+H/2}H${fx+20}"/>`;
+  html+=`<div class="cup" style="left:${fx+20}px;top:${fy-60}px;width:${CUP-20}px">${cupSvg}<div class="who">${c?esc(c):"Juara?"}</div><div class="sub">${c?"Juara turnamen":"Menunggu final"}</div></div>`;
+  board.innerHTML=`<svg width="${BW}" height="${BH}">${svg}</svg>`+html;
+  document.getElementById("done").textContent=done+"/"+TOTAL;
+  document.getElementById("pbar").style.width=(done/TOTAL*100)+"%";
+  find();
 }
+function find(){
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  board.querySelectorAll(".m").forEach(m=>{
+    const hit=q&&[...m.querySelectorAll("[data-t]")].some(b=>b.dataset.t.includes(q));
+    m.classList.toggle("hit",!!hit);m.classList.toggle("dim",!!q&&!hit);
+  });
+}
+function fit(){return Math.min(1,(scr.clientWidth-32)/BW)}
+function applyZoom(){const z=zoom||fit();board.style.transform=`scale(${z})`;wrap.style.width=BW*z+"px";wrap.style.height=BH*z+"px"}
 board.addEventListener("click",e=>{
   const b=e.target.closest("button[data-k]");if(!b||b.disabled)return;
   const k=b.dataset.k,s=b.dataset.s,[r,i]=k.split("-").map(Number);
-  win[k]=win[k]===s?undefined:s;if(!win[k])delete win[k];
+  if(win[k]===s)delete win[k];else win[k]=s;
   clearUp(r,i);save();render();
 });
+document.getElementById("q").addEventListener("input",find);
+document.getElementById("zi").addEventListener("click",()=>{zoom=Math.min(1.6,(zoom||fit())+.15);save();applyZoom()});
+document.getElementById("zo").addEventListener("click",()=>{zoom=Math.max(.3,(zoom||fit())-.15);save();applyZoom()});
+document.getElementById("zf").addEventListener("click",()=>{zoom=0;save();applyZoom()});
+const ro=new ResizeObserver(()=>{if(!zoom)applyZoom()});ro.observe(scr);
 document.getElementById("reset").addEventListener("click",()=>{win={};save();render()});
-render();
+render();applyZoom();
 }
 </script>
 </body>
