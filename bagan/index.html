@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bagan pertandingan antar kelas</title>
+<meta name="claude:search" content="Bagan sistem gugur untuk turnamen antar kelas dengan 36 tim kelas X, XI dan XII. Klik nama tim untuk menetapkan pemenang, lalu tim itu maju otomatis ke babak berikutnya hingga final. Tampil seperti papan bracket olahraga di atas latar hijau lapangan, dengan garis penghubung antar laga.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0d5c3a,#082a1c);--ink:#fff;--card:light-dark(#fff,#13241c);--cink:light-dark(#10231a,#eaf3ee);--line:light-dark(#ffffff70,#ffffff45);--acc:#ffd21f;--mute:light-dark(#5d6f66,#8aa597)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:28px 16px 12px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font:800 clamp(32px,6vw,52px)/1.05 "Barlow Condensed",sans-serif;margin:0}
+header p{margin:6px 0 0;opacity:.85;max-width:62ch}
+button{font:inherit;cursor:pointer}
+#reset{background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:8px;min-height:44px;padding:0 18px;font-weight:600}
+#reset:hover{background:#ffffff1f}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#champ{max-width:1240px;margin:0 auto;padding:0 16px;min-height:0}
+#champ div{display:inline-block;background:var(--acc);color:#1a1a00;font:800 24px "Barlow Condensed",sans-serif;padding:6px 16px;border-radius:8px;margin-bottom:8px}
+.scroll{overflow-x:auto;padding:8px 16px 32px}
+#board{position:relative;margin:0 auto}
+#board svg{position:absolute;inset:0;pointer-events:none}
+#board path{fill:none;stroke:var(--line);stroke-width:2}
+#board path.on{stroke:var(--acc);stroke-width:3}
+.rh{position:absolute;top:0;font:800 20px "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.rh small{display:block;font:400 13px Barlow,sans-serif;opacity:.8;letter-spacing:0}
+.m{position:absolute;background:var(--card);color:var(--cink);border-radius:8px;overflow:hidden;box-shadow:0 2px 8px #0003}
+.m button{display:flex;align-items:center;gap:8px;width:100%;height:32px;border:0;background:none;color:inherit;padding:0 10px;text-align:left;font-weight:600;font-size:15px}
+.m button+button{border-top:1px solid #8883}
+.m button:disabled{cursor:default}
+.m button.w{background:var(--acc);color:#1a1a00}
+.m button.l{color:var(--mute);text-decoration:line-through}
+.m button.e{color:var(--mute);font-weight:400;font-style:italic}
+footer{max-width:1240px;margin:0 auto;padding:0 16px 32px;font-size:14px;opacity:.85}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Bagan pertandingan antar kelas</h1>
+    <p>36 tim, sistem gugur. Klik nama tim untuk menetapkan pemenang; tim itu langsung maju ke babak berikutnya. Klik lagi untuk membatalkan.</p>
+  </div>
+  <button id="reset" type="button">Kosongkan hasil</button>
+</header>
+<div id="champ"></div>
+<div class="scroll"><div id="board"></div></div>
+<footer>Babak 1 disalin dari daftar tulisan tangan. Karena 18 → 9 tim tidak habis dibagi dua, satu tim mendapat bye (lolos langsung) di babak 3, 4 dan semifinal.</footer>
+<script>
+{
+const R1=[["XI TP E","X TKJ"],["X TP A","X TKR F"],["XI TP C","X TP C"],["XI TKP","XI TKR F"],["XI TKJ","XI TKR B"],["XI TP B","XI TPP"],["X TP B","X TKR E"],["XII TKP A","XI TKR A"],["XII TKR B","XI TKR C"],["XII TP D","XI TSM"],["XII TKJ","X TP E"],["X TSM A","X TKR D"],["X TSM B","XII TP A"],["X TKP A","XI TKR D"],["X TKR A","X TKP B"],["X TKR C","XI TP A"],["X TKR B","X TP D"],["XI TKR E","XII TKR A"]];
+const NAMES=["Babak 1","Babak 2","Babak 3","Babak 4","Semifinal","Final"];
+const R=[R1.map(([a,b])=>({a:{t:a},b:{t:b}}))];
+while(R.at(-1).length>1){const p=R.at(-1),n=[];for(let i=0;i<p.length;i+=2)n.push({a:{m:i},b:i+1<p.length?{m:i+1}:null});R.push(n)}
+const KEY="bagan-antar-kelas-v1";
+let win;try{win=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){win={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(win))}catch(e){}};
+const team=(r,s)=>!s?null:s.t!=null?s.t:winner(r-1,s.m);
+function winner(r,i){const m=R[r][i],A=team(r,m.a);if(!m.b)return A;const B=team(r,m.b),w=win[r+"-"+i];if(!A||!B||!w)return null;return w==="a"?A:B}
+function clearUp(r,i){if(r+1>=R.length)return;const j=Math.floor(i/2);delete win[(r+1)+"-"+j];clearUp(r+1,j)}
+const W=190,G=46,H=64,S=80,TOP=50;
+const Y=R.map(()=>[]);
+R.forEach((rd,r)=>rd.forEach((m,i)=>{Y[r][i]=r===0?TOP+i*S:(m.b?(Y[r-1][m.a.m]+Y[r-1][m.b.m])/2:Y[r-1][m.a.m])}));
+const board=document.getElementById("board");
+board.style.width=(R.length*(W+G)-G)+"px";board.style.height=(TOP+R1.length*S)+"px";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+function render(){
+  let svg="",html="";
+  R.forEach((rd,r)=>{
+    const x=r*(W+G);
+    html+=`<div class="rh" style="left:${x}px">${NAMES[r]}<small>${rd.length} laga</small></div>`;
+    rd.forEach((m,i)=>{
+      const y=Y[r][i],k=r+"-"+i,A=team(r,m.a),B=m.b?team(r,m.b):null,w=win[k],ready=A&&B;
+      const row=(side,name,src)=>{
+        if(side==="b"&&!m.b)return `<button class="e" disabled>bye</button>`;
+        const cls=!name?"e":w?(w===side?"w":"l"):"";
+        const label=name?esc(name):`Pemenang ${NAMES[r-1].replace("Babak ","B")} #${src.m+1}`;
+        return `<button class="${cls}" data-k="${k}" data-s="${side}" ${ready?"":"disabled"}>${label}</button>`;
+      };
+      html+=`<div class="m" style="left:${x}px;top:${y}px;width:${W}px" aria-label="${NAMES[r]} laga ${i+1}">${row("a",A,m.a)}${row("b",B,m.b)}</div>`;
+      [m.a,m.b].forEach((s,si)=>{if(!s||s.m==null)return;
+        const py=Y[r-1][s.m]+H/2,ty=y+(si?48:16),x0=x-G,xm=x-G/2;
+        const on=winner(r-1,s.m)?"on":"";
+        svg+=`<path class="${on}" d="M${x0} ${py}H${xm}V${ty}H${x}"/>`;});
+    });
+  });
+  board.innerHTML=`<svg width="100%" height="100%">${svg}</svg>`+html;
+  const c=winner(R.length-1,0);
+  document.getElementById("champ").innerHTML=c?`<div>Juara: ${esc(c)}</div>`:"";
+}
+board.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-k]");if(!b||b.disabled)return;
+  const k=b.dataset.k,s=b.dataset.s,[r,i]=k.split("-").map(Number);
+  win[k]=win[k]===s?undefined:s;if(!win[k])delete win[k];
+  clearUp(r,i);save();render();
+});
+document.getElementById("reset").addEventListener("click",()=>{win={};save();render()});
+render();
+}
+</script>
+</body>
+</html>
