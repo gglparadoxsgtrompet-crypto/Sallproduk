@@ -3,9 +3,9 @@
 SMK Sakti Gemolong
 
 📍 GOR SMK Sakti Gemolong
-⏰ 07.30 – 11.30 WIB
+⏰ 07.30 – 12.00 WIB
 ☕ Istirahat 09.30 – 10.00
-🎮 1 arena · 20 menit per pertandingan
+🎮 1 arena · ±25 menit per pertandingan
 ⚠️ Telat lebih dari 5 menit = WO
 
 ══════════════════
@@ -14,20 +14,20 @@ SMK Sakti Gemolong
 
 ▸ *BABAK PENYISIHAN*
 🕘 07.30  #1  XII TKJ  vs  XI TKR C
-🕘 07.50  #2  X TKR F  vs  X TP A
-🕘 08.10  #3  X TP B  vs  X TP C
-🕘 08.30  #4  XI TKR F  vs  X TP D
-🕘 08.50  #5  X TKR B  vs  X TKR C
-🕘 09.10  #6  XI TKP  vs  XII TKR E
+🕘 07.55  #2  X TKR F  vs  X TP A
+🕘 08.20  #3  X TP B  vs  X TP C
+🕘 08.40  #4  XI TKR F  vs  X TP D
+🕘 09.05  #5  X TKR B  vs  X TKR C
 
 ☕ _09.30 – 10.00 Istirahat_
 
-🕘 10.00  #7  XII TKR B  vs  XI TP B
+🕘 10.00  #6  XI TKP  vs  XII TKR E
+🕘 10.25  #7  XII TKR B  vs  XI TP B
 
 ▸ *32 BESAR*
-🕘 10.20  #8  XII TP D  vs  X TKP B
-🕘 10.40  #10  XI TP D  vs  X TKP A
-🕘 11.00  #11  X TKR D  vs  XI TP A
+🕘 10.50  #8  XII TP D  vs  X TKP B
+🕘 11.10  #10  XI TP D  vs  X TKP A
+🕘 11.35  #11  X TKR D  vs  XI TP A
 
 ══════════════════
 📅 *HARI 2 · SELASA, 15 DESEMBER 2026*
@@ -35,18 +35,18 @@ SMK Sakti Gemolong
 
 ▸ *32 BESAR*
 🕘 07.30  #13  X TSM B  vs  X TP E
-🕘 07.50  #15  X TKJ  vs  XI TKJ
-🕘 08.10  #16  XI TKR E  vs  X TKR E
-🕘 08.30  #18  XI TKR A  vs  XI TKR B
-🕘 08.50  #19  XII TKP A  vs  XI TKR D
-🕘 09.10  #21  XII TP B  vs  X TKR A
+🕘 07.55  #15  X TKJ  vs  XI TKJ
+🕘 08.20  #16  XI TKR E  vs  X TKR E
+🕘 08.40  #18  XI TKR A  vs  XI TKR B
+🕘 09.05  #19  XII TKP A  vs  XI TKR D
 
 ☕ _09.30 – 10.00 Istirahat_
 
-🕘 10.00  #9  XI TP C  vs  Pemenang #1
-🕘 10.20  #12  X TSM A  vs  Pemenang #2
-🕘 10.40  #14  XII TP A  vs  Pemenang #3
-🕘 11.00  #17  XI TP E  vs  Pemenang #4
+🕘 10.00  #21  XII TP B  vs  X TKR A
+🕘 10.25  #9  XI TP C  vs  Pemenang #1
+🕘 10.50  #12  X TSM A  vs  Pemenang #2
+🕘 11.10  #14  XII TP A  vs  Pemenang #3
+🕘 11.35  #17  XI TP E  vs  Pemenang #4
 
 ══════════════════
 📅 *HARI 3 · RABU, 16 DESEMBER 2026*
@@ -54,20 +54,20 @@ SMK Sakti Gemolong
 
 ▸ *32 BESAR*
 🕘 07.30  #20  XI TSM  vs  Pemenang #5
-🕘 07.50  #22  XII TKR A  vs  Pemenang #6
-🕘 08.10  #23  XII TKR D  vs  Pemenang #7
+🕘 07.55  #22  XII TKR A  vs  Pemenang #6
+🕘 08.20  #23  XII TKR D  vs  Pemenang #7
 
 ▸ *16 BESAR*
-🕘 08.30  #24  Pemenang #8  vs  Pemenang #9
-🕘 08.50  #25  Pemenang #10  vs  Pemenang #11
-🕘 09.10  #26  Pemenang #12  vs  Pemenang #13
+🕘 08.40  #24  Pemenang #8  vs  Pemenang #9
+🕘 09.05  #25  Pemenang #10  vs  Pemenang #11
 
 ☕ _09.30 – 10.00 Istirahat_
 
-🕘 10.00  #27  Pemenang #14  vs  Pemenang #15
-🕘 10.20  #28  Pemenang #16  vs  Pemenang #17
-🕘 10.40  #29  Pemenang #18  vs  Pemenang #19
-🕘 11.00  #30  Pemenang #20  vs  Pemenang #21
+🕘 10.00  #26  Pemenang #12  vs  Pemenang #13
+🕘 10.25  #27  Pemenang #14  vs  Pemenang #15
+🕘 10.50  #28  Pemenang #16  vs  Pemenang #17
+🕘 11.10  #29  Pemenang #18  vs  Pemenang #19
+🕘 11.35  #30  Pemenang #20  vs  Pemenang #21
 
 ══════════════════
 📅 *HARI 4 · KAMIS, 17 DESEMBER 2026*
@@ -77,23 +77,22 @@ SMK Sakti Gemolong
 🕘 07.30  #31  Pemenang #22  vs  Pemenang #23
 
 ▸ *PEREMPAT FINAL*
-🕘 07.50  #32  Pemenang #24  vs  Pemenang #25
-🕘 08.10  #33  Pemenang #26  vs  Pemenang #27
-🕘 08.30  #34  Pemenang #28  vs  Pemenang #29
-🕘 08.50  #35  Pemenang #30  vs  Pemenang #31
-
-▸ *SEMIFINAL*
-🕘 09.10  #36  Pemenang #32  vs  Pemenang #33
+🕘 07.55  #32  Pemenang #24  vs  Pemenang #25
+🕘 08.20  #33  Pemenang #26  vs  Pemenang #27
+🕘 08.40  #34  Pemenang #28  vs  Pemenang #29
+🕘 09.05  #35  Pemenang #30  vs  Pemenang #31
 
 ☕ _09.30 – 10.00 Istirahat_
 
-🕘 10.00  #37  Pemenang #34  vs  Pemenang #35
+▸ *SEMIFINAL*
+🕘 10.00  #36  Pemenang #32  vs  Pemenang #33
+🕘 10.30  #37  Pemenang #34  vs  Pemenang #35
 
 ▸ *PEREBUTAN JUARA 3*
-🕘 10.30  #38  Kalah #36  vs  Kalah #37
+🕘 11.00  #38  Kalah #36  vs  Kalah #37
 
 ▸ *🏆 GRAND FINAL*
-🕘 11.00  #39  Pemenang #36  vs  Pemenang #37
+🕘 11.30  #39  Pemenang #36  vs  Pemenang #37
 
 ══════════════════
 *Keterangan*
