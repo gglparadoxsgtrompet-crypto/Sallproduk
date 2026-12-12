@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Class Meeting Mobile Legends</title>
-<meta name="description" content="Bagan pertandingan 38 tim, peraturan, dan para juara Class Meeting Mobile Legends SMK Sakti Gemolong.">
+<meta name="description" content="Bagan pertandingan 39 tim, peraturan, dan para juara Class Meeting Mobile Legends SMK Sakti Gemolong.">
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Class Meeting Mobile Legends - SMK Sakti Gemolong">
-<meta property="og:description" content="Cek bagan pertandingan 38 tim, peraturan, dan para juara. Semangat & kompak untuk juara!">
+<meta property="og:description" content="Cek bagan pertandingan 39 tim, peraturan, dan para juara. Semangat & kompak untuk juara!">
 <meta property="og:image" content="https://gglparadoxsgtrompet-crypto.github.io/Sallproduk/classmeeting/thumb.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -260,13 +260,13 @@ footer b{color:var(--acc-d)}
       </div>
     </div>
     <div class="stats rv">
-      <div class="stat"><b>38 Tim</b><small>Perwakilan kelas, 5 pemain per tim</small></div>
+      <div class="stat"><b>39 Tim</b><small>Perwakilan kelas, 5 pemain per tim</small></div>
       <div class="stat"><b>Custom 5 vs 5</b><small>Mode pertandingan</small></div>
       <div class="stat"><b>Draft Pick</b><small>Cara memilih hero</small></div>
       <div class="stat"><b>Sistem Gugur</b><small>Kalah sekali langsung tersingkir</small></div>
     </div>
     <div class="progress rv">
-      <div class="row"><span id="progTitle">Turnamen belum dimulai</span><span id="progCount">0 dari 38 pertandingan selesai</span></div>
+      <div class="row"><span id="progTitle">Turnamen belum dimulai</span><span id="progCount">0 dari 39 pertandingan selesai</span></div>
       <div class="bar"><i id="progBar"></i></div>
       <p class="sync" id="sync">Memuat hasil terbaru…</p>
     </div>
@@ -297,7 +297,7 @@ footer b{color:var(--acc-d)}
       <div class="only-admin">
         <div class="steps">
           <ol>
-            <li>Tulis nama tim atau kelas di kolom di bawah, atau klik <b>Tempel daftar tim</b> untuk mengisi 38 nama sekaligus. Bagan langsung berubah.</li>
+            <li>Tulis nama tim atau kelas di kolom di bawah, atau klik <b>Tempel daftar tim</b> untuk mengisi 39 nama sekaligus. Bagan langsung berubah.</li>
             <li>Setelah pertandingan selesai, klik nama tim yang menang di bagan.</li>
             <li>Jika status di bagian atas <b>Hasil langsung</b>, semua perubahan otomatis terkirim ke HP semua orang.</li>
             <li>Salah klik? Klik lagi nama yang sama untuk membatalkan.</li>
@@ -315,11 +315,11 @@ footer b{color:var(--acc-d)}
           <button class="btn main" id="btnUpload" type="button">Kirim bagan ini ke semua HP</button>
         </div>
         <div class="group">
-          <h4>Tim 1&ndash;26 &middot; langsung masuk 32 Besar</h4>
+          <h4>Tim 1&ndash;25 &middot; langsung masuk 32 Besar</h4>
           <div class="teams" id="teamsA"></div>
         </div>
         <div class="group">
-          <h4>Tim 27&ndash;38 &middot; mulai dari Babak Penyisihan</h4>
+          <h4>Tim 26&ndash;39 &middot; mulai dari Babak Penyisihan</h4>
           <div class="teams p" id="teamsB"></div>
         </div>
         <div class="tools">
@@ -425,22 +425,23 @@ footer b{color:var(--acc-d)}
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script type="application/json" id="baked">{"teams":["Tim 1","Tim 2","Tim 3","Tim 4","Tim 5","Tim 6","Tim 7","Tim 8","Tim 9","Tim 10","Tim 11","Tim 12","Tim 13","Tim 14","Tim 15","Tim 16","Tim 17","Tim 18","Tim 19","Tim 20","Tim 21","Tim 22","Tim 23","Tim 24","Tim 25","Tim 26","Tim 27","Tim 28","Tim 29","Tim 30","Tim 31","Tim 32","Tim 33","Tim 34","Tim 35","Tim 36","Tim 37","Tim 38"],"results":{},"at":1796962467908}</script>
+<script type="application/json" id="baked">{"teams":["XII TP D","X TKP B","XI TP C","XI TP D","X TKP A","X TKR D","XI TP A","X TSM A","X TSM B","X TP E","XII TP A","X TKJ","XI TKJ","XI TKR E","X TKR E","XI TP E","XI TKR A","XI TKR B","XII TKP A","XI TKR D","XI TSM","XII TP B","X TKR A","XII TKR A","XII TKR D","XII TKR B","XII TKJ","XI TKR C","X TKR F","X TP A","X TP B","X TP C","XI TKR F","X TP D","X TKR B","X TKR C","XI TKP","XII TKR E","XI TP B"],"results":{},"at":1797073407719}</script>
 <script>
 {
 /* PIN Mode Panitia. Ganti sesuai kebutuhan (pengaman sederhana, bukan keamanan sungguhan). */
 const PIN_PANITIA = "panitia123";
-const KEY = "classmeet_ml_bracket_38_v1";
+const KEY = "classmeet_ml_bracket_39_v1";
 document.documentElement.classList.add("js");
 
-/* Struktur bagan 38 tim (sistem gugur).
-   Tim 1-26 langsung ke 32 Besar. Tim 27-38 (12 tim) main di Babak Penyisihan -> 6 lolos.
+/* Struktur bagan 39 tim (sistem gugur).
+   Tim 1-25 langsung ke 32 Besar. Tim 26-39 (14 tim) main di Babak Penyisihan -> 7 lolos.
+   Tim 26 melawan Tim 39 (tim tambahan); pemenangnya bertemu Tim 25.
    {t:n} = tim ke-(n+1), {w:id} = pemenang pertandingan id, {l:id} = yang kalah. no = nomor pertandingan. */
-const N_TEAMS = 38, N_BYE = 26;
+const N_TEAMS = 39, N_BYE = 25;
 let mNo = 0;
 const mk = (id, a, b, label) => ({id, no:++mNo, a, b, label});
-const PRE = Array.from({length:6}, (_,j) => mk("P"+(j+1), {t:N_BYE+2*j}, {t:N_BYE+2*j+1}));
-const WITH_PRE = [1,4,6,9,12,14];   // 32 Besar yang salah satu slotnya diisi pemenang penyisihan
+const PRE = [...Array.from({length:6}, (_,j) => mk("P"+(j+1), {t:26+2*j}, {t:27+2*j})), mk("P7", {t:25}, {t:38})];
+const WITH_PRE = [1,4,6,9,12,14,15];   // 32 Besar yang salah satu slotnya diisi pemenang penyisihan
 let pc = 0, bc = 0;
 const R32 = Array.from({length:16}, (_,k) => WITH_PRE.includes(k)
   ? mk("R"+(k+1), {t:bc++}, {w:PRE[pc++].id})
@@ -450,7 +451,7 @@ const R16 = next(R32,"E"), QF = next(R16,"Q"), SF = next(QF,"S");
 const T3 = mk("T3", {l:"S1"}, {l:"S2"}, "Juara 3");
 const FIN = mk("F", {w:"S1"}, {w:"S2"}, "Final");
 const ROUNDS = [
-  {name:"Babak Penyisihan", sub:"12 tim, 6 lolos", m:PRE},
+  {name:"Babak Penyisihan", sub:"14 tim, 7 lolos", m:PRE},
   {name:"32 Besar", sub:"32 tim, 16 lolos", m:R32},
   {name:"16 Besar", sub:"16 tim, 8 lolos", m:R16},
   {name:"Perempat Final", sub:"8 tim, 4 lolos", m:QF},
@@ -777,7 +778,7 @@ document.getElementById("btnReset").addEventListener("click", () => editable() &
   state = fresh(); save(); renderTeams(); render(); toast("Semua data direset");
 }));
 document.getElementById("btnPaste").addEventListener("click", () => editable() && dialog(
-  "Tempel nama tim, satu nama per baris (maksimal 38). Urutan baris = nomor tim. Hasil pertandingan akan dihapus.",
+  "Tempel nama tim, satu nama per baris (maksimal 39). Urutan baris = nomor tim. Hasil pertandingan akan dihapus.",
   [["Batal",""],
    ["Pakai daftar ini","main", v => {
      const names = v.split(/\r?\n/).map(x => x.trim()).filter(Boolean).slice(0, N_TEAMS);
