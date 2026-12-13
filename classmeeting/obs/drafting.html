@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Overlay Drafting - Class Meeting ML</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Overlay OBS 1920x1080. Bagian tengah transparan untuk tangkapan layar game.
+   Atur lewat alamat: ?a=NAMA TIM KIRI&b=NAMA TIM KANAN&m=Pertandingan 1 · Babak Penyisihan
+   Nama pemain (opsional): &a1=..&a2=.. sampai a5, dan b1..b5 */
+:root{--gold:#f2b632;--gold-l:#ffd36a;--fire:#ff7a2f;--ink:#f4f4f6;--muted:#9a9aa2;--line:rgba(242,182,50,.55)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:transparent}
+body{font-family:Poppins,sans-serif;color:var(--ink)}
+svg.bg{position:absolute;inset:0}
+.abs{position:absolute}
+
+/* judul */
+.brand{left:56px;top:40px;display:flex;align-items:center;gap:14px}
+.brand .ic{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--fire));display:grid;place-items:center;font-family:'Saira Condensed';font-weight:800;font-style:italic;font-size:26px;color:#16120a}
+.brand b{display:block;font-family:'Saira Condensed';font-weight:700;font-size:22px;line-height:1;letter-spacing:.06em}
+.brand small{display:block;font-size:13px;color:var(--muted);letter-spacing:.18em;margin-top:3px}
+.school{right:56px;top:46px;text-align:right;font-size:13px;letter-spacing:.3em;color:var(--muted)}
+.school b{display:block;font-family:'Saira Condensed';font-size:22px;letter-spacing:.08em;color:var(--gold);font-weight:700}
+.title{left:0;right:0;top:44px;text-align:center}
+.title h1{font-family:'Saira Condensed';font-weight:800;font-style:italic;font-size:112px;line-height:.9;letter-spacing:.01em;text-transform:uppercase;
+  color:#fff;text-shadow:0 5px 0 #6b6b75,0 10px 22px rgba(0,0,0,.8)}
+.title p{margin-top:10px;font-size:18px;font-weight:600;letter-spacing:.32em;color:var(--gold-l);text-transform:uppercase}
+
+/* panel tim */
+.team{top:262px;width:330px}
+.team.l{left:46px}.team.r{right:46px}
+.tname{height:84px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 16px;
+  font-family:'Saira Condensed';font-weight:800;font-style:italic;font-size:44px;line-height:1;text-transform:uppercase;color:#16120a;
+  background:linear-gradient(100deg,var(--gold-l),var(--gold) 55%,#d6941b);clip-path:polygon(0 0,100% 0,100% 72%,92% 100%,0 100%)}
+.team.r .tname{clip-path:polygon(0 0,100% 0,100% 100%,8% 100%,0 72%)}
+.side{margin-top:12px;font-size:14px;letter-spacing:.3em;color:var(--gold);font-weight:600;text-align:center}
+.slots{margin-top:16px}
+.slot{height:86px;display:flex;align-items:center;gap:16px;padding:0 18px;border-bottom:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(90deg,rgba(24,24,29,.92),rgba(24,24,29,.6))}
+.team.r .slot{flex-direction:row-reverse;background:linear-gradient(270deg,rgba(24,24,29,.92),rgba(24,24,29,.6));text-align:right}
+.slot i{font-style:normal;flex:none;width:38px;height:38px;border-radius:8px;border:1.5px solid var(--line);display:grid;place-items:center;
+  font-family:'Saira Condensed';font-weight:800;font-size:22px;color:var(--gold)}
+.slot span{font-weight:600;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* bawah */
+.vs{left:0;right:0;top:880px;text-align:center}
+.vs .m{display:inline-block;padding:8px 26px;border:1.5px solid var(--line);border-radius:999px;font-size:17px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-l);background:rgba(14,14,17,.85)}
+.org{left:0;right:0;top:948px;text-align:center}
+.org small{display:block;font-size:13px;letter-spacing:.45em;color:var(--muted)}
+.org b{display:block;margin-top:4px;font-family:'Saira Condensed';font-weight:800;font-style:italic;font-size:46px;letter-spacing:.04em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<svg class="bg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="g1" cx="22%" cy="88%" r="55%"><stop offset="0" stop-color="#f2b632" stop-opacity=".30"/><stop offset="1" stop-color="#f2b632" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="85%" cy="12%" r="45%"><stop offset="0" stop-color="#ff7a2f" stop-opacity=".16"/><stop offset="1" stop-color="#ff7a2f" stop-opacity="0"/></radialGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17171c"/><stop offset=".6" stop-color="#0b0b0d"/><stop offset="1" stop-color="#121216"/></linearGradient>
+    <linearGradient id="goldl" x1="0" x2="1"><stop offset="0" stop-color="#f2b632" stop-opacity="0"/><stop offset=".5" stop-color="#f2b632"/><stop offset="1" stop-color="#f2b632" stop-opacity="0"/></linearGradient>
+    <mask id="hole"><rect width="1920" height="1080" fill="#fff"/><rect x="420" y="262" width="1080" height="608" fill="#000"/></mask>
+  </defs>
+  <g mask="url(#hole)">
+    <rect width="1920" height="1080" fill="url(#base)"/>
+    <rect width="1920" height="1080" fill="url(#g1)"/>
+    <rect width="1920" height="1080" fill="url(#g2)"/>
+    <!-- garis miring emas -->
+    <g opacity=".22"><polygon points="300,0 322,0 -80,1080 -102,1080" fill="#f2b632"/><polygon points="340,0 350,0 -40,1080 -50,1080" fill="#f2b632" opacity=".5"/>
+    <polygon points="1960,0 1982,0 1580,1080 1558,1080" fill="#ff7a2f" opacity=".6"/></g>
+    <!-- kerangka seperti contoh -->
+    <g fill="none" stroke="#f2b632" stroke-width="2" opacity=".75">
+      <path d="M392 248 H 610 V 214 M 1528 248 H 1310 V 214"/>
+      <path d="M392 248 V 884 H 1528 V 248"/>
+      <path d="M30 248 H 392 M 1528 248 H 1890"/>
+      <path d="M30 884 H 392 M 1528 884 H 1890"/>
+    </g>
+    <rect x="0" y="1060" width="1920" height="4" fill="url(#goldl)"/>
+    <rect x="0" y="16" width="1920" height="2" fill="url(#goldl)" opacity=".6"/>
+  </g>
+  <!-- bingkai layar game -->
+  <rect x="418" y="260" width="1084" height="612" fill="none" stroke="#f2b632" stroke-width="4"/>
+  <g fill="#f2b632"><rect x="410" y="252" width="40" height="8"/><rect x="410" y="252" width="8" height="40"/>
+  <rect x="1470" y="252" width="40" height="8"/><rect x="1502" y="252" width="8" height="40"/>
+  <rect x="410" y="872" width="40" height="8"/><rect x="410" y="840" width="8" height="40"/>
+  <rect x="1470" y="872" width="40" height="8"/><rect x="1502" y="840" width="8" height="40"/></g>
+</svg>
+
+<div class="abs brand"><div class="ic">CM</div><div><b>CLASS MEETING</b><small>MOBILE LEGENDS</small></div></div>
+<div class="abs school">SMK<b>SAKTI GEMOLONG</b></div>
+<div class="abs title"><h1>Drafting</h1></div>
+
+<div class="abs team l"><div class="tname" id="ta">TIM KIRI</div><div class="side">BLUE SIDE</div><div class="slots" id="sa"></div></div>
+<div class="abs team r"><div class="tname" id="tb">TIM KANAN</div><div class="side">RED SIDE</div><div class="slots" id="sb"></div></div>
+
+<div class="abs vs"><span class="m" id="match">Class Meeting 2026</span></div>
+<div class="abs org"><small>DISELENGGARAKAN OLEH</small><b>Panitia Class Meeting</b></div>
+
+<script>
+const q = new URLSearchParams(location.search);
+const set = (id, v) => { if (v) document.getElementById(id).textContent = v; };
+set("ta", q.get("a")); set("tb", q.get("b")); set("match", q.get("m"));
+if (q.get("org")) document.querySelector(".org b").textContent = q.get("org");
+for (const s of ["a","b"]) {
+  document.getElementById("s"+s).innerHTML = [1,2,3,4,5].map(i =>
+    `<div class="slot"><i>${i}</i><span></span></div>`).join("");
+  document.querySelectorAll("#s"+s+" .slot span").forEach((el,i) => el.textContent = q.get(s+(i+1)) || "");
+}
+// Ukuran nama tim menyesuaikan panjang teks
+for (const id of ["ta","tb"]) {
+  const el = document.getElementById(id), n = el.textContent.length;
+  if (n > 12) el.style.fontSize = Math.max(26, 44 - (n-12)*2) + "px";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pengaturan Overlay OBS - Class Meeting ML</title>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0e11;--card:#18181d;--line:#2c2c33;--ink:#f4f4f6;--muted:#9a9aa2;--gold:#f2b632}
+*{box-sizing:border-box;margin:0}
+body{font-family:Poppins,sans-serif;background:var(--bg);color:var(--ink);padding:28px 18px 60px}
+.wrap{max-width:980px;margin:auto}
+h1{font-family:'Saira Condensed';font-weight:800;font-style:italic;text-transform:uppercase;color:#ffd36a;font-size:40px}
+.sub{color:var(--muted);margin:4px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+input{width:100%;font:inherit;font-size:16px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus{outline:none;border-color:var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:#222228;color:var(--ink);cursor:pointer}
+button.main{background:var(--gold);border-color:var(--gold);color:#16120a}
+.url{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px dashed var(--line);font:13px/1.5 ui-monospace,monospace;word-break:break-all;color:#ffd36a}
+.prev{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:repeating-conic-gradient(#2a2a31 0 25%,#202026 0 50%) 0 0/24px 24px}
+.prev iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0}
+ol{padding-left:20px;line-height:1.8}
+.ok{color:#6fbf8f;font-size:14px;margin-top:8px;min-height:20px}
+details summary{cursor:pointer;color:var(--gold);font-weight:600}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Overlay OBS · Drafting</h1>
+<p class="sub">Isi nama tim, salin alamatnya, lalu tempel di OBS sebagai <b>Browser Source</b>.</p>
+
+<div class="card">
+  <div class="grid">
+    <div><label for="a">Tim kiri (Blue side)</label><input id="a" list="teams" placeholder="contoh: XII TKJ"></div>
+    <div><label for="b">Tim kanan (Red side)</label><input id="b" list="teams" placeholder="contoh: XI TKR C"></div>
+    <div><label for="m">Keterangan pertandingan</label><input id="m" placeholder="Pertandingan 1 · Babak Penyisihan"></div>
+  </div>
+  <details style="margin-top:16px"><summary>Nama pemain (boleh dikosongkan)</summary>
+    <div class="grid" style="margin-top:12px" id="players"></div>
+  </details>
+  <datalist id="teams"></datalist>
+  <div class="row">
+    <button class="main" id="copy">Salin alamat untuk OBS</button>
+    <button id="swap">Tukar kiri ↔ kanan</button>
+  </div>
+  <div class="url" id="url"></div>
+  <p class="ok" id="ok"></p>
+</div>
+
+<div class="card">
+  <label>Pratinjau (kotak-kotak = bagian transparan, tempat layar game)</label>
+  <div class="prev" id="prev"><iframe id="frame" title="Pratinjau overlay"></iframe></div>
+</div>
+
+<div class="card">
+  <b>Cara pasang di OBS (sekali saja)</b>
+  <ol style="margin-top:8px">
+    <li>Di OBS, tambahkan sumber layar game dulu (misalnya tangkapan HP lewat kabel / aplikasi mirroring).</li>
+    <li>Klik <b>+</b> di Sources → <b>Browser</b>. Beri nama "Overlay Drafting".</li>
+    <li>Tempel alamat dari tombol <b>Salin alamat</b> di kolom <b>URL</b>. Isi <b>Width 1920</b> dan <b>Height 1080</b>, lalu OK.</li>
+    <li>Pastikan "Overlay Drafting" berada <b>di atas</b> sumber layar game di daftar Sources.</li>
+    <li>Atur ukuran layar game supaya pas di kotak tengah overlay.</li>
+    <li>Ganti pertandingan: isi nama tim baru di halaman ini, salin, lalu klik dua kali "Overlay Drafting" di OBS dan tempel URL baru.</li>
+  </ol>
+</div>
+</div>
+<script>
+const base = new URL("drafting.html", location.href).href;
+const ids = ["a","b","m"]; const pl = [];
+for (const s of ["a","b"]) for (let i=1;i<=5;i++){ pl.push(s+i);
+  document.getElementById("players").insertAdjacentHTML("beforeend",
+    `<div><label for="${s+i}">${s==="a"?"Kiri":"Kanan"} · pemain ${i}</label><input id="${s+i}"></div>`); }
+const all = [...ids, ...pl];
+const saved = JSON.parse(localStorage.getItem("cm_obs") || "{}");
+all.forEach(k => { const el = document.getElementById(k); el.value = saved[k] || ""; el.addEventListener("input", update); });
+function url(){
+  const q = new URLSearchParams();
+  all.forEach(k => { const v = document.getElementById(k).value.trim(); if (v) q.set(k, v); });
+  return base + (q.toString() ? "?" + q : "");
+}
+let t;
+function update(){
+  const u = url(); document.getElementById("url").textContent = u;
+  localStorage.setItem("cm_obs", JSON.stringify(Object.fromEntries(all.map(k => [k, document.getElementById(k).value]))));
+  clearTimeout(t); t = setTimeout(() => document.getElementById("frame").src = u, 300);
+}
+function fit(){ const w = document.getElementById("prev").clientWidth; document.getElementById("frame").style.transform = `scale(${w/1920})`; }
+addEventListener("resize", fit); fit(); update();
+document.getElementById("copy").onclick = async () => {
+  const u = url(), ok = document.getElementById("ok");
+  try { await navigator.clipboard.writeText(u); ok.textContent = "Alamat tersalin. Tempel di kolom URL Browser Source OBS."; }
+  catch(e){ ok.textContent = "Tidak bisa menyalin otomatis. Tekan lama alamat di atas lalu salin."; }
+};
+document.getElementById("swap").onclick = () => {
+  const sw = (x,y) => { const A = document.getElementById(x), B = document.getElementById(y); [A.value,B.value] = [B.value,A.value]; };
+  sw("a","b"); for (let i=1;i<=5;i++) sw("a"+i,"b"+i); update();
+};
+// Daftar kelas dari bagan (untuk pilihan otomatis)
+fetch("https://raw.githubusercontent.com/gglparadoxsgtrompet-crypto/Sallproduk/ccr-1843c71e-q1sibz/classmeeting/data.json?v=" + Date.now())
+  .then(r => r.json()).then(d => {
+    document.getElementById("teams").innerHTML = [...d.teams].sort().map(n => `<option value="${n.replace(/"/g,"&quot;")}">`).join("");
+  }).catch(() => {});
+</script>
+</body></html>
