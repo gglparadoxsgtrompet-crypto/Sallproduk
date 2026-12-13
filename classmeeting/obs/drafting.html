@@ -51,6 +51,30 @@ svg.bg{position:absolute;inset:0}
 .org{left:0;right:0;top:948px;text-align:center}
 .org small{display:block;font-size:13px;letter-spacing:.45em;color:var(--muted)}
 .org b{display:block;margin-top:4px;font-family:'Saira Condensed';font-weight:800;font-style:italic;font-size:46px;letter-spacing:.04em;text-transform:uppercase}
+
+/* ===== Animasi (semua berulang tiap 6 detik) ===== */
+@keyframes run{to{stroke-dashoffset:var(--len)}}
+.streak{fill:none;stroke:url(#streakg);stroke-width:5;stroke-linecap:round;filter:url(#glow);animation:run 6s linear infinite}
+.streak.s{stroke-width:4}
+@keyframes sweep{0%{background-position:130% 0}45%,100%{background-position:-30% 0}}
+.title h1{display:inline-block;padding:0 14px;background:linear-gradient(100deg,#fff 0 40%,#ffe9a8 46%,#f2b632 50%,#ffe9a8 54%,#fff 60% 100%) 150% 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:sweep 6s ease-in-out infinite;text-shadow:none;filter:drop-shadow(0 5px 0 #6b6b75) drop-shadow(0 10px 18px rgba(0,0,0,.8))}
+.tname{position:relative;overflow:hidden}
+.tname::after{content:'';position:absolute;top:0;bottom:0;width:90px;left:-140px;transform:skewX(-25deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:shine 6s ease-in-out infinite}
+.team.r .tname::after{animation-delay:-3s}
+@keyframes shine{0%{left:-140px}35%,100%{left:420px}}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.glowbg{animation:pulse 6s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.live{left:56px;top:996px;display:flex;align-items:center;gap:12px;padding:8px 18px;border:1.5px solid var(--line);border-radius:6px;background:rgba(14,14,17,.85);font-size:15px;font-weight:600;letter-spacing:.14em}
+.live i{width:12px;height:12px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 10px #ff3b3b;animation:blink 1.5s ease-in-out infinite}
+.live b{color:#ff5a5a}.live span{color:var(--muted)}
+.year{right:56px;top:996px;padding:8px 18px;border:1.5px solid var(--line);border-radius:6px;background:rgba(14,14,17,.85);font-size:15px;font-weight:600;letter-spacing:.14em;color:var(--muted)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(45deg)}50%{transform:translateY(-6px) rotate(45deg)}}
+.dia{left:951px;top:236px;width:18px;height:18px;background:linear-gradient(135deg,#ffe9a8,#f2b632);box-shadow:0 0 14px rgba(242,182,50,.8);animation:float 3s ease-in-out infinite}
+.slot i{animation:ping 6s ease-in-out infinite}
+@keyframes ping{0%,80%,100%{box-shadow:none}88%{box-shadow:0 0 14px rgba(242,182,50,.9)}}
 </style>
 </head>
 <body>
@@ -60,11 +84,13 @@ svg.bg{position:absolute;inset:0}
     <radialGradient id="g2" cx="85%" cy="12%" r="45%"><stop offset="0" stop-color="#ff7a2f" stop-opacity=".16"/><stop offset="1" stop-color="#ff7a2f" stop-opacity="0"/></radialGradient>
     <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17171c"/><stop offset=".6" stop-color="#0b0b0d"/><stop offset="1" stop-color="#121216"/></linearGradient>
     <linearGradient id="goldl" x1="0" x2="1"><stop offset="0" stop-color="#f2b632" stop-opacity="0"/><stop offset=".5" stop-color="#f2b632"/><stop offset="1" stop-color="#f2b632" stop-opacity="0"/></linearGradient>
+    <linearGradient id="streakg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8e0"/><stop offset="1" stop-color="#ffd36a"/></linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     <mask id="hole"><rect width="1920" height="1080" fill="#fff"/><rect x="420" y="262" width="1080" height="608" fill="#000"/></mask>
   </defs>
   <g mask="url(#hole)">
     <rect width="1920" height="1080" fill="url(#base)"/>
-    <rect width="1920" height="1080" fill="url(#g1)"/>
+    <rect class="glowbg" width="1920" height="1080" fill="url(#g1)"/>
     <rect width="1920" height="1080" fill="url(#g2)"/>
     <!-- garis miring emas -->
     <g opacity=".22"><polygon points="300,0 322,0 -80,1080 -102,1080" fill="#f2b632"/><polygon points="340,0 350,0 -40,1080 -50,1080" fill="#f2b632" opacity=".5"/>
@@ -85,6 +111,10 @@ svg.bg{position:absolute;inset:0}
   <rect x="1470" y="252" width="40" height="8"/><rect x="1502" y="252" width="8" height="40"/>
   <rect x="410" y="872" width="40" height="8"/><rect x="410" y="840" width="8" height="40"/>
   <rect x="1470" y="872" width="40" height="8"/><rect x="1502" y="840" width="8" height="40"/></g>
+  <!-- garis cahaya berjalan -->
+  <rect class="streak" x="418" y="260" width="1084" height="612" stroke-dasharray="240 1456" style="--len:-3392"/>
+  <rect class="streak s" x="46" y="262" width="330" height="562" stroke-dasharray="150 742" style="--len:1784"/>
+  <rect class="streak s" x="1544" y="262" width="330" height="562" stroke-dasharray="150 742" style="--len:-1784"/>
 </svg>
 
 <div class="abs brand"><div class="ic">CM</div><div><b>CLASS MEETING</b><small>MOBILE LEGENDS</small></div></div>
@@ -95,6 +125,9 @@ svg.bg{position:absolute;inset:0}
 <div class="abs team r"><div class="tname" id="tb">TIM KANAN</div><div class="side">RED SIDE</div><div class="slots" id="sb"></div></div>
 
 <div class="abs vs"><span class="m" id="match">Class Meeting 2026</span></div>
+<div class="abs live"><i></i><b>LIVE</b><span>|&nbsp; MOBILE LEGENDS</span></div>
+<div class="abs year">SMK SAKTI GEMOLONG · 2026</div>
+<div class="abs dia"></div>
 <div class="abs org"><small>DISELENGGARAKAN OLEH</small><b>Panitia Class Meeting</b></div>
 
 <script>
