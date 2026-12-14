@@ -26,7 +26,6 @@ SMK Sakti Gemolong
 ▸ *32 BESAR*
 ✅ 10.50  #8  *XII TP D*  vs  X TKP B
 ✅ 11.10  #10  XI TP D  vs  *X TKP A*
-🕘 11.35  #11  X TKR D  vs  XI TP A
 
 ══════════════════
 📅 *HARI 2 · SELASA, 15 DESEMBER 2026*
@@ -34,64 +33,66 @@ SMK Sakti Gemolong
 
 ▸ *32 BESAR*
 🕘 07.30  #9  XI TP C  vs  XII TKJ
-🕘 07.55  #12  X TSM A  vs  X TKR F
-🕘 08.20  #13  X TSM B  vs  X TP E
-🕘 08.40  #14  XII TP A  vs  X TP C
-🕘 09.05  #15  X TKJ  vs  XI TKJ
+🕘 07.55  #11  X TKR D  vs  XI TP A
+🕘 08.20  #12  X TSM A  vs  X TKR F
+🕘 08.40  #13  X TSM B  vs  X TP E
+🕘 09.05  #14  XII TP A  vs  X TP C
 
 ☕ _09.30 – 10.00 Istirahat_
 
-🕘 10.00  #16  XI TKR E  vs  X TKR E
-🕘 10.25  #17  XI TP E  vs  X TP D
-🕘 10.50  #18  XI TKR A  vs  XI TKR B
-🕘 11.10  #19  XII TKP A  vs  XI TKR D
-🕘 11.35  #20  XI TSM  vs  X TKR C
+🕘 10.00  #15  X TKJ  vs  XI TKJ
+🕘 10.25  #16  XI TKR E  vs  X TKR E
+🕘 10.50  #17  XI TP E  vs  X TP D
+🕘 11.10  #18  XI TKR A  vs  XI TKR B
+🕘 11.35  #19  XII TKP A  vs  XI TKR D
 
 ══════════════════
 📅 *HARI 3 · RABU, 16 DESEMBER 2026*
 ══════════════════
 
 ▸ *32 BESAR*
-🕘 07.30  #21  XII TP B  vs  X TKR A
-🕘 07.55  #22  XII TKR A  vs  XII TKR E
-🕘 08.20  #23  XII TKR D  vs  XII TKR B
+🕘 07.30  #20  XI TSM  vs  X TKR C
+🕘 07.55  #21  XII TP B  vs  X TKR A
+🕘 08.20  #22  XII TKR A  vs  XII TKR E
+🕘 08.40  #23  XII TKR D  vs  XII TKR B
 
 ▸ *16 BESAR*
-🕘 08.40  #24  XII TP D  vs  Pemenang #9
-🕘 09.05  #25  X TKP A  vs  Pemenang #11
+🕘 09.05  #24  XII TP D  vs  Pemenang #9
 
 ☕ _09.30 – 10.00 Istirahat_
 
-🕘 10.00  #26  Pemenang #12  vs  Pemenang #13
-🕘 10.25  #27  Pemenang #14  vs  Pemenang #15
-🕘 10.50  #28  Pemenang #16  vs  Pemenang #17
-🕘 11.10  #29  Pemenang #18  vs  Pemenang #19
-🕘 11.35  #30  Pemenang #20  vs  Pemenang #21
+🕘 10.00  #25  X TKP A  vs  Pemenang #11
+🕘 10.25  #26  Pemenang #12  vs  Pemenang #13
+🕘 10.50  #27  Pemenang #14  vs  Pemenang #15
+🕘 11.10  #28  Pemenang #16  vs  Pemenang #17
+🕘 11.35  #29  Pemenang #18  vs  Pemenang #19
 
 ══════════════════
 📅 *HARI 4 · KAMIS, 17 DESEMBER 2026*
 ══════════════════
 
 ▸ *16 BESAR*
-🕘 07.30  #31  Pemenang #22  vs  Pemenang #23
+🕘 07.30  #30  Pemenang #20  vs  Pemenang #21
+🕘 07.55  #31  Pemenang #22  vs  Pemenang #23
 
 ▸ *PEREMPAT FINAL*
-🕘 07.55  #32  Pemenang #24  vs  Pemenang #25
-🕘 08.20  #33  Pemenang #26  vs  Pemenang #27
-🕘 08.40  #34  Pemenang #28  vs  Pemenang #29
-🕘 09.05  #35  Pemenang #30  vs  Pemenang #31
+🕘 08.20  #32  Pemenang #24  vs  Pemenang #25
+🕘 08.40  #33  Pemenang #26  vs  Pemenang #27
+🕘 09.05  #34  Pemenang #28  vs  Pemenang #29
 
 ☕ _09.30 – 10.00 Istirahat_
 
+🕘 10.00  #35  Pemenang #30  vs  Pemenang #31
+
 ▸ *SEMIFINAL*
-🕘 10.00  #36  Pemenang #32  vs  Pemenang #33
-🕘 10.30  #37  Pemenang #34  vs  Pemenang #35
+🕘 10.25  #36  Pemenang #32  vs  Pemenang #33
+🕘 10.50  #37  Pemenang #34  vs  Pemenang #35
 
 ▸ *PEREBUTAN JUARA 3*
-🕘 11.00  #38  Kalah #36  vs  Kalah #37
+🕘 11.10  #38  Kalah #36  vs  Kalah #37
 
 ▸ *🏆 GRAND FINAL*
-🕘 11.30  #39  Pemenang #36  vs  Pemenang #37
+🕘 11.35  #39  Pemenang #36  vs  Pemenang #37
 
 ══════════════════
 Pemenang #1 = tim yang menang di Pertandingan 1
