@@ -43,7 +43,7 @@ SMK Sakti Gemolong
 ✅ 10.00  #15  X TKJ  vs  *XI TKJ*
 ✅ 10.25  #16  XI TKR E  vs  *X TKR E*
 ✅ 10.50  #17  XI TP E  vs  *X TP D*
-✅ 11.10  #18  *XI TKR A*  vs  X TP D
+✅ 11.10  #18  *XI TKR A*  vs  XI TKR B
 ✅ 11.35  #19  XII TKP A  vs  *XI TKR D*
 
 ══════════════════
@@ -51,34 +51,34 @@ SMK Sakti Gemolong
 ══════════════════
 
 ▸ *32 BESAR*
-🕘 07.30  #20  XI TSM  vs  X TKR C
-🕘 07.55  #21  XII TP B  vs  X TKR A
-🕘 08.20  #22  XII TKR A  vs  XII TKR E
-🕘 08.40  #23  XII TKR D  vs  XII TKR B
+✅ 07.30  #20  XI TSM  vs  *X TKR C*
+✅ 07.55  #21  *XII TP B*  vs  X TKR A
+✅ 08.20  #22  XII TKR A  vs  *XII TKR E*
+✅ 08.40  #23  *XII TKR D*  vs  XII TKR B
 
 ▸ *16 BESAR*
-🕘 09.05  #24  XII TP D  vs  XII TKJ
+✅ 09.05  #24  *XII TP D*  vs  XII TKJ
 
 ☕ _09.30 – 10.00 Istirahat_
 
-🕘 10.00  #25  X TKP A  vs  X TKR D
-🕘 10.25  #26  X TKR F  vs  X TP E
-🕘 10.50  #27  X TP C  vs  XI TKJ
-🕘 11.10  #28  X TKR E  vs  X TP D
-🕘 11.35  #29  XI TKR A  vs  XI TKR D
+✅ 10.00  #25  X TKP A  vs  *X TKR D*
+✅ 10.25  #26  *X TKR F*  vs  X TP E
+✅ 10.50  #27  X TP C  vs  *XI TKJ*
+✅ 11.10  #28  *X TKR E*  vs  X TP D
+✅ 11.35  #29  *XI TKR A*  vs  XI TKR D
 
 ══════════════════
 📅 *HARI 4 · KAMIS, 17 DESEMBER 2026*
 ══════════════════
 
 ▸ *16 BESAR*
-🕘 07.30  #30  Pemenang #20  vs  Pemenang #21
-🕘 07.55  #31  Pemenang #22  vs  Pemenang #23
+🕘 07.30  #30  X TKR C  vs  XII TP B
+🕘 07.55  #31  XII TKR E  vs  XII TKR D
 
 ▸ *PEREMPAT FINAL*
-🕘 08.20  #32  Pemenang #24  vs  Pemenang #25
-🕘 08.40  #33  Pemenang #26  vs  Pemenang #27
-🕘 09.05  #34  Pemenang #28  vs  Pemenang #29
+🕘 08.20  #32  XII TP D  vs  X TKR D
+🕘 08.40  #33  X TKR F  vs  XI TKJ
+🕘 09.05  #34  X TKR E  vs  XI TKR A
 
 ☕ _09.30 – 10.00 Istirahat_
 
